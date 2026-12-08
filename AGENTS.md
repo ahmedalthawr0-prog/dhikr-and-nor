@@ -1,0 +1,42 @@
+# AGENTS.md — ذكر ونور (Dhikr wa Nur)
+
+Instructions for any AI tool or developer (Claude, ChatGPT/Codex, Copilot, Cursor, Gemini, …).
+
+## Single source of truth
+- This GitHub repository, branch `main`, is the ONLY source of the project.
+- Every push to `main` is deployed automatically to GitHub Pages (`.github/workflows/pages.yml`) at the SAME site URL.
+- Never create copies, forks, extra repos, extra sites, or "v2" files. Edit files in place.
+- Always pull the latest `main` before editing. Keep commits small (one concern each).
+
+## What this is
+A static Arabic (RTL) adhkar app. Plain HTML + CSS + JS. No framework, no build step, no dependencies, no backend, no analytics/cookies. Only external request: Google Fonts (Amiri, Noto Naskh Arabic).
+
+## Files
+- `index.html` – page skeleton (header, main, nav) and script/style tags.
+- `style.css` – all styles (glass design, themes, splash, home, stats). Image variables `--hday --hnight --hui --hlogo` point to `assets/`. The only selectable photo backgrounds are `assets/interface-valley.jpg` (day) and `assets/evening-desert.jpg` (night); auto mode switches using the device local clock (06:00–17:59 day, 18:00–05:59 night).
+- `app.js` – all app logic and data (see `docs/ARCHITECTURE.md`).
+- `splash.js` – animated logo intro (logo only, mandatory, no settings). Must load first.
+- `sw.js` + `pwa.js` + `manifest.webmanifest` + `icons/` – offline/installable PWA. Bump `CACHE` in `sw.js` on every release; add any new file to `CORE` in `sw.js` and to the `cp` line in `.github/workflows/pages.yml`.
+- `privacy.html`, `terms.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.json`, `tools/set-domain.py` – official-site files. Change the public address only with `python3 tools/set-domain.py <https-url>`. Placeholders `[ضع بريد التواصل هنا]` must be filled by the owner.
+- `assets/` – images (`logo.jpg`, `interface-valley.jpg`, `evening-desert.jpg`, `morning-sunrise.svg`, `favicon.jpg`).
+
+## Features that MUST be preserved
+Splash (logo only, always shown, no options) · Home (streak ring, week strip, today's progress card, quick tiles, daily dhikr) · Morning / Evening lists with tap counters and a reset button in the header · Adhkar tab (category grid → category list, live diacritics-insensitive search) · "Wird" (user-built list: add / reorder / counts / own text) · Tasbih counter · Progress tab (streak, best streak, heatmap, badges) · Settings (6 colour themes, light / sepia / dark / black / auto, font, text size, vibration, background mode, splash style, notification reminders with explicit permission (foreground/browser-open reminders only; never promise delivery after the app/browser is fully closed without a push backend)) · Share-as-image card (canvas) · Copy button · Day/evening background images per tab · Quran verse numbers ﴿n﴾.
+
+## Content rules (owner decisions — do not undo)
+- Arabic text with full tashkeel. Quran verses must match the Uthmani text exactly.
+- NO English translation, NO "benefits/فوائد" notes, NO source/narrator names on cards, NO "check with the Mushaf" notes.
+- Do not add or delete adhkar unless asked. Morning-only / evening-only items use `only:'m'|'e'`. Tasbih (100) and istighfar (100) stay last in the morning/evening list.
+- Do not add tracking, ads, accounts, or network calls.
+
+## Technical rules
+- Keep RTL, mobile-first layout (phone ≈ 390px wide), and light/dark support via CSS variables.
+- Browser storage keys (do not rename): `adhkar-set`, `adhkar-v1`, `adhkar-days`, `adhkar-stats`, `adhkar-wird`, `adhkar-tz`. Always wrap storage access in try/catch.
+- `app.js` is built in layers (later code wraps earlier `render`/`viewS`). Add features by editing in place; avoid rewriting the whole file.
+- Before committing: `node --check app.js && node --check splash.js`, then open locally (`python3 -m http.server 8000`) and check Home, Morning, Evening, Adhkar search, Wird, Tasbih, Progress, Settings, splash preview, share card.
+- Commit messages: short imperative sentence (English or Arabic).
+
+## Version
+Current working release: 1.2.0 (background, PWA, reminder and privacy adjustments).
+- Morning/evening list: at most 30 famous adhkar per tab (current: 30 morning, 29 evening). Do not exceed 30.
+- Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.

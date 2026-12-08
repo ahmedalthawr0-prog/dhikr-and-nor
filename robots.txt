@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ahmedalthawr0-prog.github.io/dhikr-wa-nur/sitemap.xml
