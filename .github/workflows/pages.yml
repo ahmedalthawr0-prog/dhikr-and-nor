@@ -29,6 +29,8 @@ jobs:
           node --check splash.js
           node --check pwa.js
           node --check sw.js
+      - name: Verify automatic three-day goal progression
+        run: node tests/streak-smoke.cjs
       - name: Prepare public site
         run: |
           mkdir -p _site
