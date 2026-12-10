@@ -19,7 +19,7 @@
 
 ## 2) النشر على الرابط الأول (مجاني)
 اتبع `docs/SETUP-AR.md`. يصبح الموقع على:
-`https://ahmedalthawr0-prog.github.io/dhikr-wa-nur/`
+`https://ahmedalthawr0-prog.github.io/dhikr-and-nor/`
 
 ## 3) نطاق خاص (مثل dhikrwanur.com)
 1. اشترِ نطاقًا من أي مسجّل نطاقات (أنت من يملكه ويدفع ثمنه، وأنا لا أستطيع شراءه).
