@@ -1,5 +1,5 @@
 /* ذكر ونور — عامل الخدمة (يعمل بدون إنترنت). غيّر رقم CACHE عند كل إصدار، وأضف أي ملف جديد إلى CORE. التعليمات في AGENTS.md */
-const CACHE='dhikr-wa-nur-v1.3.1';
+const CACHE='dhikr-wa-nur-v1.3.2';
 const CORE=['./','index.html','style.css','app.js','splash.js','pwa.js','manifest.webmanifest','privacy.html','terms.html','assets/logo.jpg','assets/favicon.jpg','assets/interface-valley.jpg','assets/evening-desert.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("dhikr-wa-nur-")&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
