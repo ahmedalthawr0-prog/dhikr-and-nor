@@ -64,7 +64,7 @@ function render(){
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;render();scrollTo(0,0);return}
  if(e.target.id==="rs"){entries().forEach(r=>{if(r.k)delete st.c[r.k]});save();render();return}
- const c=e.target.closest(".c");if(!c)return;
+ const c=e.target.closest(".c");if(!c||e.target.closest("[data-sh],[data-cp],button,[data-act],[data-go]"))return;
  const k=c.dataset.k,n=+c.dataset.n,v=st.c[k]||0;
  if(v<n){st.c[k]=v+1;save();bump('c');try{S.vib&&navigator.vibrate&&navigator.vibrate(v+1>=n?40:12)}catch(_){}
   const value=v+1,done=value>=n;c.classList.toggle('done',done);const count=c.querySelector('.b');if(count)count.textContent=(done?'✓ ':'')+ar(value)+'/'+ar(n);const bar=c.querySelector('.bar i');if(bar)bar.style.width=(value/n*100)+'%';const cards=document.querySelectorAll('#ls .c');let finished=0;cards.forEach(card=>{if(card.classList.contains('done'))finished++});const pb=document.getElementById('pb'),pt=document.getElementById('pt');if(pb)pb.style.width=(cards.length?finished/cards.length*100:0)+'%';if(pt)pt.textContent=ar(finished)+' من '+ar(cards.length);if(done){c.classList.add('dhikr-celebrate');setTimeout(()=>c.classList.remove('dhikr-celebrate'),600)}if((tab==='m'||tab==='e')&&cards.length&&finished===cards.length){mark(tab);const day=fd(new Date());if(!DY.includes(day)){DY.push(day);try{localStorage.setItem(DK,JSON.stringify(DY.slice(-400)))}catch(_){}}const sk=document.getElementById('sk');if(sk)sk.textContent='أيام الالتزام المتتالية: '+ar(streak());if(!document.querySelector('#ls .fin'))document.getElementById('ls').insertAdjacentHTML('afterbegin',"<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>")}}
@@ -248,7 +248,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;tr
 
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.3.4';
+const LOCAL_LOGIN_VERSION='1.3.5';
 const LOCAL_PROFILE_KEY='dhikr-local-profile-v1';
 const LOCAL_UNLOCK_KEY='dhikr-local-unlocked-v1';
 let localUnlockedInMemory=false;
@@ -350,4 +350,58 @@ render=function(){
   }
 };
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='versionNotice14'){tab='s';render()}});
+render();
+
+
+/* نسخة 1.3.5 — توثيق الهدف التلقائي من إنجازات الأيام المحفوظة فقط. */
+function reconcileDhikrStreak(){
+  if(!SG.d||typeof SG.d!=='object')SG.d={};
+  const dayPattern=/^\d{4}-\d{2}-\d{2}$/;
+  const known=new Set(Array.isArray(DY)?DY.filter(k=>typeof k==='string'&&dayPattern.test(k)):[]);
+  for(const [key,day] of Object.entries(SG.d)){
+    if(dayPattern.test(key)&&day&&typeof day==='object'&&(day.m===1||day.e===1))known.add(key);
+  }
+  if(st.d===today()){
+    const currentDay=fd(new Date());
+    for(const period of ['m','e']){
+      const valid=C.map((x,i)=>({x,k:period+i})).filter(r=>!r.x.only||r.x.only===period);
+      if(valid.length&&valid.every(r=>(st.c[r.k]||0)>=r.x.n)){
+        const day=sd();
+        if(day[period]!==1){day[period]=1;ss()}
+        known.add(currentDay);
+      }
+    }
+  }
+  const normalized=[...known].sort().slice(-400);
+  if(JSON.stringify(normalized)!==JSON.stringify(DY)){
+    DY=normalized;
+    try{localStorage.setItem(DK,JSON.stringify(DY))}catch(_){}
+  }
+}
+const viewHomeWithLogo=viewH;
+viewH=function(){
+  reconcileDhikrStreak();
+  viewHomeWithLogo();
+  const list=document.getElementById('ls');
+  const oldGoal=list?.querySelector('.hs');
+  if(!oldGoal)return;
+  const completed=streak();
+  const goal=nextMs(completed);
+  const remaining=Math.max(0,goal-completed);
+  const todaySaved=DY.includes(fd(new Date()));
+  const brand=document.createElement('section');
+  brand.className='dhikr-brand-panel';
+  brand.innerHTML='<img class="dhikr-brand-image" src="assets/logo.jpg" alt="شعار ذكر ونور باللون الزمردي والذهبي" decoding="async" fetchpriority="high">'+
+    '<div class="dhikr-brand-copy"><strong>ذِكْرٌ وَنُورٌ</strong><span>وردٌ من الذكر، ونورٌ للقلب</span></div>';
+  oldGoal.before(brand);
+  oldGoal.classList.add('dhikr-goal-card');
+  oldGoal.innerHTML='<div class="dhikr-goal-head"><div><span class="dhikr-overline">رِحْلَتُكَ مَعَ الذِّكْرِ</span><h2>أيام الحماس</h2></div><div class="dhikr-streak-number"><b>'+ar(completed)+'</b><small>يوم متتالٍ</small></div></div>'+
+    '<div class="dhikr-goal-status"><span>الهدف الحالي</span><b>'+ar(goal)+' أيام</b></div>'+
+    '<div class="dhikr-goal-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+Math.min(goal,completed)+'"><i style="width:'+Math.min(100,completed/goal*100)+'%"></i></div>'+
+    '<div class="dhikr-goal-help"><span>'+(todaySaved?'✓ تم احتساب إنجاز اليوم':'أكمل أذكار الصباح أو المساء لاحتساب اليوم')+'</span><span>'+(remaining?'باقي '+ar(remaining)+' يوم':'اكتمل الهدف')+'</span></div>'+
+    weekStrip()+
+    '<p class="dhikr-goal-footnote">يتغيّر هدفك تلقائيًا: ٣ ثم ٧ ثم ١٤ ثم ٣٠ يومًا، بعد إكمال كل مرحلة في أيام مختلفة.</p>';
+};
+/* تأكيد تحديث الواجهة بعد استرجاع التقدم أو فتح التطبيق. */
+reconcileDhikrStreak();
 render();
