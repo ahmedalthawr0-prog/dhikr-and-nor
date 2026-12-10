@@ -22,6 +22,6 @@ Static Arabic (RTL) adhkar web app. No build step. `main` is the single source o
 الصور في `assets/` مقدَّمة من مالك المشروع؛ تأكد من حقوق استخدامها قبل النشر العام.
 
 ## معلومات المشروع
-- رابط النشر المتوقع: https://ahmedalthawr0-prog.github.io/dhikr-wa-nur/
+- رابط النشر المتوقع: https://ahmedalthawr0-prog.github.io/dhikr-and-nor/
 - التواصل: ahmedalthawr0@gmail.com
 - النشر الفعلي يتطلب صلاحية المستودع وتفعيل GitHub Pages.
