@@ -1,5 +1,5 @@
-/* ذكر ونور — PWA 1.3.5: تحديث موثوق دون حذف بيانات localStorage. */
-const CACHE='dhikr-wa-nur-v1.3.5';
+/* ذكر ونور — PWA 1.3.6: تحديث موثوق دون حذف بيانات localStorage. */
+const CACHE='dhikr-wa-nur-v1.3.6';
 const CORE=['./','index.html','style.css','app.js','splash.js','pwa.js','manifest.webmanifest','privacy.html','terms.html','assets/logo.jpg','assets/favicon.jpg','assets/interface-valley.jpg','assets/evening-desert.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/maskable-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
