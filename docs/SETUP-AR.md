@@ -16,7 +16,7 @@ git push -u origin main
    (بديل بلا أوامر: Add file → Upload files، لكن ارفع المجلد `.github` أيضًا لأنه مخفي في بعض الأنظمة.)
 3. في المستودع: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. افتح تبويب **Actions**، وانتظر اكتمال "Deploy to GitHub Pages". رابط الموقع:
-   `https://ahmedalthawr0-prog.github.io/dhikr-wa-nur/`
+   `https://ahmedalthawr0-prog.github.io/dhikr-and-nor/`
 
 ## أوامرك الجاهزة (حسابك: ahmedalthawr0-prog)
 ```
@@ -30,7 +30,7 @@ git remote add origin https://github.com/ahmedalthawr0-prog/dhikr-wa-nur.git
 git push -u origin main
 ```
 - رابط المستودع: https://github.com/ahmedalthawr0-prog/dhikr-wa-nur
-- رابط الموقع بعد النشر: https://ahmedalthawr0-prog.github.io/dhikr-wa-nur/
+- رابط الموقع بعد النشر: https://ahmedalthawr0-prog.github.io/dhikr-and-nor/
 - **خصوصية البريد:** أي commit يحمل بريدك، وفي مستودع عام يراه الجميع. من GitHub ← Settings ← Emails فعّل «Keep my email addresses private» وانسخ عنوان no-reply الذي يعطيك إياه، واستخدمه بدل بريدك في `git config user.email`.
 - **تسجيل الدخول عند `git push`:** سيطلب GitHub مصادقة. الأسهل تثبيت GitHub CLI ثم `gh auth login`، أو الدخول عبر نافذة المتصفح. لا تكتب كلمة سرك ولا أي توكن في ملفات المشروع ولا في محادثة.
 
