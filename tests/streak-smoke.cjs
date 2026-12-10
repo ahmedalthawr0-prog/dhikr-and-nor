@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const script=fs.readFileSync('app.js','utf8');
-const goal=script.match(/const nextMs=(s=>[^;\n]+);/);
+const goal=script.match(/(?:^|[,;])\s*nextMs=(s=>[^;\n]+);/m);
 assert.ok(goal,'Goal function must exist');
 const nextMs=vm.runInNewContext('('+goal[1]+')');
 assert.equal(nextMs(0),3);
