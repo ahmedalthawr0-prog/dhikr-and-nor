@@ -245,3 +245,109 @@ function rollover13(){if(st.d!==today()){st={d:today(),c:{}};save();render()}ap(
 setInterval(rollover13,30000);addEventListener('focus',rollover13);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollover13()});
 document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveName13'){const el=document.getElementById('localName13');const name=(el?.value||'').trim();if(name.length>30){toast('الاسم طويل جدًا');return}try{if(name)localStorage.setItem('dhikr-local-name',name);else localStorage.removeItem('dhikr-local-name');toast('تم حفظ الاسم على هذا الجهاز')}catch(_){toast('تعذر حفظ الاسم')}return}if(id==='backup13'){try{const data={};for(const k of backupKeys){const v=localStorage.getItem(k);if(v!==null)data[k]=JSON.parse(v)}const u=URL.createObjectURL(new Blob([JSON.stringify({version:1,data})],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='dhikr-private-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(_){toast('تعذر تصدير البيانات')}}if(id==='restore13')document.getElementById('file13').click();if(id==='test13'){const status=document.getElementById('status13');if(!('Notification' in window)){status.textContent='الإشعارات غير مدعومة هنا';return}try{if(Notification.permission==='default')await Notification.requestPermission();status.textContent=await showDhikrNotification('هذا إشعار تجريبي','dhikr-test')?'تم إرسال إشعار تجريبي':'تعذر الإرسال. تحقق من إذن المتصفح وإعدادات الهاتف.'}catch(_){status.textContent='تعذر إرسال الإشعار'}}});
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm('استبدال بياناتك الحالية بالنسخة الاحتياطية؟'))return;for(const k of backupKeys){if(Object.hasOwn(b.data,k))localStorage.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
+
+
+/* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
+const LOCAL_LOGIN_VERSION='1.3.4';
+const LOCAL_PROFILE_KEY='dhikr-local-profile-v1';
+const LOCAL_UNLOCK_KEY='dhikr-local-unlocked-v1';
+let localUnlockedInMemory=false;
+function localProfile(){try{const p=JSON.parse(localStorage.getItem(LOCAL_PROFILE_KEY)||'null');return p&&typeof p.name==='string'&&typeof p.salt==='string'&&typeof p.hash==='string'?p:null}catch(_){return null}}
+function localIsUnlocked(p){if(!p)return false;try{return sessionStorage.getItem(LOCAL_UNLOCK_KEY)===p.hash}catch(_){return localUnlockedInMemory}}
+function localUnlock(p){localUnlockedInMemory=true;try{sessionStorage.setItem(LOCAL_UNLOCK_KEY,p.hash)}catch(_){}}
+function localLock(){localUnlockedInMemory=false;try{sessionStorage.removeItem(LOCAL_UNLOCK_KEY)}catch(_){}}
+function localSalt(){const a=new Uint8Array(16);crypto.getRandomValues(a);return btoa(String.fromCharCode(...a))}
+async function localPasswordHash(pass,salt){
+  if(!crypto?.subtle)throw new Error('crypto unavailable');
+  const bytes=Uint8Array.from(atob(salt),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes,iterations:150000,hash:'SHA-256'},key,256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+const settingsWithLocalLogin=viewS;
+viewS=function(){
+  settingsWithLocalLogin();
+  const original=document.getElementById('localName13');
+  const panel=original?.closest('.g');
+  if(!panel)return;
+  const p=localProfile(),unlocked=localIsUnlocked(p);
+  let name='';try{name=localStorage.getItem('dhikr-local-name')||''}catch(_){}
+  let form='';
+  if(!p){
+    form='<p>إنشاء دخول محلي اختياري — من دون بريد إلكتروني. يمكنك أيضًا متابعة استخدام الأذكار دون حساب.</p>'+
+      '<label for="profileName14">اسم المستخدم</label><input id="profileName14" maxlength="30" autocomplete="username" value="'+escapeUserText(name)+'" placeholder="اسم المستخدم">'+
+      '<label for="profilePassword14">كلمة المرور (٨ أحرف على الأقل)</label><input id="profilePassword14" type="password" maxlength="128" autocomplete="new-password" placeholder="كلمة المرور">'+
+      '<label for="profileConfirm14">تأكيد كلمة المرور</label><input id="profileConfirm14" type="password" maxlength="128" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">'+
+      '<button class="ch on" data-local-action="create">إنشاء الدخول المحلي</button>';
+  }else if(!unlocked){
+    form='<p>يوجد ملف محلي محفوظ على هذا الجهاز. أدخل الاسم وكلمة المرور لفتحه. يمكنك استخدام الأذكار دون تسجيل دخول.</p>'+
+      '<label for="profileName14">اسم المستخدم</label><input id="profileName14" maxlength="30" autocomplete="username" placeholder="اسم المستخدم">'+
+      '<label for="profilePassword14">كلمة المرور</label><input id="profilePassword14" type="password" maxlength="128" autocomplete="current-password" placeholder="كلمة المرور">'+
+      '<button class="ch on" data-local-action="login">دخول محلي</button>';
+  }else{
+    form='<p>أهلًا، <strong>'+escapeUserText(p.name)+'</strong>. الملف المحلي مفتوح على هذا الجهاز.</p>'+
+      '<div class="chs"><button class="ch" data-local-action="logout">تسجيل الخروج</button><button class="ch" data-local-action="remove">إزالة الدخول المحلي</button></div>';
+  }
+  panel.innerHTML=form+
+    '<p class="mut">مهم: هذا دخول محلي فقط، وليس حسابًا آمنًا على الإنترنت. الإنجازات محفوظة في المتصفح حتى دون الدخول. لا توجد مزامنة أو استعادة بكلمة المرور بعد حذف بيانات الموقع، ولا يمكن منع تكرار الأسماء بين الأجهزة.</p>'+
+    '<details><summary>النسخ الاحتياطي (اختياري)</summary><div class="chs"><button class="ch" id="backup13">تصدير بياناتي</button><button class="ch" id="restore13">استعادة نسخة</button></div></details>'+
+    '<div class="chs"><button class="ch" id="test13">اختبار الإشعار</button><button class="ch" data-local-action="refresh">تحديث التطبيق</button></div>'+
+    '<input hidden type="file" id="file13" accept="application/json,.json">'+
+    '<p class="mut">نسخة التطبيق: '+LOCAL_LOGIN_VERSION+'</p><p id="status13" role="status"></p>';
+};
+document.addEventListener('click',async e=>{
+  const button=e.target.closest('[data-local-action]');
+  if(!button)return;
+  e.preventDefault();
+  const action=button.dataset.localAction;
+  const status=document.getElementById('status13');
+  const say=t=>{if(status)status.textContent=t};
+  if(action==='refresh'){
+    say('التحقق من التحديث...');
+    try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update()}catch(_){}
+    location.reload();return;
+  }
+  if(action==='logout'){localLock();render();return}
+  if(action==='remove'){
+    if(!confirm('إزالة اسم الدخول المحلي وكلمة مروره؟ لن تُحذف إنجازات الأذكار.'))return;
+    try{localStorage.removeItem(LOCAL_PROFILE_KEY);localStorage.removeItem('dhikr-local-name')}catch(_){}
+    localLock();render();return;
+  }
+  const p=localProfile(),name=(document.getElementById('profileName14')?.value||'').trim();
+  const password=document.getElementById('profilePassword14')?.value||'';
+  if(!name||name.length>30){say('أدخل اسم مستخدم صحيحًا (حتى ٣٠ حرفًا).');return}
+  if(!password){say('أدخل كلمة المرور.');return}
+  if(action==='create'){
+    if(p){say('يوجد ملف دخول محلي بالفعل على هذا الجهاز.');return}
+    if(password.length<8){say('كلمة المرور يجب أن تتكون من ٨ أحرف على الأقل.');return}
+    if(password!==(document.getElementById('profileConfirm14')?.value||'')){say('تأكيد كلمة المرور غير مطابق.');return}
+  }else if(action==='login'){
+    if(!p){say('لا يوجد ملف دخول محلي حتى الآن.');return}
+    if(name!==p.name){say('اسم المستخدم أو كلمة المرور غير صحيح.');return}
+  }else return;
+  button.disabled=true;say('جارٍ التحقق...');
+  try{
+    if(action==='create'){
+      const salt=localSalt(),hash=await localPasswordHash(password,salt);
+      const next={name,salt,hash};
+      localStorage.setItem(LOCAL_PROFILE_KEY,JSON.stringify(next));
+      localStorage.setItem('dhikr-local-name',name);
+      localUnlock(next);render();
+    }else{
+      const hash=await localPasswordHash(password,p.salt);
+      if(hash!==p.hash){say('اسم المستخدم أو كلمة المرور غير صحيح.');return}
+      localUnlock(p);render();
+    }
+  }catch(_){say('تعذّر استخدام الدخول المحلي. تأكد من فتح الموقع عبر HTTPS والسماح بالتخزين.')}
+  finally{button.disabled=false}
+});
+const renderWithUpdateNotice=render;
+render=function(){
+  renderWithUpdateNotice();
+  if(tab==='h'&&!document.getElementById('versionNotice14')){
+    const list=document.getElementById('ls');
+    if(list)list.insertAdjacentHTML('afterbegin','<div id="versionNotice14" class="g version-notice" data-go="s" role="link" tabindex="0">✓ إصدار '+LOCAL_LOGIN_VERSION+' · دخول محلي اختياري من الإعدادات</div>');
+  }
+};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='versionNotice14'){tab='s';render()}});
+render();
