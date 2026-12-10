@@ -180,3 +180,20 @@ header.hm .pg{display:none}
 .c.dhikr-celebrate{outline:2px solid var(--acc);outline-offset:-2px}
 #localName13{display:block;width:100%;min-height:44px;margin:10px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 @media(prefers-reduced-motion:reduce){.c,.c .bar i,.pg2 i{transition:none!important}}
+
+/* Local optional profile and clearly visible installed release. */
+#profileName14,#profilePassword14,#profileConfirm14{
+  display:block;width:100%;min-height:48px;margin:6px 0 14px;padding:12px;
+  border:1px solid var(--bd);border-radius:12px;
+  background:var(--card);color:var(--ink);font:inherit;
+}
+#profileName14:focus-visible,#profilePassword14:focus-visible,#profileConfirm14:focus-visible{
+  outline:2px solid var(--acc);outline-offset:2px;
+}
+.version-notice{
+  margin:8px 0 14px;padding:10px 14px;text-align:center;
+  font-family:system-ui,-apple-system,sans-serif;font-size:12px;
+  cursor:pointer;touch-action:manipulation;
+}
+#status13{min-height:1.6em}
+details{margin-top:12px}details summary{cursor:pointer;min-height:42px}
