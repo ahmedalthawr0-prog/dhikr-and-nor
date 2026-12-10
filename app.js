@@ -248,7 +248,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;tr
 
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.3.5';
+const LOCAL_LOGIN_VERSION='1.3.6';
 const LOCAL_PROFILE_KEY='dhikr-local-profile-v1';
 const LOCAL_UNLOCK_KEY='dhikr-local-unlocked-v1';
 let localUnlockedInMemory=false;
@@ -382,25 +382,13 @@ const viewHomeWithLogo=viewH;
 viewH=function(){
   reconcileDhikrStreak();
   viewHomeWithLogo();
-  const list=document.getElementById('ls');
-  const oldGoal=list?.querySelector('.hs');
+  const oldGoal=document.querySelector('#ls .hs');
   if(!oldGoal)return;
-  const completed=streak();
-  const goal=nextMs(completed);
-  const remaining=Math.max(0,goal-completed);
-  const todaySaved=DY.includes(fd(new Date()));
   const brand=document.createElement('section');
   brand.className='dhikr-brand-panel';
   brand.innerHTML='<img class="dhikr-brand-image" src="assets/logo.jpg" alt="شعار ذكر ونور باللون الزمردي والذهبي" decoding="async" fetchpriority="high">'+
     '<div class="dhikr-brand-copy"><strong>ذِكْرٌ وَنُورٌ</strong><span>وردٌ من الذكر، ونورٌ للقلب</span></div>';
   oldGoal.before(brand);
-  oldGoal.classList.add('dhikr-goal-card');
-  oldGoal.innerHTML='<div class="dhikr-goal-head"><div><span class="dhikr-overline">رِحْلَتُكَ مَعَ الذِّكْرِ</span><h2>أيام الحماس</h2></div><div class="dhikr-streak-number"><b>'+ar(completed)+'</b><small>يوم متتالٍ</small></div></div>'+
-    '<div class="dhikr-goal-status"><span>الهدف الحالي</span><b>'+ar(goal)+' أيام</b></div>'+
-    '<div class="dhikr-goal-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+Math.min(goal,completed)+'"><i style="width:'+Math.min(100,completed/goal*100)+'%"></i></div>'+
-    '<div class="dhikr-goal-help"><span>'+(todaySaved?'✓ تم احتساب إنجاز اليوم':'أكمل أذكار الصباح أو المساء لاحتساب اليوم')+'</span><span>'+(remaining?'باقي '+ar(remaining)+' يوم':'اكتمل الهدف')+'</span></div>'+
-    weekStrip()+
-    '<p class="dhikr-goal-footnote">يتغيّر هدفك تلقائيًا: ٣ ثم ٧ ثم ١٤ ثم ٣٠ يومًا، بعد إكمال كل مرحلة في أيام مختلفة.</p>';
 };
 /* تأكيد تحديث الواجهة بعد استرجاع التقدم أو فتح التطبيق. */
 reconcileDhikrStreak();
