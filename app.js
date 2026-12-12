@@ -248,7 +248,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;tr
 
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.4.0';
+const LOCAL_LOGIN_VERSION='1.4.1';
 const LOCAL_PROFILE_KEY='dhikr-local-profile-v1';
 const LOCAL_UNLOCK_KEY='dhikr-local-unlocked-v1';
 let localUnlockedInMemory=false;
@@ -395,7 +395,7 @@ reconcileDhikrStreak();
 render();
 
 
-/* Favorites and section polish 1.4.0 — entirely local, no account required. */
+/* Favorites and section polish 1.4.1 — entirely local, no account required. */
 const FAVORITES_KEY='adhkar-favorites-v1';
 let FAV=[];
 try{
@@ -533,7 +533,7 @@ document.addEventListener('click',e=>{
 render();
 
 
-/* Offline calendar reminders 1.4.0: the phone Calendar can notify even after the website closes. */
+/* Offline calendar reminders 1.4.1: the phone Calendar can notify even after the website closes. */
 const settingsWithCalendar=viewS;
 viewS=function(){
   settingsWithCalendar();
