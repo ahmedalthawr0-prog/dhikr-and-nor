@@ -211,11 +211,11 @@ details{margin-top:12px}details summary{cursor:pointer;min-height:42px}
 /* Optional card appearances only. Classic retains existing rules. */
 .card-style-options{flex-wrap:wrap}
 .card-style-preview{cursor:default;pointer-events:none}
-:root[data-card-style="royal"] body:is([data-active-tab="o"],[data-active-tab="s"]) .c{--ink:#fff5da;--mut:#e1d7bc;--acc:#f2d18a;--acc2:#235c53;--ok:#e8c67d;--bd:#ad8d50;color:var(--ink);background:linear-gradient(145deg,#14675b,#073c39);border:1px solid #c8a667;border-radius:20px;box-shadow:inset 0 0 0 3px #ffffff0b,0 4px 12px #0002;-webkit-backdrop-filter:none;backdrop-filter:none}
-:root[data-card-style="royal"] body:is([data-active-tab="o"],[data-active-tab="s"]) .c :is(.t,.f,.s,.b,.ic){color:var(--ink)}
-:root[data-card-style="royal"] body:is([data-active-tab="o"],[data-active-tab="s"]) .c .bar i{background:#e8c67d}
-:root[data-card-style="royal"] body:is([data-active-tab="o"],[data-active-tab="s"]) .c:active{background:#14594f}
-:root[data-card-style="royal"] body:is([data-active-tab="o"],[data-active-tab="s"]) .c.done{opacity:.85;border-color:#f5dc9c}
+:root[data-card-style="royal"] body:is([data-active-tab="m"],[data-active-tab="e"],[data-active-tab="o"],[data-active-tab="w"],[data-active-tab="f"],[data-active-tab="s"]) :is(.c,.fav-item){--ink:#fff5da;--mut:#e1d7bc;--acc:#f2d18a;--acc2:#235c53;--ok:#e8c67d;--bd:#ad8d50;color:var(--ink);background:linear-gradient(145deg,#14675b,#073c39);border:1px solid #c8a667;border-radius:20px;box-shadow:inset 0 0 0 3px #ffffff0b,0 4px 12px #0002;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-card-style="royal"] body:is([data-active-tab="m"],[data-active-tab="e"],[data-active-tab="o"],[data-active-tab="w"],[data-active-tab="f"],[data-active-tab="s"]) :is(.c,.fav-item) :is(.t,.f,.s,.b,.ic){color:var(--ink)}
+:root[data-card-style="royal"] body:is([data-active-tab="m"],[data-active-tab="e"],[data-active-tab="o"],[data-active-tab="w"],[data-active-tab="f"],[data-active-tab="s"]) :is(.c,.fav-item) .bar i{background:#e8c67d}
+:root[data-card-style="royal"] body:is([data-active-tab="m"],[data-active-tab="e"],[data-active-tab="o"],[data-active-tab="w"],[data-active-tab="f"],[data-active-tab="s"]) :is(.c,.fav-item):active{background:#14594f}
+:root[data-card-style="royal"] body:is([data-active-tab="m"],[data-active-tab="e"],[data-active-tab="o"],[data-active-tab="w"],[data-active-tab="f"],[data-active-tab="s"]) :is(.c,.fav-item).done{opacity:.85;border-color:#f5dc9c}
 
 /* The original card style is the unchanged pre-1.3.8 design. */
 
@@ -267,3 +267,40 @@ body[data-active-tab="w"] #ls>.g:first-of-type{border:1px solid color-mix(in srg
 /* Hide the unwanted square/counter ornament on the right of the streak panel. */
 body[data-active-tab="h"] .hs .stn{display:none!important}
 body[data-active-tab="h"] .hs>div:first-child{gap:0!important}
+
+/* Favorites: distinct plum-and-rose theme, separate from the emerald home banner. */
+.section-banner--fav{--section-a:#713d73;--section-b:#351b51}
+.tile-favorite{background:linear-gradient(125deg,#875080,#412654)!important;border-color:#e0bbd2!important;color:#fff4fb!important}
+.tile-favorite>span{color:#ffd2e6}
+.tile-favorite small{color:#f5ddea!important}
+body[data-active-tab="f"] .fav-toolbar .ch{border-color:#ad739e}
+body[data-active-tab="f"] .fav-item{border-color:color-mix(in srgb,#b47eaa 62%,var(--bd));box-shadow:0 4px 16px rgba(72,28,69,.13)}
+body[data-active-tab="f"] .fav-item-heading{color:#af649a}
+body[data-active-tab="f"] .fav-gold,body[data-active-tab="f"] .fav-empty-symbol{color:#d39ac4}
+body[data-active-tab="f"] .fav-empty h2{color:#9e5a89}
+body[data-active-tab="f"] .fav-empty .ch.on{background:#713d73;color:#fff}
+:root[data-card-style="royal"] body[data-active-tab="f"] .fav-item-heading{color:#f2d18a}
+
+/* Roadmap: stages appear even before the first three days are completed. */
+.goal-stages{margin-top:18px;border-top:1px solid var(--bd);padding-top:12px}
+.goal-stages h3{margin:0 0 12px;color:var(--ink);font-size:19px;text-align:center}
+.goal-stage-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.goal-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:72px;padding:8px 3px;border-radius:13px;border:1px solid var(--bd);background:color-mix(in srgb,var(--card) 86%,var(--acc2));color:var(--mut);text-align:center}
+.goal-stage strong{font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.goal-stage span{font-size:12px}
+.goal-stage em{position:absolute;top:3px;inset-inline-end:7px;font-size:13px;font-style:normal}
+.goal-stage.current{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ink)}
+.goal-stage.reached{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc)}
+.goal-stage-hint{margin:12px 0 0;color:var(--mut);line-height:1.8;text-align:center;font-size:13px}
+@media(min-width:480px){.goal-stage-track{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* Separate local profiles; keep tap targets readable on small Android screens. */
+#profileNewName,#profileNewPassword,#profileNewConfirm{
+  display:block;width:100%;min-height:48px;margin:6px 0 14px;padding:12px;
+  border:1px solid var(--bd);border-radius:12px;background:var(--card);
+  color:var(--ink);font:inherit
+}
+.local-auth-group{margin:14px 0;padding:14px 0;border-top:1px solid var(--bd)}
+.local-auth-group h3{font-size:19px;color:var(--acc);margin:0 0 12px}
+.local-import-option{display:flex;align-items:flex-start;gap:8px;line-height:1.65;margin:10px 0}
+.local-import-option input{width:20px;height:20px;flex-shrink:0;margin-top:3px;accent-color:var(--acc)}
