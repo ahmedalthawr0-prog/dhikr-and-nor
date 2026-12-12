@@ -1,6 +1,6 @@
 /* ذكر ونور — تسجيل عامل الخدمة وتحديث النسخة بدون مسح بيانات الأذكار. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  const VERSION = '1.5.0';
+  const VERSION = '1.5.1';
   let refreshed = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (refreshed) return;
