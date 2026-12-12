@@ -304,3 +304,39 @@ body[data-active-tab="f"] .fav-empty .ch.on{background:#713d73;color:#fff}
 .local-auth-group h3{font-size:19px;color:var(--acc);margin:0 0 12px}
 .local-import-option{display:flex;align-items:flex-start;gap:8px;line-height:1.65;margin:10px 0}
 .local-import-option input{width:20px;height:20px;flex-shrink:0;margin-top:3px;accent-color:var(--acc)}
+
+
+/* 1.5.1 — Home shortcuts harmonized with morning, evening and favorites. */
+/* Only these four home tiles change; the original interface and other sections stay untouched. */
+body[data-active-tab="h"] .tiles > .tile:is([data-go="o"],[data-go="w"],[data-go="p"],[data-go="t"]){
+  color:#fff9ed;
+  border:1px solid rgba(255,244,218,.36);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 5px 16px rgba(2,27,29,.17);
+  text-shadow:0 1px 2px rgba(0,0,0,.15);
+  touch-action:manipulation;
+  transition:filter .15s ease, box-shadow .15s ease;
+}
+body[data-active-tab="h"] .tiles > .tile[data-go="o"]{
+  background:linear-gradient(135deg,#237f76 0%,#105a57 100%);
+}
+body[data-active-tab="h"] .tiles > .tile[data-go="w"]{
+  background:linear-gradient(135deg,#638975 0%,#38695c 100%);
+}
+body[data-active-tab="h"] .tiles > .tile[data-go="p"]{
+  background:linear-gradient(135deg,#527998 0%,#304d70 100%);
+}
+body[data-active-tab="h"] .tiles > .tile[data-go="t"]{
+  background:linear-gradient(135deg,#b17750 0%,#845139 100%);
+}
+body[data-active-tab="h"] .tiles > .tile:is([data-go="o"],[data-go="w"],[data-go="p"],[data-go="t"]):active{
+  filter:brightness(1.12);
+}
+body[data-active-tab="h"] .tiles > .tile:is([data-go="o"],[data-go="w"],[data-go="p"],[data-go="t"]):focus-visible{
+  outline:3px solid #f1d491;
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion:reduce){
+  body[data-active-tab="h"] .tiles > .tile:is([data-go="o"],[data-go="w"],[data-go="p"],[data-go="t"]){transition:none}
+}
