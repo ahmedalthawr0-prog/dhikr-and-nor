@@ -263,3 +263,7 @@ body[data-active-tab="w"] #ls>.g:first-of-type{border:1px solid color-mix(in srg
 .calendar-setup .ch{min-height:45px;padding:10px 14px}
 @media(max-width:370px){.section-banner{gap:9px;padding:14px 10px}.section-banner-icon{width:50px;height:50px;font-size:27px}.section-banner-copy strong{font-size:20px}.fav-item-footer .chs{gap:5px}.fav-item-footer .ch{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.section-banner,.fav-action,.fav-item{transition:none!important}}
+
+/* Hide the unwanted square/counter ornament on the right of the streak panel. */
+body[data-active-tab="h"] .hs .stn{display:none!important}
+body[data-active-tab="h"] .hs>div:first-child{gap:0!important}
