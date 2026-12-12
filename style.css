@@ -158,7 +158,7 @@ header.hm .pg{display:none}
 .sp-lg::after{content:'';position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.38) 50%,transparent 60%);transform:translateX(-120%);animation:shn2 2.4s 1.3s ease-in-out infinite}
 .sp-z .sp-t{display:none}
 .sp-z .sp-s{margin-top:38px;font-size:24px;animation:fup 1.4s 1.3s both}
-.pt{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#f3d98b;opacity:0;animation:rise 4s linear infinite}
+#spl .pt{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#f3d98b;opacity:0;animation:rise 4s linear infinite}
 @keyframes lgi{from{opacity:0;transform:scale(.7) translateY(20px);filter:blur(10px)}
 }
 @keyframes flt{50%{transform:translateY(-8px)}
