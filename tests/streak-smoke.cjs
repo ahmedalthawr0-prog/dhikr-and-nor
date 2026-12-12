@@ -30,7 +30,7 @@ const ctx={
   fd:d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),
   today:()=>new DateAtThreeDays().toDateString(),
   sd:()=>({}),ss:()=>{},
-  localStorage:{setItem:(k,v)=>cache.set(k,v)}
+  DhikrStore:{setItem:(k,v)=>cache.set(k,v)}
 };
 vm.runInNewContext(reconcile[0]+';'+streak[0]+';reconcileDhikrStreak();',ctx);
 assert.equal(ctx.DY.length,3,'Only three completed calendar days should be counted');
