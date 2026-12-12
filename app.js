@@ -521,7 +521,7 @@ document.addEventListener('click',e=>{
     FAV.splice(i,1);saveFavorites();viewFavorites();return;
   }
   if(copyButton){
-    navigator.clipboard?.writeText(item.t+' — ذكر ونور').then(()=>toast('تم نسخ الذكر'),()=>toast('تعذّر النسخ')).catch(()=>{});
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(item.t+' — ذكر ونور').then(()=>toast('تم نسخ الذكر')).catch(()=>toast('تعذّر النسخ'));}else{const field=document.createElement('textarea');field.value=item.t+' — ذكر ونور';document.body.appendChild(field);field.select();try{document.execCommand('copy');toast('تم نسخ الذكر')}catch(_){toast('تعذّر النسخ')}field.remove();}
     return;
   }
   if(wardButton){
@@ -531,3 +531,57 @@ document.addEventListener('click',e=>{
   }
 },true);
 render();
+
+
+/* Offline calendar reminders 1.4.0: the phone Calendar can notify even after the website closes. */
+const settingsWithCalendar=viewS;
+viewS=function(){
+  settingsWithCalendar();
+  const timeInput=document.getElementById('t2');
+  const panel=timeInput?.closest('.g');
+  if(!panel||panel.querySelector('#exportCalendar16'))return;
+  panel.insertAdjacentHTML('beforeend','<div class="calendar-setup"><h3>تذكير حتى عند إغلاق التطبيق</h3><p>يمكنك تنزيل مواعيد الأذكار اليومية، ثم إضافتها إلى تقويم هاتفك. بعد الاستيراد وتفعيل تنبيهات التقويم، يستطيع التقويم تذكيرك حتى عندما يكون «ذكر ونور» مغلقًا. إشعارات الموقع وحدها تعمل أثناء فتحه فقط.</p><button type="button" class="ch on" id="exportCalendar16">إضافة تذكيرات إلى تقويم الهاتف</button><p id="calendarStatus16" role="status" class="nt">اختر أوقات الصباح والمساء أعلاه أولًا. لا تُضِف الملف أكثر من مرة حتى لا تتكرر المواعيد.</p></div>');
+};
+function reminderCalendarDate(time){
+  const match=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(time||'');
+  if(!match)return null;
+  const d=new Date();d.setHours(Number(match[1]),Number(match[2]),0,0);
+  if(d.getTime()<=Date.now())d.setDate(d.getDate()+1);
+  const two=x=>String(x).padStart(2,'0');
+  return String(d.getFullYear())+two(d.getMonth()+1)+two(d.getDate())+'T'+two(d.getHours())+two(d.getMinutes())+'00';
+}
+function reminderCalendarText(x){
+  return String(x).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+}
+function downloadDhikrCalendar(){
+  const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const events=[['morning',S.t1||'06:00','أذكار الصباح'],['evening',S.t2||'17:00','أذكار المساء']];
+  if(W.length)events.push(['wird',S.t3||'20:00','وردي الخاص']);
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dhikr and Nur//Daily reminders//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  let count=0;
+  for(const [id,time,title] of events){
+    const start=reminderCalendarDate(time);
+    if(!start)continue;
+    const label=reminderCalendarText(title+' - ذكر ونور');
+    lines.push('BEGIN:VEVENT','UID:dhikr-nur-'+id+'@ahmedalthawr0-prog.github.io','DTSTAMP:'+now,
+      'DTSTART:'+start,'RRULE:FREQ=DAILY','SUMMARY:'+label,'DESCRIPTION:'+label,
+      'BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:'+label,'END:VALARM','END:VEVENT');
+    count++;
+  }
+  if(!count)throw new Error('Invalid reminder times');
+  lines.push('END:VCALENDAR');
+  const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='dhikr-daily-reminders.ics';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  return count;
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#exportCalendar16'))return;
+  e.preventDefault();
+  const status=document.getElementById('calendarStatus16');
+  try{
+    const n=downloadDhikrCalendar();
+    if(status)status.textContent='تم تنزيل '+ar(n)+' من مواعيد الذكر. افتح الملف في تقويم الهاتف، وافق على إضافته، وفعّل إشعارات تطبيق التقويم. التنبيه بعد إغلاق الموقع يعتمد على التقويم.';
+  }catch(_){if(status)status.textContent='تعذّر إعداد الملف. تأكد من صحة الأوقات أو أعد المحاولة.'}
+},true);
