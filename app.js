@@ -248,7 +248,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;tr
 
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.3.9';
+const LOCAL_LOGIN_VERSION='1.4.0';
 const LOCAL_PROFILE_KEY='dhikr-local-profile-v1';
 const LOCAL_UNLOCK_KEY='dhikr-local-unlocked-v1';
 let localUnlockedInMemory=false;
