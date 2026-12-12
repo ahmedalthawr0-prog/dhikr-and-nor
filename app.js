@@ -393,3 +393,141 @@ viewH=function(){
 /* تأكيد تحديث الواجهة بعد استرجاع التقدم أو فتح التطبيق. */
 reconcileDhikrStreak();
 render();
+
+
+/* Favorites and section polish 1.4.0 — entirely local, no account required. */
+const FAVORITES_KEY='adhkar-favorites-v1';
+let FAV=[];
+try{
+  const savedFavorites=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');
+  if(Array.isArray(savedFavorites))FAV=savedFavorites.filter(x=>x&&typeof x.id==='string'&&typeof x.t==='string').slice(0,150);
+}catch(_){}
+function saveFavorites(){
+  try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(FAV.slice(0,150)))}catch(_){}
+}
+function favoriteFromKey(key){
+  const item=byKey(key);
+  if(!item||typeof item.t!=='string'||!item.t.trim())return null;
+  const title=item.f||'ذكر مختار';
+  return {id:item.t.trim(),t:item.t,f:String(title),n:Math.max(1,Math.min(1000,Number(item.n)||1))};
+}
+function isFavorite(id){return FAV.some(x=>x.id===id)}
+function refreshFavoriteButtons(){
+  if(!['m','e','o','w'].includes(tab))return;
+  document.querySelectorAll('#ls .c[data-k]').forEach(card=>{
+    const item=favoriteFromKey(card.dataset.k);
+    if(!item)return;
+    const row=card.querySelector('.r');
+    if(!row)return;
+    let button=card.querySelector('[data-fav-toggle]');
+    if(!button){
+      button=document.createElement('button');
+      button.type='button';button.className='fav-action';
+      button.dataset.favToggle=card.dataset.k;
+      row.appendChild(button);
+    }
+    const selected=isFavorite(item.id);
+    button.textContent=selected?'♥':'♡';
+    button.setAttribute('aria-pressed',String(selected));
+    button.setAttribute('aria-label',selected?'إزالة من المفضلة':'إضافة إلى المفضلة');
+    button.title=selected?'إزالة من المفضلة':'إضافة إلى المفضلة';
+  });
+}
+function prettySection(name,icon,desc,kind){
+  return '<section class="section-banner section-banner--'+kind+'">'+
+    '<div class="section-banner-icon" aria-hidden="true">'+icon+'</div>'+
+    '<div class="section-banner-copy"><strong>'+name+'</strong><span>'+desc+'</span></div></section>';
+}
+function viewFavorites(){
+  clr();
+  document.body.dataset.activeTab='f';
+  document.querySelector('header')?.classList.remove('hm');
+  $('gr').textContent='المفضلة';
+  const subtitle=$('sk');if(subtitle)subtitle.textContent='مساحتك الخاصة للذكر';
+  const reset=$('rst');if(reset)reset.style.display='none';
+  const search=$('sbw');if(search)search.hidden=true;
+  $('nv').innerHTML=TABS.map(t=>'<button class="'+(t[0]==='o'?'on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('');
+  let body=prettySection('أذكاري المفضّلة','♥','احتفظ بما تحب قراءته، وأضفه إلى وردك متى شئت.','fav');
+  body+='<div class="fav-toolbar"><span>'+ar(FAV.length)+' من الأذكار المحفوظة</span><button type="button" class="ch" data-go="o">تصفّح الأذكار</button></div>';
+  if(!FAV.length){
+    body+='<div class="g fav-empty"><div class="fav-empty-symbol" aria-hidden="true">♡</div><h2>المفضّلة فارغة حاليًا</h2><p>افتح أي ذكر واضغط علامة القلب لإضافته هنا. ستُحفظ المفضّلة على هذا الجهاز.</p><button class="ch on" type="button" data-go="o">تصفّح الأذكار الآن</button></div>';
+  }else{
+    FAV.forEach((item,index)=>{
+      body+='<article class="g fav-item">'+
+        '<div class="fav-item-heading"><span class="fav-gold">♥</span><strong>'+escapeUserText(item.f||'ذكر مختار')+'</strong></div>'+
+        '<p class="t">'+escapeUserText(item.t)+'</p>'+
+        '<div class="fav-item-footer"><span class="fav-note">'+ar(item.n)+' '+(item.n===1?'مرة':'مرات')+'</span>'+
+        '<div class="chs"><button class="ch" type="button" data-fav-copy="'+index+'">نسخ</button>'+
+        '<button class="ch" type="button" data-fav-ward="'+index+'">إضافة لوردي</button>'+
+        '<button class="ch fav-remove" type="button" data-fav-remove="'+index+'">إزالة</button></div></div></article>';
+    });
+  }
+  $('ls').innerHTML=body;
+}
+function decorateSections(){
+  document.body.dataset.activeTab=tab;
+  if(tab==='h'){
+    const tiles=document.querySelector('#ls .tiles:not(.ot)');
+    if(tiles&&!tiles.querySelector('[data-go="f"]'))tiles.insertAdjacentHTML('beforeend','<button type="button" class="tile tile-favorite" data-go="f"><span aria-hidden="true">♥</span> المفضّلة <small>'+ar(FAV.length)+' محفوظة</small></button>');
+  }
+  if(tab==='o'){
+    const tiles=document.querySelector('#ls .tiles.ot');
+    if(tiles&&OC===null&&!QS.trim()&&!tiles.querySelector('[data-go="f"]')){
+      tiles.insertAdjacentHTML('afterbegin','<button type="button" class="tile tile-favorite" data-go="f"><span aria-hidden="true">♥</span> المفضّلة <small>'+ar(FAV.length)+' محفوظة</small></button>');
+    }
+    const list=$('ls');
+    if(list&&!list.querySelector('.section-banner')){
+      list.insertAdjacentHTML('afterbegin',prettySection(OC===null?'عالم الأذكار':'أذكار من كل مناسبة','✦',OC===null?'اختر قسمًا أو ابحث عن ذكر يناسب وقتك.':'اقرأ الأذكار، وأضف ما تحب إلى المفضّلة.','o'));
+    }
+  }
+  if(tab==='w'&&!$('ls').querySelector('.section-banner')){
+    $('ls').insertAdjacentHTML('afterbegin',prettySection('وردي الخاص','❋',W.length?ar(W.length)+' من الأذكار في وردك اليومي.':'اصنع وردك الخاص من الأذكار التي تختارها.','w'));
+  }
+  if(tab==='p'&&!$('ls').querySelector('.section-banner')){
+    $('ls').insertAdjacentHTML('afterbegin',prettySection('رحلة الإنجاز','✧','كل يوم من المواظبة خطوة جميلة.','p'));
+  }
+  if(tab==='t'&&!$('ls').querySelector('.section-banner')){
+    $('ls').insertAdjacentHTML('afterbegin',prettySection('المسبحة','◉','ذكرٌ خفيف، وعدادٌ يتابع تسبيحاتك.','t'));
+  }
+  refreshFavoriteButtons();
+}
+const renderBeforeFavorites=render;
+render=function(){
+  document.body.dataset.activeTab=tab;
+  if(tab==='f'){viewFavorites();return}
+  renderBeforeFavorites();
+  decorateSections();
+};
+document.addEventListener('click',e=>{
+  const favoriteButton=e.target.closest('[data-fav-toggle]');
+  const removeButton=e.target.closest('[data-fav-remove]');
+  const copyButton=e.target.closest('[data-fav-copy]');
+  const wardButton=e.target.closest('[data-fav-ward]');
+  if(!favoriteButton&&!removeButton&&!copyButton&&!wardButton)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(favoriteButton){
+    const item=favoriteFromKey(favoriteButton.dataset.favToggle);
+    if(!item)return;
+    const index=FAV.findIndex(x=>x.id===item.id);
+    if(index>=0)FAV.splice(index,1);
+    else FAV.unshift(item);
+    saveFavorites();refreshFavoriteButtons();return;
+  }
+  const button=removeButton||copyButton||wardButton;
+  const i=Number(button.dataset.favRemove??button.dataset.favCopy??button.dataset.favWard);
+  if(!Number.isInteger(i)||i<0||i>=FAV.length)return;
+  const item=FAV[i];
+  if(removeButton){
+    FAV.splice(i,1);saveFavorites();viewFavorites();return;
+  }
+  if(copyButton){
+    navigator.clipboard?.writeText(item.t+' — ذكر ونور').then(()=>toast('تم نسخ الذكر'),()=>toast('تعذّر النسخ')).catch(()=>{});
+    return;
+  }
+  if(wardButton){
+    if(W.some(w=>w.t===item.t)){toast('هذا الذكر موجود في وردك بالفعل');return}
+    W.push({f:item.f,t:item.t,n:item.n});
+    sw();toast('تمت إضافة الذكر إلى وردك');return;
+  }
+},true);
+render();
