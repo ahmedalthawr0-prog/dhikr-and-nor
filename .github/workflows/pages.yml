@@ -42,6 +42,8 @@ jobs:
         run: node tests/auth-home.cjs
       - name: Validate banner SVG image
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('assets/home-banner.svg')"
+      - name: Verify installed icon and short 3-stage opening
+        run: node tests/launch-icons.cjs
       - name: Prepare public site
         run: |
           mkdir -p _site
