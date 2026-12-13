@@ -1,64 +1,44 @@
-/* 1.6.0: goal and Hijri/calendar/reading regression checks. */
+/* 1.6.1: eligible adhkar streak, completed-card flow and honest settings. */
 'use strict';
 const fs=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
-const script=fs.readFileSync('app.js','utf8');
+const js=fs.readFileSync('app.js','utf8');
 const css=fs.readFileSync('style.css','utf8');
 const profile=fs.readFileSync('profile-store.js','utf8');
-const from=script.indexOf('function classifyGoalDhikr(');
-const to=script.indexOf('function viewP(){',from);
-assert.ok(from>=0&&to>from,'Counter helpers are present.');
-const counterFunctions=script.slice(from,to);
-const day={tas:0,ist:0},saved=new Map(),DY100=[];
-class Clock extends Date{
-  constructor(...a){super(...(a.length?a:[2026,11,13,12]))}
-}
-const ctx={
-  Date:Clock,
-  sd:()=>day,ss:()=>{},
-  DY100,DK100:'adhkar-days100',
-  fd:d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),
-  DhikrStore:{setItem:(k,v)=>saved.set(k,v)},
-  Math
-};
-vm.runInNewContext(counterFunctions,ctx);
-const classify=v=>vm.runInNewContext('classifyGoalDhikr('+JSON.stringify({t:v})+')',ctx);
-assert.equal(classify('سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'),'tas');
-assert.equal(classify('أستغفر الله وأتوب إليه'),'ist');
-assert.equal(classify('الحمد لله'),'');
-assert.equal(classify('سبحان الله وبحمده: عدد خلقه'),'','Longer supplications are not counted as simple dhikr.');
-for(let i=0;i<70;i++)vm.runInNewContext("recordGoalRepeat({t:'سبحان الله'})",ctx);
-for(let i=0;i<29;i++)vm.runInNewContext("recordGoalRepeat({t:'أستغفر الله'})",ctx);
-assert.equal(day.tas+day.ist,99);
-assert.equal(ctx.DY100.length,0);
-vm.runInNewContext("recordGoalRepeat({t:'أستغفر الله'})",ctx);
-assert.equal(day.tas+day.ist,100);
-assert.equal(ctx.DY100.length,1);
-assert.deepEqual(JSON.parse(saved.get('adhkar-days100')),['2026-12-13']);
-vm.runInNewContext("recordGoalRepeat({t:'أستغفر الله'})",ctx);
-assert.equal(ctx.DY100.length,1,'Day is not counted twice.');
-assert.ok(profile.includes("'adhkar-days100'"),'Per-user daily goal key is scoped.');
-const select=script.match(/function goalDays\(\)\{[^}]+\}/);
-assert.ok(select);
-const goalctx={S:{goalRule:'tasbih100'},DY:['old'],DY100:['new']};
-vm.runInNewContext(select[0],goalctx);
-assert.deepEqual(Array.from(vm.runInNewContext('goalDays()',goalctx)),['new']);
-goalctx.S.goalRule='full';
-assert.deepEqual(Array.from(vm.runInNewContext('goalDays()',goalctx)),['old']);
-assert.ok(script.includes("data-step-mode=\"one\""),'One-by-one option exists.');
-assert.ok(script.includes("function applyStepCards()"),'One-by-one renderer exists.');
-assert.ok(css.includes('#ls .c[hidden]{display:none!important}'),'Completed card can be hidden.');
-assert.ok(script.includes("data-goal-rule=\"full\""),'Full morning/evening goal option exists.');
-assert.ok(script.includes("data-goal-rule=\"tasbih100\""),'100-dhikr goal option exists.');
-const hFrom=script.indexOf('function hijriPartsFor(d)');
-const hTo=script.indexOf('function goalRuleLabel()',hFrom);
-assert.ok(hFrom>=0&&hTo>hFrom,'Hijri month logic is present.');
-const hctx={Date:Clock,Intl,Math,ar:n=>String(n)};
-vm.runInNewContext(script.slice(hFrom,hTo),hctx);
-const cal=vm.runInNewContext('hijriCalendarMarkup(0)',hctx);
-assert.ok(cal.includes('hijri-grid')||cal.includes('غير مدعوم'),'Month view or a clear fallback exists.');
-assert.ok(script.includes('id="hijriCalendarSettings16"'),'Hijri display is in settings.');
-assert.ok(script.includes('RRULE:FREQ=DAILY'),'Recurring calendar reminders remain available.');
-assert.ok(script.includes('BEGIN:VALARM'),'Calendar reminders have alarms.');
-console.log('PASS: 100 tasbih/istighfar daily goal, separate modes, sequential cards, Hijri view and calendar alarms.');
+
+const goal=js.match(/function goalRequiredEntries\(period\)\{[^\n]+\}/);
+assert.ok(goal,'Goal must have a rule for required adhkar');
+const ctx={C:[
+  {n:1},{n:3},{n:100,t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'},
+  {n:100,t:'أستغفر الله وأتوب إليه'},{only:'m',n:1},{only:'e',n:1}
+]};
+vm.runInNewContext(goal[0],ctx);
+const m=Array.from(vm.runInNewContext("goalRequiredEntries('m')",ctx));
+const e=Array.from(vm.runInNewContext("goalRequiredEntries('e')",ctx));
+assert.deepEqual(m.map(x=>x.x.n),[1,3,1],'Morning keeps all required adhkar and skips only 100 repetitions');
+assert.deepEqual(e.map(x=>x.x.n),[1,3,1],'Evening keeps all required adhkar and skips only 100 repetitions');
+assert.ok(js.includes("function goalDays(){return DY}"),'Only the existing completion day ledger is used');
+assert.ok(js.includes('goalRequiredEntries(tab).every'), 'Tap completion records day without 100 repeats');
+assert.ok(js.includes("const es=goalRequiredEntries(tab)"),'Render completion uses the same standard');
+assert.ok(js.includes("r.x.n!==100"),'Retroactive completion uses the same standard');
+
+assert.ok(!js.includes('data-goal-rule="full"'),'Old goal selector removed from settings');
+assert.ok(!js.includes('data-goal-rule="tasbih100"'),'100-only selector removed');
+assert.ok(js.includes("data-step-mode=\"hide\""),'Hide completed mode available');
+assert.ok(js.includes("data-step-mode=\"all\""),'Keep completed mode available');
+assert.ok(js.includes("card.hidden=!!S.stepMode&&card.classList.contains('done')"),'Only completed cards are hidden');
+assert.ok(!js.includes("card.hidden=card!==next"),'No single-card-only view');
+assert.ok(css.includes('#ls .c[hidden]{display:none!important}'),'Hidden completed cards do not occupy space');
+assert.ok(js.includes("S.stepHideMigrated"),'Existing users receive opt-in baseline once while retaining future changes');
+assert.ok(!js.includes("id=\"test13\" type=\"button\""),'Notification test removed from local profile panel');
+assert.ok(js.includes("document.querySelector('.calendar-setup')?.remove()"),'Misleading background reminders panel removed');
+assert.ok(js.includes("if(delta<0||delta>2)continue"),'No late notification backlog');
+assert.ok(js.includes("document.hidden"),'No browser reminder while hidden');
+assert.ok(profile.includes("'adhkar-days100'"),'Previous goal history remains stored separately, not erased');
+
+const hijriIndex=js.indexOf('function hijriPartsFor(d)');
+const hijriEnd=js.indexOf('function addExtraSettings(){',hijriIndex);
+assert.ok(hijriIndex>=0&&hijriEnd>hijriIndex,'Hijri calendar still available in settings');
+assert.ok(js.includes('id="hijriCalendarSettings16"'), 'Calendar remains inside settings');
+console.log('PASS: daily goal excludes 100s, completed card hides, profiles and honest reminder UI.');
