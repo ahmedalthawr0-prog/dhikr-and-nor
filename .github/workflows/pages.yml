@@ -40,6 +40,8 @@ jobs:
         run: node tests/features-1.6.cjs
       - name: Verify improved local accounts and updated banner
         run: node tests/auth-home.cjs
+      - name: Validate banner SVG image
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('assets/home-banner.svg')"
       - name: Prepare public site
         run: |
           mkdir -p _site
