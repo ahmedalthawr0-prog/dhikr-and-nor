@@ -704,57 +704,39 @@ function hijriCalendarMarkup(offset=0){
   }
 }
 function goalRuleLabel(){return S.goalRule==='full'?'إكمال أذكار الصباح أو المساء':'١٠٠ تسبيحة أو استغفار (بالمجموع)'}
+/* 1.6.1 — keep the required adhkar visible and optionally remove completed cards. */
 function addExtraSettings(){
   const list=document.getElementById('ls');
-  if(!list||list.querySelector('#dailyGoalSettings16'))return;
+  if(!list||list.querySelector('#readingSettings161'))return;
+  document.querySelector('.calendar-setup')?.remove();
   list.insertAdjacentHTML('afterbegin',
-    '<h2>الهدف وطريقة القراءة</h2><div class="g" id="dailyGoalSettings16">'+
-    '<div class="row">كيف أحسب «أيام الحماس»؟</div><div class="chs">'+
-    '<button type="button" class="ch '+(S.goalRule!=='full'?'on':'')+'" data-goal-rule="tasbih100">١٠٠ تسبيح واستغفار</button>'+
-    '<button type="button" class="ch '+(S.goalRule==='full'?'on':'')+'" data-goal-rule="full">إكمال أذكار الصباح أو المساء</button></div>'+
-    '<p class="nt2">الهدف الأول: يُحتسب اليوم عند إكمال ١٠٠ تكرار إجمالًا من «سبحان الله» أو «سبحان الله وبحمده» أو «أستغفر الله» أو «أستغفر الله وأتوب إليه». احسبها من المسبحة أو الأذكار. هذا هدف تحفيزي اختياري، وليس عددًا شرعيًا لازمًا للجمع بين الذكرين. لكل طريقة سجلها المستقل، ولن يُحذف تقدمك عند التبديل.</p>'+
-    '<div class="row">طريقة القراءة في أذكار الصباح والمساء</div><div class="chs">'+
-    '<button type="button" class="ch '+(!S.stepMode?'on':'')+'" data-step-mode="all">عرض جميع الأذكار</button>'+
-    '<button type="button" class="ch '+(S.stepMode?'on':'')+'" data-step-mode="one">ذكر واحد ثم التالي</button></div>'+
-    '<p class="nt2">عند اختيار «ذكر واحد ثم التالي»، يبقى الذكر ظاهرًا حتى تنتهي من عدد تكراره، ثم يختفي ويظهر الذكر التالي تلقائيًا. يمكن عرض القائمة كاملة مؤقتًا في صفحة الأذكار.</p>'+
+    '<h2>قراءة الأذكار</h2><div class="g" id="readingSettings161">'+
+    '<div class="row">عند إتمام الذكر في الصباح أو المساء</div>'+
+    '<div class="chs">'+
+    '<button type="button" class="ch '+(!S.stepMode?'on':'')+'" data-step-mode="all">إبقاء الأذكار المكتملة</button>'+
+    '<button type="button" class="ch '+(S.stepMode?'on':'')+'" data-step-mode="hide">إخفاء الذكر المكتمل</button></div>'+
+    '<p class="nt2">تظهر الأذكار كلها مرتبة. بعد آخر ضغطة مطلوبة للذكر، تختفي بطاقته فقط وتصعد البطاقة التالية إلى الأعلى. يظل تقدّمك محفوظًا، ويمكنك إعادة إظهار المكتمل من هذا الخيار.</p>'+
+    '<p class="nt2">أيام الحماس: يكفي إتمام أذكار الصباح أو المساء حتى قبل ذكري التسبيح والاستغفار ذوي المئة تكرار. يمكنك قراءتهما لكنهما لا يمنعان احتساب اليوم.</p>'+
     '</div>'+
-    '<h2>التقويم الهجري</h2><div class="g"><details id="hijriCalendarSettings16"><summary>عرض التقويم الهجري داخل الإعدادات</summary><div id="hijriCalendar16">'+hijriCalendarMarkup(hijriCalendarOffset)+'</div></details></div>'
+    '<h2>التقويم الهجري</h2><div class="g"><details id="hijriCalendarSettings16"><summary>عرض التقويم الهجري</summary><div id="hijriCalendar16">'+hijriCalendarMarkup(hijriCalendarOffset)+'</div></details></div>'
   );
   list.insertAdjacentHTML('beforeend',
-    '<h2>مراجعة الأذكار والمصادر</h2><div class="g"><details><summary>نتائج المراجعة الأولية للأذكار والتكرارات</summary>'+
-    '<p class="nt2">راجعت الأذكار التي تظهر لها مصادر في الكود وصححت بعض الحالات: استغفار المئة في مجموع اليوم لا في كل فترة، وأعوذ بكلمات الله التامات بعدد مرة من تخريج صحيح مسلم المذكور، والتسبيح بعدد خلقه ثلاث مرات صباحًا. لا تُعد هذه مراجعة حديثية مستقلة شاملة؛ توجد زيادات وأعداد أخرى تحتاج مطابقة بمراجع حديثية محققة.</p>'+
-    '<p><a href="https://github.com/ahmedalthawr0-prog/dhikr-and-nor/blob/main/docs/ADHKAR-REVIEW-AR.md" target="_blank" rel="noopener noreferrer">اقرأ تقرير المراجعة الأولية والملاحظات المتبقية</a></p></details></div>'
+    '<h2>مراجعة الأذكار والمصادر</h2><div class="g"><details>'+
+    '<summary>تقرير مراجعة الأذكار والتكرارات</summary>'+
+    '<p class="nt2">المراجعة الأولية ليست تحقيقًا حديثيًا شاملًا. ما زالت بعض المراجع والأعداد بحاجة إلى تدقيق مستقل.</p>'+
+    '<p><a href="https://github.com/ahmedalthawr0-prog/dhikr-and-nor/blob/main/docs/ADHKAR-REVIEW-AR.md" target="_blank" rel="noopener noreferrer">قراءة التقرير</a></p>'+
+    '</details></div>'
   );
-  const reminder=document.querySelector('.calendar-setup');
-  if(reminder){
-    const explain=document.createElement('p');
-    explain.className='nt2';
-    explain.textContent='التذكيرات أثناء إغلاق الموقع: نزّل ملف المواعيد اليومي المتكرر واستورده في تطبيق تقويم يسمح بالإشعارات، ثم فعّل إشعارات التقويم. على بعض أجهزة أندرويد قد تحتاج إلى الاستيراد من موقع التقويم في المتصفح. بدون هذه الخطوة لن تعمل إشعارات الموقع وهو مغلق. لا تستورد الملف مرتين لتجنب التنبيه المكرر.';
-    reminder.append(explain);
-  }
 }
 const viewSettingsBeforeExtra16=viewS;
 viewS=function(){viewSettingsBeforeExtra16();addExtraSettings()};
-let showAllStepCards=false,lastStepTab='';
 function applyStepCards(){
-  if(tab!==lastStepTab){showAllStepCards=false;lastStepTab=tab}
   if(!['m','e'].includes(tab))return;
   const list=document.getElementById('ls');
-  const cards=[...list.querySelectorAll('.c[data-k]')];
+  if(!list)return;
   list.querySelector('.dhikr-step-notice')?.remove();
-  if(!cards.length)return;
-  cards.forEach(c=>{c.hidden=false});
-  if(!S.stepMode)return;
-  const pending=cards.filter(c=>!c.classList.contains('done'));
-  if(!showAllStepCards){
-    const next=pending[0];
-    for(const card of cards)card.hidden=card!==next;
-  }
-  list.insertAdjacentHTML('afterbegin',
-    '<div class="dhikr-step-notice" role="status">'+
-    '<span>'+(pending.length?'الذكر الحالي: '+ar(cards.length-pending.length+1)+' من '+ar(cards.length):'أحسنت، أكملت أذكار هذه الفترة.')+'</span>'+
-    '<button type="button" class="ch" id="dhikrStepExpand16">'+(showAllStepCards?'العودة للذكر التالي':'عرض القائمة كاملة')+'</button></div>'
-  );
+  const cards=[...list.querySelectorAll('.c[data-k]')];
+  for(const card of cards)card.hidden=!!S.stepMode&&card.classList.contains('done');
 }
 const renderBeforeStepCards16=render;
 render=function(){
@@ -763,36 +745,25 @@ render=function(){
   if(tab==='h'){
     const goal=document.querySelector('#ls .hs');
     if(goal){
-      const p=goalTodayProgress(),target=nextMs(streak());
       goal.insertAdjacentHTML('beforeend',
-        '<p class="goal-rule-status"><b>طريقتك الحالية: '+goalRuleLabel()+'</b>'+
-        (S.goalRule==='full'?'':'. أنجزت اليوم '+ar(Math.min(p.total,100))+' / ١٠٠ تكرار (تسبيح: '+ar(p.tas)+'، استغفار: '+ar(p.ist)+').')+
-        '</p>');
+        '<p class="goal-rule-status"><b>يُحتسب اليوم عند إكمال أذكار الصباح أو المساء دون اشتراط ذكري التسبيح والاستغفار (١٠٠ تكرار).</b></p>');
       const hint=goal.querySelector('.goal-stage-hint');
-      if(hint&&S.goalRule!=='full'){
-        hint.textContent='لبلوغ الهدف '+ar(target)+' يومًا: اجمع ١٠٠ تكرار من التسبيح والاستغفار بالمجموع كل يوم. يمكن التسبيح أو الاستغفار وحده أو الجمع بينهما.';
+      if(hint){
+        const target=nextMs(streak());
+        hint.textContent='الهدف القادم: '+ar(target)+' يومًا. أكمل الأذكار الأساسية في الصباح أو المساء؛ تسبيح واستغفار المئة اختياريان لحساب الإنجاز.';
       }
     }
   }
   if(tab==='p'){
     const summary=document.querySelector('#ls .section-banner--p');
-    const p=goalTodayProgress();
     if(summary)summary.insertAdjacentHTML('afterend',
-      '<div class="g goal-rule-status"><strong>حساب أيام الحماس: '+goalRuleLabel()+'</strong>'+
-      (S.goalRule==='full'?'':'<p>اليوم: '+ar(Math.min(p.total,100))+' / ١٠٠ من التسبيح والاستغفار بالمجموع.</p>')+'</div>');
+      '<p class="g goal-rule-status">أيام الحماس تحتسب عند إكمال أذكار الصباح أو المساء الأساسية، ولا تتطلب إنهاء تسبيح واستغفار المئة.</p>');
   }
 };
 document.addEventListener('click',e=>{
-  const rule=e.target.closest('[data-goal-rule]');
-  if(rule){
-    S.goalRule=rule.dataset.goalRule==='full'?'full':'tasbih100';sv();render();return;
-  }
   const step=e.target.closest('[data-step-mode]');
   if(step){
-    S.stepMode=step.dataset.stepMode==='one';showAllStepCards=false;sv();render();return;
-  }
-  if(e.target.closest('#dhikrStepExpand16')){
-    showAllStepCards=!showAllStepCards;applyStepCards();return;
+    S.stepMode=step.dataset.stepMode==='hide';sv();render();return;
   }
   const month=e.target.closest('[data-hijri-step]');
   if(month){
@@ -801,7 +772,8 @@ document.addEventListener('click',e=>{
     if(panel)panel.innerHTML=hijriCalendarMarkup(hijriCalendarOffset);
     return;
   }
-  if(S.stepMode&&['m','e'].includes(tab)&&e.target.closest('.c[data-k]'))
+  if(S.stepMode&&['m','e'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('button,[data-fav-toggle]')){
     queueMicrotask(applyStepCards);
+  }
 });
 render();
