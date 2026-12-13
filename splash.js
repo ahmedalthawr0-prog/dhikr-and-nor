@@ -6,7 +6,7 @@ try{seen=sessionStorage.getItem('dhikr-intro-seen')==='1';sessionStorage.setItem
 const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
 const times=reduce?{first:160,second:350,end:750}:seen?{first:850,second:1750,end:2750}:{first:1850,second:3850,end:5650};
 const intro=document.createElement('div');
-intro.id='zn-intro';intro.dataset.phase='message';
+intro.id='zn-intro';intro.dataset.phase='brand';
 intro.setAttribute('aria-label','افتتاح تطبيق ذكر ونور');
 intro.innerHTML=[
 '<div class="zn-intro-halo" aria-hidden="true"></div>',
@@ -23,7 +23,7 @@ intro.innerHTML=[
 '<div class="zn-lantern zn-lantern-center" aria-hidden="true">✦</div>',
 '<img src="icons/icon-512.png?v=1.6.4" alt="شعار ذكر ونور" class="zn-intro-logo" fetchpriority="high">',
 '<div class="zn-intro-title">ذِكْرٌ وَنُورٌ</div>',
-'<p class="zn-intro-tagline">وِردٌ من الذِّكر، ونورٌ للقلب</p>',
+'<p class="zn-intro-tagline">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>',
 '<div class="zn-intro-divider" aria-hidden="true">۞</div>',
 '<div class="zn-intro-quran" aria-hidden="true">📖</div>',
 '<div class="zn-intro-beads" aria-hidden="true">● ● ● ● ● ● ●</div></div></section>',
@@ -45,7 +45,7 @@ function remove(){
 }
 intro.querySelector('.zn-intro-skip').addEventListener('click',remove);
 const next=phase=>{if(!finished)intro.dataset.phase=phase};
-ids.push(setTimeout(()=>next('brand'),times.first));
+ids.push(setTimeout(()=>next('message'),times.first));
 ids.push(setTimeout(()=>next('ready'),times.second));
 const appReady=()=>!!(document.querySelector('#nv button')&&document.querySelector('#ls')?.children.length);
 const watch=setInterval(()=>{
