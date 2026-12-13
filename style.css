@@ -396,3 +396,20 @@ body[data-active-tab="h"] .tiles > .tile:is([data-go="o"],[data-go="w"],[data-go
   .hijri-grid{gap:2px}.hijri-day{min-height:46px}
   .hijri-empty{min-height:46px}
 }
+
+
+/* 1.6.1 — compact private profile, with accessible touch controls. */
+.profile-welcome{display:flex;flex-direction:column;gap:7px;padding:15px 16px;margin:0 0 15px;border-radius:17px;border:1px solid color-mix(in srgb,var(--acc) 24%,var(--bd));background:color-mix(in srgb,var(--card) 88%,var(--acc2))}
+.profile-welcome strong{font-size:21px;color:var(--acc)}
+.profile-welcome span{color:var(--ink);font-size:15px;line-height:1.75}
+.profile-note{color:var(--mut);font-size:14px;line-height:1.9;margin:15px 0}
+.profile-backup{border-top:1px solid var(--bd);padding:11px 0}
+.profile-backup summary{font-size:17px;color:var(--acc);min-height:44px}
+.profile-backup .ch,.profile-refresh .ch{min-height:46px}
+.profile-refresh{margin-top:12px}
+#readingSettings161 .chs{flex-wrap:wrap}
+#readingSettings161 .ch{min-height:46px}
+#readingSettings161 .nt2{line-height:1.9;margin-top:12px}
+#ls .c[hidden]{display:none!important}
+#ls .c:not([hidden]){content-visibility:visible}
+@media (prefers-reduced-motion:reduce){#ls .c{transition:none!important}}
