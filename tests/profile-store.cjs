@@ -44,6 +44,18 @@ assert.equal(api.getItem('adhkar-days'),'["2026-12-10"]','Account data remains i
 api=load(data,session);
 assert.equal(api.activeId(),alice.id,'Same active profile survives page reload within a session.');
 assert.equal(api.getItem('adhkar-days'),'["2026-12-10"]');
+// Remembered login survives an entirely new browser session on this device.
+const freshSession=storage();
+const reopened=load(data,freshSession);
+assert.equal(reopened.activeId(),alice.id,'Remembered login persists after app restart.');
+reopened.logout();
+assert.equal(data.getItem('dhikr-active-user-v2'),null,'Logout clears remembered account.');
+const sessionOnly=storage();
+const shortLogin=load(data,sessionOnly);
+shortLogin.login(alice.id,false);
+assert.equal(shortLogin.activeId(),alice.id);
+assert.equal(load(data,storage()).activeId(),'guest','Session-only login is not remembered across launches.');
+shortLogin.logout();
 const unrelated=load(storage(),storage());
 assert.equal(unrelated.getItem('adhkar-days'),null,'Visitors on other devices are independent.');
 
