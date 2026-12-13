@@ -274,7 +274,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;tr
 
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.5.1';
+const LOCAL_LOGIN_VERSION='1.6.0';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -630,10 +630,173 @@ viewH=function(){
     return '<div class="goal-stage '+state+'" aria-label="هدف '+ar(days)+' أيام '+(state==='reached'?'مكتمل':state==='current'?'حالي':'قادم')+'"><strong>'+ar(days)+'</strong><span>يوم</span><em>'+status+'</em></div>';
   }).join('');
   const hint=completed===0
-    ?'هدفك الحالي ٣ أيام. أكمل جميع أذكار الصباح أو المساء في ثلاثة أيام مختلفة ليصبح هدفك ٧.'
+    ?(S.goalRule==='full'?'الهدف الحالي ٣ أيام: أكمل جميع أذكار الصباح أو المساء في ثلاثة أيام متتالية.':'الهدف الحالي ٣ أيام: اجمع ١٠٠ تسبيحة أو استغفار في كل يوم من الأيام الثلاثة لتصل إلى هدف ٧ أيام.')
     :'أنجزت '+ar(completed)+' يومًا متتاليًا. عند بلوغ '+ar(target)+' يومًا ينتقل هدفك تلقائيًا إلى المرحلة التالية.';
   panel.insertAdjacentHTML('beforeend',
     '<div class="goal-stages"><h3>مراحل الحماس</h3><div class="goal-stage-track">'+items+
     '</div><p class="goal-stage-hint">'+hint+'</p></div>');
 };
+render();
+
+
+/* Optional daily goal, step-through and Hijri calendar settings 1.6.0 */
+let hijriCalendarOffset=0;
+function hijriPartsFor(d){
+  const formats=['islamic-umalqura','islamic'];
+  for(const cal of formats){
+    try{
+      const formatter=new Intl.DateTimeFormat('en-u-ca-'+cal,{year:'numeric',month:'numeric',day:'numeric'});
+      const parts=formatter.formatToParts(d);
+      const n=k=>Number(parts.find(p=>p.type===k)?.value);
+      const year=n('year'),month=n('month'),day=n('day');
+      if(year>1000&&month>=1&&month<=12&&day>=1&&day<=30)return{year,month,day,calendar:cal};
+    }catch(_){}
+  }
+  throw Error('Hijri calendar unavailable');
+}
+function addCalendarDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)}
+function hijriCalendarMarkup(offset=0){
+  try{
+    const todayDate=new Date(),date=new Date(todayDate.getFullYear(),todayDate.getMonth(),todayDate.getDate(),12);
+    const current=hijriPartsFor(date);
+    let first=date;
+    for(let i=0;i<35&&hijriPartsFor(first).day!==1;i++)first=addCalendarDays(first,-1);
+    if(hijriPartsFor(first).day!==1)throw Error('Month start');
+    const advance=(start,step)=>{
+      if(step>0){
+        const m=hijriPartsFor(start),y=m.year;
+        let next=addCalendarDays(start,28);
+        for(let i=0;i<8;i++){
+          const p=hijriPartsFor(next);
+          if(p.month!==m.month||p.year!==y){
+            while(hijriPartsFor(next).day!==1)next=addCalendarDays(next,-1);
+            return next;
+          }
+          next=addCalendarDays(next,1);
+        }
+      }else{
+        let prior=addCalendarDays(start,-1);
+        for(let i=0;i<35&&hijriPartsFor(prior).day!==1;i++)prior=addCalendarDays(prior,-1);
+        if(hijriPartsFor(prior).day===1)return prior;
+      }
+      throw Error('Unable to navigate month');
+    };
+    for(let i=0;i<Math.min(24,Math.abs(offset));i++)first=advance(first,offset>0?1:-1);
+    const p=hijriPartsFor(first);
+    const title=new Intl.DateTimeFormat('ar-SA-u-ca-'+p.calendar,{month:'long',year:'numeric'}).format(first);
+    const todayHijri=new Intl.DateTimeFormat('ar-SA-u-ca-'+current.calendar,{day:'numeric',month:'long',year:'numeric'}).format(date);
+    const headers=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    let cells=headers.map(x=>'<span class="hijri-weekday">'+x+'</span>').join('');
+    for(let i=0;i<first.getDay();i++)cells+='<span class="hijri-empty" aria-hidden="true"></span>';
+    let d=first;
+    for(let i=0;i<31;i++){
+      const part=hijriPartsFor(d);
+      if(part.year!==p.year||part.month!==p.month)break;
+      const isToday=d.getFullYear()===date.getFullYear()&&d.getMonth()===date.getMonth()&&d.getDate()===date.getDate();
+      cells+='<div class="hijri-day'+(isToday?' is-today':'')+'"'+(isToday?' aria-current="date"':'')+'><b>'+ar(part.day)+'</b><small>'+ar(d.getDate())+'م</small></div>';
+      d=addCalendarDays(d,1);
+    }
+    return '<div class="hijri-nav"><button type="button" class="ch" data-hijri-step="-1" aria-label="الشهر الهجري السابق">السابق</button><strong>'+title+'</strong><button type="button" class="ch" data-hijri-step="1" aria-label="الشهر الهجري التالي">التالي</button></div>'+
+      '<div class="hijri-grid">'+cells+'</div><p class="nt2">التاريخ الهجري اليوم: '+todayHijri+'. الأرقام الصغيرة هي تواريخ ميلادية.</p>'+
+      '<p class="nt2">التقويم الهجري الحسابي (أم القرى إن كان متاحًا على الجهاز). قد يختلف عن رؤية الهلال المعتمدة في بلدك بيوم.</p>';
+  }catch(_){
+    return '<p class="nt">التقويم الهجري غير مدعوم على هذا الجهاز. جرّب تحديث متصفح Chrome.</p>';
+  }
+}
+function goalRuleLabel(){return S.goalRule==='full'?'إكمال أذكار الصباح أو المساء':'١٠٠ تسبيحة أو استغفار (بالمجموع)'}
+function addExtraSettings(){
+  const list=document.getElementById('ls');
+  if(!list||list.querySelector('#dailyGoalSettings16'))return;
+  list.insertAdjacentHTML('afterbegin',
+    '<h2>الهدف وطريقة القراءة</h2><div class="g" id="dailyGoalSettings16">'+
+    '<div class="row">كيف أحسب «أيام الحماس»؟</div><div class="chs">'+
+    '<button type="button" class="ch '+(S.goalRule!=='full'?'on':'')+'" data-goal-rule="tasbih100">١٠٠ تسبيح واستغفار</button>'+
+    '<button type="button" class="ch '+(S.goalRule==='full'?'on':'')+'" data-goal-rule="full">إكمال أذكار الصباح أو المساء</button></div>'+
+    '<p class="nt2">الهدف الأول: يُحتسب اليوم عند إكمال ١٠٠ تكرار إجمالًا من «سبحان الله» أو «سبحان الله وبحمده» أو «أستغفر الله» أو «أستغفر الله وأتوب إليه». احسبها من المسبحة أو الأذكار. هذا هدف تحفيزي اختياري، وليس عددًا شرعيًا لازمًا للجمع بين الذكرين. لكل طريقة سجلها المستقل، ولن يُحذف تقدمك عند التبديل.</p>'+
+    '<div class="row">طريقة القراءة في أذكار الصباح والمساء</div><div class="chs">'+
+    '<button type="button" class="ch '+(!S.stepMode?'on':'')+'" data-step-mode="all">عرض جميع الأذكار</button>'+
+    '<button type="button" class="ch '+(S.stepMode?'on':'')+'" data-step-mode="one">ذكر واحد ثم التالي</button></div>'+
+    '<p class="nt2">عند اختيار «ذكر واحد ثم التالي»، يبقى الذكر ظاهرًا حتى تنتهي من عدد تكراره، ثم يختفي ويظهر الذكر التالي تلقائيًا. يمكن عرض القائمة كاملة مؤقتًا في صفحة الأذكار.</p>'+
+    '</div>'+
+    '<h2>التقويم الهجري</h2><div class="g"><details id="hijriCalendarSettings16"><summary>عرض التقويم الهجري داخل الإعدادات</summary><div id="hijriCalendar16">'+hijriCalendarMarkup(hijriCalendarOffset)+'</div></details></div>'
+  );
+  const reminder=document.querySelector('.calendar-setup');
+  if(reminder){
+    const explain=document.createElement('p');
+    explain.className='nt2';
+    explain.textContent='التذكيرات أثناء إغلاق الموقع: نزّل ملف المواعيد اليومي المتكرر واستورده في تطبيق تقويم يسمح بالإشعارات، ثم فعّل إشعارات التقويم. على بعض أجهزة أندرويد قد تحتاج إلى الاستيراد من موقع التقويم في المتصفح. بدون هذه الخطوة لن تعمل إشعارات الموقع وهو مغلق. لا تستورد الملف مرتين لتجنب التنبيه المكرر.';
+    reminder.append(explain);
+  }
+}
+const viewSettingsBeforeExtra16=viewS;
+viewS=function(){viewSettingsBeforeExtra16();addExtraSettings()};
+let showAllStepCards=false,lastStepTab='';
+function applyStepCards(){
+  if(tab!==lastStepTab){showAllStepCards=false;lastStepTab=tab}
+  if(!['m','e'].includes(tab))return;
+  const list=document.getElementById('ls');
+  const cards=[...list.querySelectorAll('.c[data-k]')];
+  list.querySelector('.dhikr-step-notice')?.remove();
+  if(!cards.length)return;
+  cards.forEach(c=>{c.hidden=false});
+  if(!S.stepMode)return;
+  const pending=cards.filter(c=>!c.classList.contains('done'));
+  if(!showAllStepCards){
+    const next=pending[0];
+    for(const card of cards)card.hidden=card!==next;
+  }
+  list.insertAdjacentHTML('afterbegin',
+    '<div class="dhikr-step-notice" role="status">'+
+    '<span>'+(pending.length?'الذكر الحالي: '+ar(cards.length-pending.length+1)+' من '+ar(cards.length):'أحسنت، أكملت أذكار هذه الفترة.')+'</span>'+
+    '<button type="button" class="ch" id="dhikrStepExpand16">'+(showAllStepCards?'العودة للذكر التالي':'عرض القائمة كاملة')+'</button></div>'
+  );
+}
+const renderBeforeStepCards16=render;
+render=function(){
+  renderBeforeStepCards16();
+  applyStepCards();
+  if(tab==='h'){
+    const goal=document.querySelector('#ls .hs');
+    if(goal){
+      const p=goalTodayProgress(),target=nextMs(streak());
+      goal.insertAdjacentHTML('beforeend',
+        '<p class="goal-rule-status"><b>طريقتك الحالية: '+goalRuleLabel()+'</b>'+
+        (S.goalRule==='full'?'':'. أنجزت اليوم '+ar(Math.min(p.total,100))+' / ١٠٠ تكرار (تسبيح: '+ar(p.tas)+'، استغفار: '+ar(p.ist)+').')+
+        '</p>');
+      const hint=goal.querySelector('.goal-stage-hint');
+      if(hint&&S.goalRule!=='full'){
+        hint.textContent='لبلوغ الهدف '+ar(target)+' يومًا: اجمع ١٠٠ تكرار من التسبيح والاستغفار بالمجموع كل يوم. يمكن التسبيح أو الاستغفار وحده أو الجمع بينهما.';
+      }
+    }
+  }
+  if(tab==='p'){
+    const summary=document.querySelector('#ls .section-banner--p');
+    const p=goalTodayProgress();
+    if(summary)summary.insertAdjacentHTML('afterend',
+      '<div class="g goal-rule-status"><strong>حساب أيام الحماس: '+goalRuleLabel()+'</strong>'+
+      (S.goalRule==='full'?'':'<p>اليوم: '+ar(Math.min(p.total,100))+' / ١٠٠ من التسبيح والاستغفار بالمجموع.</p>')+'</div>');
+  }
+};
+document.addEventListener('click',e=>{
+  const rule=e.target.closest('[data-goal-rule]');
+  if(rule){
+    S.goalRule=rule.dataset.goalRule==='full'?'full':'tasbih100';sv();render();return;
+  }
+  const step=e.target.closest('[data-step-mode]');
+  if(step){
+    S.stepMode=step.dataset.stepMode==='one';showAllStepCards=false;sv();render();return;
+  }
+  if(e.target.closest('#dhikrStepExpand16')){
+    showAllStepCards=!showAllStepCards;applyStepCards();return;
+  }
+  const month=e.target.closest('[data-hijri-step]');
+  if(month){
+    hijriCalendarOffset=Math.max(-24,Math.min(24,hijriCalendarOffset+Number(month.dataset.hijriStep)));
+    const panel=document.getElementById('hijriCalendar16');
+    if(panel)panel.innerHTML=hijriCalendarMarkup(hijriCalendarOffset);
+    return;
+  }
+  if(S.stepMode&&['m','e'].includes(tab)&&e.target.closest('.c[data-k]'))
+    queueMicrotask(applyStepCards);
+});
 render();
