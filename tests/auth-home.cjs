@@ -1,0 +1,34 @@
+/* 1.6.2: local-account UX and branded home banner regression checks. */
+'use strict';
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const app=fs.readFileSync('app.js','utf8');
+const profiles=fs.readFileSync('profile-store.js','utf8');
+const css=fs.readFileSync('style.css','utf8');
+const banner=fs.readFileSync('assets/home-banner.svg','utf8');
+const index=fs.readFileSync('index.html','utf8');
+const worker=fs.readFileSync('sw.js','utf8');
+
+assert.ok(app.includes('data-password-toggle="profilePassword14"'),'Login can show password');
+assert.ok(app.includes('data-password-toggle="profileNewPassword"'),'Signup can show password');
+assert.ok(app.includes('data-password-toggle="profileNewConfirm"'),'Confirmation can show password');
+assert.ok(app.includes('id="passwordMatchHint"'),'Signup has instant validation feedback');
+assert.ok(app.includes('كلمتا المرور غير متطابقتين.'),'Mismatch error is present');
+assert.ok(app.includes("confirm.setAttribute('aria-invalid'"),'Confirmation announces invalid input');
+assert.ok(app.includes('data-auth-message role="alert"'),'Auth errors appear beside the form');
+assert.ok(app.includes("const near=button.closest('.local-auth-group')"),'Submit errors are shown near controls');
+assert.ok(css.includes('.password-field'),'Password inputs are styled');
+assert.ok(css.includes('.password-eye'),'Password reveal button is styled');
+assert.ok(app.includes('id="profileRemember14"'),'Remember-me is optional');
+assert.ok(app.includes('DhikrStore.login(profile.id,!!document.getElementById('),'Login uses remember-me selection');
+assert.ok(profiles.includes("sessionStorage.getItem(ACTIVE)||rawGet(ACTIVE)"),'Persistent login is restored');
+assert.ok(profiles.includes("if(remember)rawSet(ACTIVE,id);else rawRemove(ACTIVE)"),'Remember-me is persisted safely');
+assert.ok(profiles.includes("rawRemove(ACTIVE)}"),'Logout clears the persistent session');
+assert.ok(app.includes('الإصدار الأول'),'Product version label is unchanged for users');
+assert.ok(!app.includes('versionNotice14'),'Old version-update pill no longer crowds home');
+assert.ok(app.includes('assets/home-banner.svg'),'Home uses the dedicated banner file');
+assert.ok(banner.includes('data:image/jpeg;base64,'),'Banner includes original logo directly');
+assert.ok(banner.includes('وردٌ من الذكر، ونورٌ للقلب'),'Banner has the chosen brand tagline');
+assert.ok(index.includes('style.css?v=1.6.2'),'Site busts stylesheet cache');
+assert.ok(worker.includes('assets/home-banner.svg'),'Home banner is available offline');
+console.log('PASS: password reveal, inline mismatch, remembered login, branding and offline banner.');
