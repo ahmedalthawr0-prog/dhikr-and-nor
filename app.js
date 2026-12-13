@@ -377,15 +377,7 @@ document.addEventListener('click',e=>{
   toggle.setAttribute('aria-label',(visible?'إخفاء':'إظهار')+' كلمة المرور');
   field.focus({preventScroll:true});
 });
-const renderWithUpdateNotice=render;
-render=function(){
-  renderWithUpdateNotice();
-  if(tab==='h'&&!document.getElementById('versionNotice14')){
-    const list=document.getElementById('ls');
-    if(list)list.insertAdjacentHTML('afterbegin','<div id="versionNotice14" class="g version-notice" data-go="s" role="link" tabindex="0">ذكر ونور · الإصدار الأول</div>');
-  }
-};
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='versionNotice14'){tab='s';render()}});
+/* Keep product branding stable: release numbers remain internal to caches. */
 render();
 
 
@@ -422,6 +414,7 @@ viewH=function(){
   if(!oldGoal)return;
   const brand=document.createElement('section');
   brand.className='dhikr-brand-panel';
+  brand.setAttribute('aria-label','ذكر ونور — ورد من الذكر، ونور للقلب');
   brand.innerHTML='<img class="dhikr-brand-image" src="assets/logo.jpg" alt="شعار ذكر ونور باللون الزمردي والذهبي" decoding="async" fetchpriority="high">'+
     '<div class="dhikr-brand-copy"><strong>ذِكْرٌ وَنُورٌ</strong><span>وردٌ من الذكر، ونورٌ للقلب</span></div>';
   oldGoal.before(brand);
