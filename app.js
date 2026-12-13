@@ -415,8 +415,7 @@ viewH=function(){
   const brand=document.createElement('section');
   brand.className='dhikr-brand-panel';
   brand.setAttribute('aria-label','ذكر ونور — ورد من الذكر، ونور للقلب');
-  brand.innerHTML='<img class="dhikr-brand-image" src="assets/logo.jpg" alt="شعار ذكر ونور باللون الزمردي والذهبي" decoding="async" fetchpriority="high">'+
-    '<div class="dhikr-brand-copy"><strong>ذِكْرٌ وَنُورٌ</strong><span>وردٌ من الذكر، ونورٌ للقلب</span></div>';
+  brand.innerHTML='<img class="dhikr-banner-illustration" src="assets/home-banner.svg" alt="ذكر ونور — ورد من الذكر، ونور للقلب، بلوحة زمردية وذهبية" decoding="async" fetchpriority="high">';
   oldGoal.before(brand);
 };
 /* تأكيد تحديث الواجهة بعد استرجاع التقدم أو فتح التطبيق. */
