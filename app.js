@@ -281,14 +281,14 @@ viewS=function(){
       ui+='<div class="local-auth-group"><h3>فتح ملفي المحفوظ</h3>'+
           '<label for="profileName14">اسم المستخدم</label><input id="profileName14" maxlength="30" autocomplete="username" placeholder="اسم المستخدم">'+
           '<label for="profilePassword14">كلمة المرور</label><div class="password-field"><input id="profilePassword14" type="password" maxlength="128" autocomplete="current-password" placeholder="كلمة المرور"><button type="button" class="password-eye" data-password-toggle="profilePassword14" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button></div>'+
-          '<label class="local-import-option"><input id="profileRemember14" type="checkbox" checked> تذكّر دخولي على هذا الجهاز</label><button class="ch on" type="button" data-local-action="login">دخول إلى ملفي</button></div>';
+          '<label class="local-import-option"><input id="profileRemember14" type="checkbox" checked> تذكّر دخولي على هذا الجهاز</label><button class="ch on" type="button" data-local-action="login">دخول إلى ملفي</button><p class="auth-inline-status" data-auth-message role="alert" aria-live="assertive"></p></div>';
     }
     ui+='<details class="local-auth-group" '+(profiles.length?'':'open')+'><summary>إنشاء ملف شخصي (اختياري)</summary>'+
          '<label for="profileNewName">اسم مستخدم جديد</label><input id="profileNewName" maxlength="30" autocomplete="off" placeholder="اسم مختلف عن الآخرين على هذا الجهاز">'+
          '<label for="profileNewPassword">كلمة المرور (٨ أحرف على الأقل)</label><div class="password-field"><input id="profileNewPassword" type="password" maxlength="128" autocomplete="new-password" placeholder="كلمة المرور"><button type="button" class="password-eye" data-password-toggle="profileNewPassword" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button></div>'+
          '<label for="profileNewConfirm">تأكيد كلمة المرور</label><div class="password-field"><input id="profileNewConfirm" type="password" maxlength="128" autocomplete="new-password" placeholder="إعادة كلمة المرور"><button type="button" class="password-eye" data-password-toggle="profileNewConfirm" aria-label="إظهار التأكيد" aria-pressed="false">إظهار</button></div><p id="passwordMatchHint" class="password-feedback" role="status" aria-live="polite"></p>'+
          '<label class="local-import-option"><input id="profileCarry" type="checkbox" checked> نقل تقدمي الحالي إلى ملفي</label>'+
-         '<button class="ch on" type="button" data-local-action="create">إنشاء حسابي</button></details>';
+         '<button class="ch on" type="button" data-local-action="create">إنشاء حسابي</button><p class="auth-inline-status" data-auth-message role="alert" aria-live="assertive"></p></details>';
   }
   panel.innerHTML=ui+
     '<p class="profile-note">حساب محلي لهذا الجهاز فقط. للمشاركة بين الأجهزة يلزم نظام مزامنة سحابي. إن كان الجهاز مشتركًا، لا تفعّل «تذكّر دخولي».</p>'+
@@ -303,7 +303,7 @@ document.addEventListener('click',async e=>{
   e.preventDefault();
   const action=button.dataset.localAction;
   const status=document.getElementById('status13');
-  const say=message=>{if(status)status.textContent=message};
+  const say=message=>{if(status)status.textContent=message;const near=button.closest('.local-auth-group')?.querySelector('[data-auth-message]');if(near)near.textContent=message};
   if(action==='refresh'){
     say('فحص التحديث...');
     try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update()}catch(_){}
@@ -363,6 +363,13 @@ function updateLocalPasswordFeedback(){
 }
 document.addEventListener('input',e=>{
   if(['profileNewPassword','profileNewConfirm'].includes(e.target?.id))updateLocalPasswordFeedback();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  const form=e.target.closest('.local-auth-group');
+  if(!form||e.target.tagName!=='INPUT'||e.target.type==='checkbox')return;
+  const submit=form.querySelector('[data-local-action="login"],[data-local-action="create"]');
+  if(submit&&!submit.disabled){e.preventDefault();submit.click()}
 });
 document.addEventListener('click',e=>{
   const toggle=e.target.closest('[data-password-toggle]');
