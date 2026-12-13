@@ -13,13 +13,14 @@ for(const [file,size] of [['icons/icon-192.png',192],['icons/icon-512.png',512],
   assert.equal(bytes.readUInt32BE(20),size,'Height '+file);
 }
 assert.equal(manifest.icons[0].src,'icons/icon-192.png');
-assert.ok(index.includes('href="icons/icon-192.png?v=1.6.4"'));
-assert.ok(index.includes('splash.js?v=1.6.4'));
-assert.ok(sw.includes('dhikr-wa-nur-v1.6.4'));
+assert.ok(index.includes('href="icons/icon-192.png?v=1.6.5"'));
+assert.ok(index.includes('splash.js?v=1.6.5'));
+assert.ok(sw.includes('dhikr-wa-nur-v1.6.5'));
+assert.ok(sw.includes('assets/launch-hero.jpg'),'Launch art cached for offline use');
 assert.ok(css.includes('#zn-intro[data-phase="brand"]'));
 assert.ok(css.includes('@media (prefers-reduced-motion:reduce)'));
-assert.ok(splash.includes('seen?{first:850,second:1750,end:2750}'));
-assert.ok(splash.includes('end:5650'));
+assert.ok(splash.includes('(seen&&!preview)?{first:850,second:1750,end:2750}'));
+assert.ok(splash.includes('end:6250'));
 assert.ok(splash.includes('appReady()'));
 assert.ok(!splash.includes('72%'),'Never fake a loading percentage');
 assert.ok(!splash.includes('localStorage'),'Intro must not touch the user\'s progress data.');
@@ -44,10 +45,12 @@ const context={
 vm.runInNewContext(splash,context);
 assert.equal(inserted,intro);
 assert.equal(intro.dataset.phase,'brand');
+assert.ok(intro.innerHTML.includes('assets/launch-hero.jpg?v=1.6.5'),'Approved real artwork must render');
+assert.equal(fs.readFileSync('assets/launch-hero.jpg').subarray(0,3).toString('hex'),'ffd8ff','Real JPEG asset exists');
 assert.equal(stored['dhikr-intro-seen'],'1');
-for(const t of timers.slice().filter(x=>x.ms<=1850).sort((a,b)=>a.ms-b.ms))t.fn();
+for(const t of timers.slice().filter(x=>x.ms<=2250).sort((a,b)=>a.ms-b.ms))t.fn();
 assert.equal(intro.dataset.phase,'message');
-now=6000;intervals[0]();
+now=6800;intervals[0]();
 assert.ok(timers.some(x=>x.ms===260),'Exit has short fade');
 clicked(); // Idempotent skip must remain safe after auto exit.
 console.log('PASS: icon PNGs, short 3-stage splash, readiness, skip and no progress reset.');
