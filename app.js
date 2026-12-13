@@ -249,7 +249,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;tr
 
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.6.1';
+const LOCAL_LOGIN_VERSION='1.6.2';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -280,22 +280,22 @@ viewS=function(){
     if(profiles.length){
       ui+='<div class="local-auth-group"><h3>فتح ملفي المحفوظ</h3>'+
           '<label for="profileName14">اسم المستخدم</label><input id="profileName14" maxlength="30" autocomplete="username" placeholder="اسم المستخدم">'+
-          '<label for="profilePassword14">كلمة المرور</label><input id="profilePassword14" type="password" maxlength="128" autocomplete="current-password" placeholder="كلمة المرور">'+
-          '<button class="ch on" type="button" data-local-action="login">دخول إلى ملفي</button></div>';
+          '<label for="profilePassword14">كلمة المرور</label><div class="password-field"><input id="profilePassword14" type="password" maxlength="128" autocomplete="current-password" placeholder="كلمة المرور"><button type="button" class="password-eye" data-password-toggle="profilePassword14" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button></div>'+
+          '<label class="local-import-option"><input id="profileRemember14" type="checkbox" checked> تذكّر دخولي على هذا الجهاز</label><button class="ch on" type="button" data-local-action="login">دخول إلى ملفي</button></div>';
     }
     ui+='<details class="local-auth-group" '+(profiles.length?'':'open')+'><summary>إنشاء ملف شخصي (اختياري)</summary>'+
          '<label for="profileNewName">اسم مستخدم جديد</label><input id="profileNewName" maxlength="30" autocomplete="off" placeholder="اسم مختلف عن الآخرين على هذا الجهاز">'+
-         '<label for="profileNewPassword">كلمة المرور (٨ أحرف على الأقل)</label><input id="profileNewPassword" type="password" maxlength="128" autocomplete="new-password" placeholder="كلمة المرور">'+
-         '<label for="profileNewConfirm">تأكيد كلمة المرور</label><input id="profileNewConfirm" type="password" maxlength="128" autocomplete="new-password" placeholder="إعادة كلمة المرور">'+
-         '<label class="local-import-option"><input id="profileCarry" type="checkbox" checked> حفظ تقدّم الزائر الحالي داخل ملفي الجديد</label>'+
+         '<label for="profileNewPassword">كلمة المرور (٨ أحرف على الأقل)</label><div class="password-field"><input id="profileNewPassword" type="password" maxlength="128" autocomplete="new-password" placeholder="كلمة المرور"><button type="button" class="password-eye" data-password-toggle="profileNewPassword" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button></div>'+
+         '<label for="profileNewConfirm">تأكيد كلمة المرور</label><div class="password-field"><input id="profileNewConfirm" type="password" maxlength="128" autocomplete="new-password" placeholder="إعادة كلمة المرور"><button type="button" class="password-eye" data-password-toggle="profileNewConfirm" aria-label="إظهار التأكيد" aria-pressed="false">إظهار</button></div><p id="passwordMatchHint" class="password-feedback" role="status" aria-live="polite"></p>'+
+         '<label class="local-import-option"><input id="profileCarry" type="checkbox" checked> نقل تقدمي الحالي إلى ملفي</label>'+
          '<button class="ch on" type="button" data-local-action="create">إنشاء حسابي</button></details>';
   }
   panel.innerHTML=ui+
-    '<p class="profile-note">حفظ خاص بهذا الجهاز فقط. الاسم لا يفتح تقدمك على هاتف آخر، ولن يرى زائر آخر حسابك إلا إذا سجل دخوله هنا. كلمة المرور لا تحمي البيانات من شخص يستطيع الوصول إلى تخزين المتصفح.</p>'+
-    '<details class="profile-backup"><summary>الحفظ والاستعادة</summary><p class="nt2">تنزيل نسخة من تقدمك الحالي لحمايته عند تغيير الجهاز أو حذف بيانات الموقع. ملف النسخة لا يحتوي على كلمة المرور.</p><div class="chs"><button class="ch" id="backup13" type="button">تنزيل نسخة</button><button class="ch" id="restore13" type="button">استعادة ملف</button></div></details>'+
+    '<p class="profile-note">حساب محلي لهذا الجهاز فقط. للمشاركة بين الأجهزة يلزم نظام مزامنة سحابي. إن كان الجهاز مشتركًا، لا تفعّل «تذكّر دخولي».</p>'+
+    '<details class="profile-backup"><summary>الحفظ والاستعادة</summary><p class="nt2">لنقل التقدم إلى جهاز آخر: نزّل النسخة هنا واستعدها هناك. اسم المستخدم وكلمة المرور وحدهما لا ينقلان البيانات.</p><div class="chs"><button class="ch" id="backup13" type="button">تنزيل نسخة</button><button class="ch" id="restore13" type="button">استعادة ملف</button></div></details>'+
     '<div class="chs profile-refresh"><button class="ch" type="button" data-local-action="refresh">فحص تحديث التطبيق</button></div>'+
     '<input hidden type="file" id="file13" accept="application/json,.json">'+
-    '<p class="mut">نسخة التطبيق: '+LOCAL_LOGIN_VERSION+'</p><p id="status13" role="status"></p>';
+    '<p class="mut">الإصدار الأول</p><p id="status13" role="status"></p>';
 };
 document.addEventListener('click',async e=>{
   const button=e.target.closest('[data-local-action]');
@@ -326,7 +326,7 @@ document.addEventListener('click',async e=>{
       if(!profile||!password){say('الاسم أو كلمة المرور غير صحيح.');return}
       const hash=await localPasswordHash(password,profile.salt);
       if(hash!==profile.hash){say('الاسم أو كلمة المرور غير صحيح.');return}
-      DhikrStore.login(profile.id);
+      DhikrStore.login(profile.id,!!document.getElementById('profileRemember14')?.checked);
       location.reload();return;
     }
     const name=(document.getElementById('profileNewName')?.value||'').trim();
@@ -336,21 +336,53 @@ document.addEventListener('click',async e=>{
     if(name.length<2||name.length>30){say('اختر اسم مستخدم من حرفين إلى ٣٠ حرفًا.');return}
     if(DhikrStore.findName(name)){say('هذا الاسم مستخدم بالفعل على هذا الجهاز. اختر اسمًا مختلفًا.');return}
     if(password.length<8){say('كلمة المرور يجب ألا تقل عن ٨ أحرف.');return}
-    if(password!==confirmPassword){say('كلمتا المرور غير متطابقتين.');return}
+    if(password!==confirmPassword){say('كلمتا المرور غير متطابقتين.');document.getElementById('profileNewConfirm')?.focus();return}
     say('جارٍ إنشاء الملف...');
     const salt=localSalt(),hash=await localPasswordHash(password,salt);
     const created=DhikrStore.addAccount({name,salt,hash},copyGuest);
-    DhikrStore.login(created.id);
+    DhikrStore.login(created.id,true);
     location.reload();
-  }catch(_){say('تعذّر إكمال العملية. تحقق من التخزين وأذونات الموقع.')}
+  }catch(error){say(error?.message==='duplicate-name'?'الاسم مستخدم على هذا الجهاز، اختر اسمًا آخر.':'تعذّر حفظ الحساب. تأكد من السماح بتخزين بيانات هذا الموقع.')}
   finally{button.disabled=false}
+});
+
+/* Accessible inline password validation and optional reveal controls. */
+function updateLocalPasswordFeedback(){
+  const pass=document.getElementById('profileNewPassword');
+  const confirm=document.getElementById('profileNewConfirm');
+  const hint=document.getElementById('passwordMatchHint');
+  if(!pass||!confirm||!hint)return;
+  const p=pass.value,c=confirm.value;
+  let message='';
+  if(p&&p.length<8)message='استخدم ٨ أحرف على الأقل.';
+  else if(c&&p!==c)message='كلمتا المرور غير متطابقتين.';
+  else if(c&&p===c&&p.length>=8)message='✓ كلمتا المرور متطابقتان.';
+  hint.textContent=message;
+  hint.classList.toggle('password-error',!!message&&!message.startsWith('✓'));
+  confirm.setAttribute('aria-invalid',String(!!c&&p!==c));
+}
+document.addEventListener('input',e=>{
+  if(['profileNewPassword','profileNewConfirm'].includes(e.target?.id))updateLocalPasswordFeedback();
+});
+document.addEventListener('click',e=>{
+  const toggle=e.target.closest('[data-password-toggle]');
+  if(!toggle)return;
+  e.preventDefault();
+  const field=document.getElementById(toggle.dataset.passwordToggle);
+  if(!field)return;
+  const visible=field.type==='password';
+  field.type=visible?'text':'password';
+  toggle.textContent=visible?'إخفاء':'إظهار';
+  toggle.setAttribute('aria-pressed',String(visible));
+  toggle.setAttribute('aria-label',(visible?'إخفاء':'إظهار')+' كلمة المرور');
+  field.focus({preventScroll:true});
 });
 const renderWithUpdateNotice=render;
 render=function(){
   renderWithUpdateNotice();
   if(tab==='h'&&!document.getElementById('versionNotice14')){
     const list=document.getElementById('ls');
-    if(list)list.insertAdjacentHTML('afterbegin','<div id="versionNotice14" class="g version-notice" data-go="s" role="link" tabindex="0">✓ إصدار '+LOCAL_LOGIN_VERSION+' · دخول محلي اختياري من الإعدادات</div>');
+    if(list)list.insertAdjacentHTML('afterbegin','<div id="versionNotice14" class="g version-notice" data-go="s" role="link" tabindex="0">ذكر ونور · الإصدار الأول</div>');
   }
 };
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='versionNotice14'){tab='s';render()}});
