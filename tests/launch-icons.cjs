@@ -43,10 +43,10 @@ const context={
 };
 vm.runInNewContext(splash,context);
 assert.equal(inserted,intro);
-assert.equal(intro.dataset.phase,'message');
+assert.equal(intro.dataset.phase,'brand');
 assert.equal(stored['dhikr-intro-seen'],'1');
 for(const t of timers.slice().filter(x=>x.ms<=1850).sort((a,b)=>a.ms-b.ms))t.fn();
-assert.equal(intro.dataset.phase,'brand');
+assert.equal(intro.dataset.phase,'message');
 now=6000;intervals[0]();
 assert.ok(timers.some(x=>x.ms===260),'Exit has short fade');
 clicked(); // Idempotent skip must remain safe after auto exit.
