@@ -13,14 +13,14 @@ for(const [file,size] of [['icons/icon-192.png',192],['icons/icon-512.png',512],
   assert.equal(bytes.readUInt32BE(20),size,'Height '+file);
 }
 assert.equal(manifest.icons[0].src,'icons/icon-192.png');
-assert.ok(index.includes('href="icons/icon-192.png?v=1.6.5"'));
-assert.ok(index.includes('splash.js?v=1.6.5'));
-assert.ok(sw.includes('dhikr-wa-nur-v1.6.5'));
-assert.ok(sw.includes('assets/launch-hero.jpg'),'Launch art cached for offline use');
+assert.ok(index.includes('href="icons/icon-192.png?v=1.6.6"'));
+assert.ok(index.includes('splash.js?v=1.6.6'));
+assert.ok(sw.includes('dhikr-wa-nur-v1.6.6'));
+assert.ok(sw.includes('assets/launch-dawn-hq.webp')&&sw.includes('assets/launch-ready-hq.webp'),'Both high-quality images cached offline');
 assert.ok(css.includes('#zn-intro[data-phase="brand"]'));
 assert.ok(css.includes('@media (prefers-reduced-motion:reduce)'));
-assert.ok(splash.includes('(seen&&!preview)?{first:850,second:1750,end:2750}'));
-assert.ok(splash.includes('end:6250'));
+assert.ok(splash.includes('swap:1700,end:3000'));
+assert.ok(!splash.includes('zn-intro-message'),'Old dark scene removed');
 assert.ok(splash.includes('appReady()'));
 assert.ok(!splash.includes('72%'),'Never fake a loading percentage');
 assert.ok(!splash.includes('localStorage'),'Intro must not touch the user\'s progress data.');
@@ -29,6 +29,7 @@ let now=0,inserted,clicked,removed=false,stored={};
 const intro={
   id:'',dataset:{},setAttribute(){},innerHTML:'',
   querySelector(){return {addEventListener:(event,fn)=>{if(event==='click')clicked=fn}}},
+  querySelectorAll(){return []},
   classList:{add(x){assert.equal(x,'zn-intro-exit')}},
   remove(){removed=true}
 };
@@ -45,12 +46,18 @@ const context={
 vm.runInNewContext(splash,context);
 assert.equal(inserted,intro);
 assert.equal(intro.dataset.phase,'brand');
-assert.ok(intro.innerHTML.includes('assets/launch-hero.jpg?v=1.6.5'),'Approved real artwork must render');
-assert.equal(fs.readFileSync('assets/launch-hero.jpg').subarray(0,3).toString('hex'),'ffd8ff','Real JPEG asset exists');
-assert.equal(stored['dhikr-intro-seen'],'1');
-for(const t of timers.slice().filter(x=>x.ms<=2250).sort((a,b)=>a.ms-b.ms))t.fn();
-assert.equal(intro.dataset.phase,'message');
-now=6800;intervals[0]();
-assert.ok(timers.some(x=>x.ms===260),'Exit has short fade');
+assert.ok(intro.innerHTML.includes('assets/launch-dawn-hq.webp?v=1.6.6'),'Dawn scene installed');
+assert.ok(intro.innerHTML.includes('assets/launch-ready-hq.webp?v=1.6.6'),'Full-frame loading scene installed');
+for(const file of ['assets/launch-dawn-hq.webp','assets/launch-ready-hq.webp']){
+  const data=fs.readFileSync(file);
+  assert.equal(data.subarray(0,4).toString(),'RIFF','Valid WebP image '+file);
+  assert.equal(data.subarray(8,12).toString(),'WEBP','High-res artwork '+file);
+  assert.ok(data.length>30000,'Quality artwork present '+file);
+}
+assert.ok(!splash.includes('localStorage'),'Opening must not mutate progress');
+for(const t of timers.slice().filter(x=>x.ms<=1700).sort((a,b)=>a.ms-b.ms))t.fn();
+assert.equal(intro.dataset.phase,'ready');
+now=3100;intervals[0]();
+assert.ok(timers.some(x=>x.ms===180),'Exit has short fade');
 clicked(); // Idempotent skip must remain safe after auto exit.
 console.log('PASS: icon PNGs, short 3-stage splash, readiness, skip and no progress reset.');
