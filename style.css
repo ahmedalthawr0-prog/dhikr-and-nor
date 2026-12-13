@@ -340,3 +340,59 @@ body[data-active-tab="h"] .tiles > .tile:is([data-go="o"],[data-go="w"],[data-go
 @media (prefers-reduced-motion:reduce){
   body[data-active-tab="h"] .tiles > .tile:is([data-go="o"],[data-go="w"],[data-go="p"],[data-go="t"]){transition:none}
 }
+
+
+/* Version 1.6.0 — opt-in one-by-one reading and an accessible Hijri calendar. */
+#ls .c[hidden]{display:none!important}
+#dailyGoalSettings16 .chs{flex-wrap:wrap}
+#dailyGoalSettings16 .ch{min-height:44px}
+#dailyGoalSettings16 .nt2{line-height:1.9;margin-top:10px}
+.dhikr-step-notice{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:10px;padding:12px 14px;margin:6px 0 15px;
+  background:color-mix(in srgb,var(--card) 90%,var(--acc2));
+  border:1px solid var(--bd);border-radius:16px;
+  color:var(--ink);
+  font-size:15px;
+}
+.dhikr-step-notice .ch{min-height:40px}
+.goal-rule-status{
+  font-size:14px;line-height:1.85;color:var(--mut);margin:13px 0 0;
+  border-top:1px dashed var(--bd);padding-top:12px;
+}
+.goal-rule-status b,.goal-rule-status strong{color:var(--acc)}
+.hijri-nav{
+  display:flex;align-items:center;justify-content:space-between;gap:7px;
+  padding:12px 0;
+}
+.hijri-nav strong{font-size:clamp(16px,4.4vw,21px);text-align:center}
+.hijri-nav .ch{padding:9px 10px;min-height:43px;white-space:nowrap}
+.hijri-grid{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:4px;text-align:center;direction:rtl;
+}
+.hijri-weekday{
+  color:var(--mut);font-weight:bold;font-size:clamp(10px,2.4vw,13px);
+  padding:5px 0;overflow:hidden;text-overflow:clip;
+}
+.hijri-day{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:1px;min-height:53px;padding:4px 1px;border-radius:10px;
+  background:color-mix(in srgb,var(--card) 90%,var(--acc2));
+  border:1px solid color-mix(in srgb,var(--bd) 80%,transparent);
+  color:var(--ink);
+}
+.hijri-day b{font-size:clamp(14px,3.8vw,20px)}
+.hijri-day small{font-size:10px;color:var(--mut)}
+.hijri-day.is-today{
+  color:#fff;background:var(--acc);border-color:var(--acc);
+  box-shadow:0 2px 6px rgba(0,0,0,.1)
+}
+.hijri-day.is-today small{color:#f1fff8}
+.hijri-empty{min-height:53px}
+#hijriCalendarSettings16 summary{cursor:pointer;min-height:48px;font-weight:bold}
+#hijriCalendar16 .nt2{line-height:1.8}
+@media(max-width:350px){
+  .hijri-grid{gap:2px}.hijri-day{min-height:46px}
+  .hijri-empty{min-height:46px}
+}
