@@ -720,6 +720,11 @@ function addExtraSettings(){
     '</div>'+
     '<h2>التقويم الهجري</h2><div class="g"><details id="hijriCalendarSettings16"><summary>عرض التقويم الهجري داخل الإعدادات</summary><div id="hijriCalendar16">'+hijriCalendarMarkup(hijriCalendarOffset)+'</div></details></div>'
   );
+  list.insertAdjacentHTML('beforeend',
+    '<h2>مراجعة الأذكار والمصادر</h2><div class="g"><details><summary>نتائج المراجعة الأولية للأذكار والتكرارات</summary>'+
+    '<p class="nt2">راجعت الأذكار التي تظهر لها مصادر في الكود وصححت بعض الحالات: استغفار المئة في مجموع اليوم لا في كل فترة، وأعوذ بكلمات الله التامات بعدد مرة من تخريج صحيح مسلم المذكور، والتسبيح بعدد خلقه ثلاث مرات صباحًا. لا تُعد هذه مراجعة حديثية مستقلة شاملة؛ توجد زيادات وأعداد أخرى تحتاج مطابقة بمراجع حديثية محققة.</p>'+
+    '<p><a href="https://github.com/ahmedalthawr0-prog/dhikr-and-nor/blob/main/docs/ADHKAR-REVIEW-AR.md" target="_blank" rel="noopener noreferrer">اقرأ تقرير المراجعة الأولية والملاحظات المتبقية</a></p></details></div>'
+  );
   const reminder=document.querySelector('.calendar-setup');
   if(reminder){
     const explain=document.createElement('p');
