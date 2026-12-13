@@ -22,7 +22,7 @@ assert.ok(splash.includes('seen?{first:160,second:450,end:850}'));
 assert.ok(splash.includes('end:1960'));
 assert.ok(splash.includes('appReady()'));
 assert.ok(!splash.includes('72%'),'Never fake a loading percentage');
-assert.ok(!splash.includes('localStorage'),'Intro must not touch the user's progress data.');
+assert.ok(!splash.includes('localStorage'),'Intro must not touch the user\'s progress data.');
 const timers=[],intervals=[];
 let now=0,inserted,clicked,removed=false,stored={};
 const intro={
