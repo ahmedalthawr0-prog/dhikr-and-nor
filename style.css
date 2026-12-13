@@ -548,3 +548,35 @@ body[data-active-tab="h"] .dhikr-banner-illustration{
   background-image:radial-gradient(ellipse at 50% 40%,rgba(29,154,128,.48),transparent 65%),
     linear-gradient(180deg,#032f2a,#075447 55%,#032c27);
 }
+
+
+/* Opening 1.6.6: two full-resolution artworks, full viewport, no dark fragments. */
+#zn-intro{position:fixed;inset:0;z-index:10001;background:#065147;overflow:hidden}
+#zn-intro .zn-intro-panel{
+  position:absolute;inset:0!important;margin:0!important;padding:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  overflow:hidden!important;background:#07584d!important;
+  opacity:0;visibility:hidden;transform:none!important;
+  transition:opacity .28s ease,visibility 0s linear .28s;
+  pointer-events:none;
+}
+#zn-intro[data-phase="brand"] .zn-intro-brand,
+#zn-intro[data-phase="ready"] .zn-intro-ready{
+  opacity:1!important;visibility:visible!important;
+  transition:opacity .28s ease,visibility 0s;
+}
+#zn-intro .zn-intro-fullart{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  max-width:none;object-fit:cover;object-position:center center;
+  image-rendering:auto;z-index:2;
+}
+#zn-intro .zn-intro-brand::before,#zn-intro .zn-intro-brand::after,
+#zn-intro .zn-intro-ready::before,#zn-intro .zn-intro-ready::after{display:none!important}
+#zn-intro .zn-intro-skip{
+  z-index:12;top:calc(env(safe-area-inset-top,0px) + 32px);
+  inset-inline-start:18px;background:rgba(2,39,34,.72)
+}
+#zn-intro.zn-intro-exit{opacity:0;pointer-events:none;transition:opacity .18s ease}
+@media (prefers-reduced-motion:reduce){
+  #zn-intro .zn-intro-panel,#zn-intro.zn-intro-exit{transition:none!important}
+}
