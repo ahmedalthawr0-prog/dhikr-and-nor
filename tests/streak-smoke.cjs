@@ -32,6 +32,7 @@ const ctx={
   sd:()=>({}),ss:()=>{},
   DhikrStore:{setItem:(k,v)=>cache.set(k,v)}
 };
+ctx.goalDays=()=>ctx.DY;
 vm.runInNewContext(reconcile[0]+';'+streak[0]+';reconcileDhikrStreak();',ctx);
 assert.equal(ctx.DY.length,3,'Only three completed calendar days should be counted');
 assert.equal(vm.runInNewContext('streak()',ctx),3);
