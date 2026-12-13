@@ -446,3 +446,17 @@ body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-copy strong{font-size:
 body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-copy span{font-size:clamp(14px,3.8vw,22px);color:#fff3dc;line-height:1.7}
 @media(min-width:640px){body[data-active-tab="h"] .dhikr-brand-panel{min-height:290px}}
 @media(max-width:375px){body[data-active-tab="h"] .dhikr-brand-panel{padding:14px;gap:12px;min-height:150px}body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-image{width:39%}body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-copy{max-width:54%}}
+
+
+/* Home banner now uses its own dedicated art asset, not a CSS approximation. */
+body[data-active-tab="h"] .dhikr-brand-panel{
+  display:block;min-height:0;margin:6px 0 15px;padding:0;
+  background:transparent;border:0;border-radius:26px;
+  overflow:hidden;box-shadow:0 6px 18px rgba(0,40,35,.12);
+}
+body[data-active-tab="h"] .dhikr-brand-panel::before{display:none}
+body[data-active-tab="h"] .dhikr-banner-illustration{
+  display:block;width:100%;height:auto;aspect-ratio:1200/575;object-fit:contain;
+}
+@media(min-width:640px){body[data-active-tab="h"] .dhikr-brand-panel{min-height:0}}
+@media(max-width:375px){body[data-active-tab="h"] .dhikr-brand-panel{min-height:0;padding:0}}
