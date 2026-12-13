@@ -23,7 +23,7 @@
   function normalized(name){return String(name||'').trim().normalize('NFKC').toLocaleLowerCase()}
   function newId(){return 'u-'+(global.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2))}
   function activeId(){
-    let id='guest';try{id=sessionStorage.getItem(ACTIVE)||'guest'}catch(_){}
+    let id='guest';try{id=sessionStorage.getItem(ACTIVE)||rawGet(ACTIVE)||'guest'}catch(_){id=rawGet(ACTIVE)||'guest'}
     return id==='guest'||allAccounts().some(a=>a.id===id)?id:'guest';
   }
   const scoped=(id,key)=>PREFIX+id+':'+key;
@@ -87,11 +87,12 @@
     }
     return record;
   }
-  function login(id){
+  function login(id,remember=true){
     if(!allAccounts().some(a=>a.id===id))throw Error('unknown-profile');
-    sessionStorage.setItem(ACTIVE,id);
+    try{sessionStorage.setItem(ACTIVE,id)}catch(_){}
+    if(remember)rawSet(ACTIVE,id);else rawRemove(ACTIVE);
   }
-  function logout(){try{sessionStorage.removeItem(ACTIVE)}catch(_){}}
+  function logout(){try{sessionStorage.removeItem(ACTIVE)}catch(_){}rawRemove(ACTIVE)}
   function removeCurrent(){
     const id=activeId();
     if(id==='guest')return false;
