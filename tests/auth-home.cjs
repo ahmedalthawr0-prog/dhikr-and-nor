@@ -31,4 +31,29 @@ assert.ok(banner.includes('data:image/jpeg;base64,'),'Banner includes original l
 assert.ok(banner.includes('وردٌ من الذكر، ونورٌ للقلب'),'Banner has the chosen brand tagline');
 assert.ok(index.includes('style.css?v=1.6.2'),'Site busts stylesheet cache');
 assert.ok(worker.includes('assets/home-banner.svg'),'Home banner is available offline');
+
+/* Behavioral regression: live password errors and correct state changes. */
+const vm=require('node:vm');
+const start=app.indexOf('function updateLocalPasswordFeedback(){');
+const end=app.indexOf("document.addEventListener('input',e=>{",start);
+assert.ok(start>=0&&end>start,'Password feedback function is present.');
+const inputPassword={value:'strongpass123'};
+const inputConfirm={value:'not-the-same',attrs:{},setAttribute(k,v){this.attrs[k]=v}};
+const classes={};
+const hint={textContent:'',classList:{toggle:(name,val)=>{classes[name]=val}}};
+const inputs={profileNewPassword:inputPassword,profileNewConfirm:inputConfirm,passwordMatchHint:hint};
+const context={document:{getElementById:id=>inputs[id]}};
+vm.runInNewContext(app.slice(start,end),context);
+vm.runInNewContext('updateLocalPasswordFeedback()',context);
+assert.equal(hint.textContent,'كلمتا المرور غير متطابقتين.');
+assert.equal(inputConfirm.attrs['aria-invalid'],'true');
+assert.equal(classes['password-error'],true);
+inputConfirm.value='strongpass123';
+vm.runInNewContext('updateLocalPasswordFeedback()',context);
+assert.equal(hint.textContent,'✓ كلمتا المرور متطابقتان.');
+assert.equal(inputConfirm.attrs['aria-invalid'],'false');
+inputPassword.value='short';inputConfirm.value='short';
+vm.runInNewContext('updateLocalPasswordFeedback()',context);
+assert.equal(hint.textContent,'استخدم ٨ أحرف على الأقل.');
+
 console.log('PASS: password reveal, inline mismatch, remembered login, branding and offline banner.');
