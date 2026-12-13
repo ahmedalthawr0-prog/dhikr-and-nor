@@ -38,6 +38,8 @@ jobs:
         run: node tests/auto-appearance.cjs
       - name: Verify new goal, reading mode and Hijri calendar
         run: node tests/features-1.6.cjs
+      - name: Verify improved local accounts and updated banner
+        run: node tests/auth-home.cjs
       - name: Prepare public site
         run: |
           mkdir -p _site
