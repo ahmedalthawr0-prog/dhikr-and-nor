@@ -460,3 +460,32 @@ body[data-active-tab="h"] .dhikr-banner-illustration{
 }
 @media(min-width:640px){body[data-active-tab="h"] .dhikr-brand-panel{min-height:0}}
 @media(max-width:375px){body[data-active-tab="h"] .dhikr-brand-panel{min-height:0;padding:0}}
+
+
+/* Compact first-launch triptych (message / identity / genuine readiness).
+   No fictional progress percentage and no delay after the app becomes ready. */
+#zn-intro{position:fixed;inset:0;z-index:10001;overflow:hidden;isolation:isolate;background:#062921;color:#fff4d8;font-family:'Noto Naskh Arabic','Amiri',serif;transition:opacity .24s ease;touch-action:manipulation}
+#zn-intro.zn-intro-exit{opacity:0;pointer-events:none}
+#zn-intro .zn-intro-halo{position:absolute;inset:-25%;background:radial-gradient(ellipse at 50% 34%,rgba(51,169,139,.32),transparent 65%);pointer-events:none;z-index:0}
+#zn-intro .zn-intro-border{position:absolute;inset:clamp(14px,4vw,27px);border:1px solid rgba(238,199,119,.46);border-radius:clamp(18px,4vw,32px);pointer-events:none;z-index:5}
+#zn-intro .zn-intro-skip{position:absolute;z-index:9;top:calc(env(safe-area-inset-top,0px) + 32px);inset-inline-start:32px;border:1px solid rgba(244,215,154,.5);border-radius:30px;background:rgba(5,37,33,.68);color:#f6e2b6;padding:8px 18px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+#zn-intro .zn-intro-panel{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:70px 28px 80px;opacity:0;visibility:hidden;transform:scale(1.035) translateY(9px);transition:opacity .26s ease,transform .33s ease,visibility 0s linear .32s;pointer-events:none}
+#zn-intro[data-phase="message"] .zn-intro-message,#zn-intro[data-phase="brand"] .zn-intro-brand,#zn-intro[data-phase="ready"] .zn-intro-ready{opacity:1;visibility:visible;transform:scale(1) translateY(0);transition:opacity .28s ease,transform .34s cubic-bezier(.15,.7,.25,1),visibility 0s}
+#zn-intro .zn-intro-message::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,26,28,.32),rgba(4,31,31,.65)),url('assets/evening-desert.jpg') center/cover no-repeat;opacity:.97}
+#zn-intro .zn-intro-moon{font-family:serif;font-size:clamp(54px,14vw,92px);color:#f6dc9c;text-shadow:0 0 28px rgba(245,193,108,.55);margin-bottom:28px;line-height:1}
+#zn-intro .zn-intro-verse{max-width:530px;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:clamp(23px,6.6vw,35px);line-height:1.9;color:#fff6dd;margin:0;text-shadow:0 3px 20px #021b17}
+#zn-intro .zn-intro-divider{height:2px;width:95px;border-radius:4px;background:linear-gradient(90deg,transparent,#e6c17c,transparent);margin-top:20px}
+#zn-intro .zn-intro-brand{background:radial-gradient(ellipse at 50% 45%,rgba(41,143,124,.28),transparent 55%),linear-gradient(160deg,#054c43,#073b34 70%,#052720)}
+#zn-intro .zn-intro-arch{position:absolute;inset:clamp(65px,10vh,120px) clamp(27px,9vw,95px);border:3px solid rgba(229,190,108,.43);border-bottom-color:transparent;border-radius:50% 50% 16% 16% / 24% 24% 10% 10%;pointer-events:none;opacity:.6}
+#zn-intro .zn-intro-logo{position:relative;display:block;width:min(49vw,235px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 13px 23px rgba(0,20,19,.43));margin-bottom:11px}
+#zn-intro .zn-intro-title{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:clamp(40px,11vw,65px);font-weight:700;color:#f1d08c;line-height:1.6;text-shadow:0 2px 20px rgba(255,209,127,.23)}
+#zn-intro .zn-intro-tagline{font-size:clamp(17px,5vw,25px);color:#fff1d2;margin:0;line-height:1.8}
+#zn-intro .zn-intro-ready{gap:20px;background:radial-gradient(ellipse at center,#105c52 0%,#062d29 65%,#041f1d 100%)}
+#zn-intro .zn-intro-small{width:min(28vw,130px);aspect-ratio:1;height:auto;filter:drop-shadow(0 7px 22px rgba(237,188,113,.23))}
+#zn-intro .zn-intro-ready p{font-size:clamp(18px,5.5vw,27px);line-height:1.7;margin:4px 0;color:#f4dfb4}
+#zn-intro .zn-intro-pulse{display:flex;gap:9px;justify-content:center;align-items:center;height:20px}
+#zn-intro .zn-intro-pulse i{height:6px;width:6px;border-radius:50%;background:#dfbf7d;animation:zn-pulse .9s infinite ease-in-out}
+#zn-intro .zn-intro-pulse i:nth-child(2){animation-delay:.15s}
+#zn-intro .zn-intro-pulse i:nth-child(3){animation-delay:.30s}
+@keyframes zn-pulse{0%,60%,100%{opacity:.35;transform:scale(.75)}30%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){#zn-intro *,#zn-intro *::before,#zn-intro *::after{animation:none!important;transition:none!important}}
