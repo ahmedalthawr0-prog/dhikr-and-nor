@@ -4,7 +4,8 @@
 let seen=false;
 try{seen=sessionStorage.getItem('dhikr-intro-seen')==='1';sessionStorage.setItem('dhikr-intro-seen','1')}catch(_){}
 const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
-const times=reduce?{first:160,second:350,end:750}:seen?{first:850,second:1750,end:2750}:{first:1850,second:3850,end:5650};
+const preview=typeof location!=='undefined'&&new URLSearchParams(location.search).has('intro');
+const times=reduce?{first:160,second:350,end:750}:(seen&&!preview)?{first:850,second:1750,end:2750}:{first:2250,second:4450,end:6250};
 const intro=document.createElement('div');
 intro.id='zn-intro';intro.dataset.phase='brand';
 intro.setAttribute('aria-label','افتتاح تطبيق ذكر ونور');
