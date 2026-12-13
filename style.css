@@ -425,3 +425,24 @@ body[data-active-tab="h"] .tiles > .tile:is([data-go="o"],[data-go="w"],[data-go
 #profileNewConfirm[aria-invalid="true"]{border:2px solid #bc3d48}
 #status13{min-height:1.7em;font-weight:600;line-height:1.7}
 @media(max-width:370px){.password-eye{min-width:50px;font-size:12px}}
+
+
+/* Green/gold original reference banner: prominent first item on the home page. */
+body[data-active-tab="h"] .dhikr-brand-panel{
+  position:relative;display:flex;direction:rtl;justify-content:space-evenly;align-items:center;
+  gap:20px;min-height:180px;padding:22px;border:2px solid rgba(212,179,110,.8);
+  background:radial-gradient(ellipse at 18% 0%,rgba(45,180,158,.45),transparent 65%),linear-gradient(112deg,#09645b,#0d8273 48%,#05463e);
+  box-shadow:inset 0 0 0 7px rgba(0,0,0,.035),0 6px 21px rgba(0,55,49,.16);
+  border-radius:28px;overflow:hidden;
+}
+body[data-active-tab="h"] .dhikr-brand-panel::before{inset:10px;border-color:rgba(245,219,165,.23);border-radius:24px}
+body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-image{
+  flex:0 0 auto;width:clamp(128px,38vw,245px);height:auto;aspect-ratio:1;
+  object-fit:cover;border:3px solid #e3c88a;border-radius:22%;
+  box-shadow:0 9px 22px rgba(0,35,34,.3)
+}
+body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-copy{max-width:44%;gap:12px}
+body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-copy strong{font-size:clamp(27px,6.7vw,47px);color:#f7d893;line-height:1.55}
+body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-copy span{font-size:clamp(14px,3.8vw,22px);color:#fff3dc;line-height:1.7}
+@media(min-width:640px){body[data-active-tab="h"] .dhikr-brand-panel{min-height:290px}}
+@media(max-width:375px){body[data-active-tab="h"] .dhikr-brand-panel{padding:14px;gap:12px;min-height:150px}body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-image{width:39%}body[data-active-tab="h"] .dhikr-brand-panel .dhikr-brand-copy{max-width:54%}}
