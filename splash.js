@@ -1,7 +1,53 @@
-/* شاشة البداية: الشعار فقط، تظهر دائمًا ولا خيارات لها. التعليمات في AGENTS.md */
+/* ذكر ونور — ثلاث لحظات افتتاحية قصيرة، بلا عدّاد تحميل وهمي. */
 (function(){
-const pts=[...Array(16)].map((_,i)=>`<i class='pt' style='left:${(i*37)%100}%;animation-delay:${(i%8)*.5}s;animation-duration:${3+(i%4)}s'></i>`).join('');
-document.body.insertAdjacentHTML('afterbegin',`<div id='spl' class='sp-z'><div class='sp-pat'></div>${pts}<div class='sp-lg' style='background-image:var(--hlogo)'></div><div class='sp-s'>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div></div>`);
-const e=document.getElementById('spl'),h=()=>{e.classList.add('out');setTimeout(()=>e.remove(),700)};
-e.onclick=h;e.addEventListener('pointerdown',h,{once:true});setTimeout(h,1300);
+  'use strict';
+  let seen=false;
+  try {seen=sessionStorage.getItem('dhikr-intro-seen')==='1';sessionStorage.setItem('dhikr-intro-seen','1')}catch(_){}
+  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
+  const times=reduce?{first:100,second:250,end:550}:seen?{first:160,second:450,end:850}:{first:570,second:1320,end:1960};
+  const intro=document.createElement('div');
+  intro.id='zn-intro';
+  intro.dataset.phase='message';
+  intro.setAttribute('aria-label','افتتاح تطبيق ذكر ونور');
+  intro.innerHTML=[
+    '<div class="zn-intro-border" aria-hidden="true"></div>',
+    '<div class="zn-intro-halo" aria-hidden="true"></div>',
+    '<button class="zn-intro-skip" type="button" aria-label="تخطي المقدمة">تخطي</button>',
+    '<section class="zn-intro-panel zn-intro-message" aria-label="رسالة إيمانية">',
+    '<div class="zn-intro-moon" aria-hidden="true">☾</div>',
+    '<p class="zn-intro-verse">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>',
+    '<div class="zn-intro-divider" aria-hidden="true"></div></section>',
+    '<section class="zn-intro-panel zn-intro-brand" aria-label="ذكر ونور">',
+    '<div class="zn-intro-arch" aria-hidden="true"></div>',
+    '<img src="icons/icon-512.png?v=1.6.3" alt="شعار ذكر ونور" class="zn-intro-logo" fetchpriority="high">',
+    '<div class="zn-intro-title">ذِكْرٌ وَنُورٌ</div>',
+    '<p class="zn-intro-tagline">وِردٌ من الذِّكر، ونورٌ للقلب</p></section>',
+    '<section class="zn-intro-panel zn-intro-ready" aria-label="فتح التطبيق">',
+    '<img src="icons/icon-192.png?v=1.6.3" alt="" class="zn-intro-small">',
+    '<p>أهلًا بك في ذكر ونور</p>',
+    '<div class="zn-intro-pulse" aria-label="فتح التطبيق"><i></i><i></i><i></i></div></section>'
+  ].join('');
+  document.body.prepend(intro);
+  const started=performance.now();
+  let finished=false;
+  const timeoutIds=[];
+  function remove(){
+    if(finished)return;
+    finished=true;
+    timeoutIds.forEach(clearTimeout);
+    intro.classList.add('zn-intro-exit');
+    setTimeout(()=>intro.remove(),reduce?90:250);
+  }
+  intro.querySelector('.zn-intro-skip').addEventListener('click',remove);
+  const next=phase=>{if(!finished)intro.dataset.phase=phase};
+  timeoutIds.push(setTimeout(()=>next('brand'),times.first));
+  timeoutIds.push(setTimeout(()=>next('ready'),times.second));
+  const appReady=()=>!!(document.querySelector('#nv button')&&document.querySelector('#ls')?.children.length);
+  const watchdog=setInterval(()=>{
+    if(finished){clearInterval(watchdog);return}
+    const elapsed=performance.now()-started;
+    if(elapsed>=times.end&&appReady()){clearInterval(watchdog);remove()}
+    else if(elapsed>4700){clearInterval(watchdog);remove()}
+  },90);
+  window.addEventListener('pagehide',()=>{clearInterval(watchdog);remove()},{once:true});
 })();
