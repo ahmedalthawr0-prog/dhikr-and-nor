@@ -305,9 +305,14 @@ document.addEventListener('click',async e=>{
   const status=document.getElementById('status13');
   const say=message=>{if(status)status.textContent=message;const near=button.closest('.local-auth-group')?.querySelector('[data-auth-message]');if(near)near.textContent=message};
   if(action==='refresh'){
-    say('فحص التحديث...');
-    try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update()}catch(_){}
-    location.reload();return;
+    say('جارٍ فحص نسخة التطبيق…');
+    try{
+      const registration=await navigator.serviceWorker?.getRegistration();
+      if(!registration){say('تعمل نسخة الويب حاليًا؛ يمكنك فتح الرابط لتحديثها.');return}
+      await registration.update();
+      say(registration.waiting?'تحديث جديد جاهز. أغلق التطبيق وافتحه ليظهر.':'تم فحص التحديثات؛ أنت تستخدم الإصدار ١.٧.٠.');
+    }catch(_){say('تعذّر فحص التحديث بسبب الاتصال. جرّب لاحقًا.')}
+    return;
   }
   if(action==='logout'){DhikrStore.logout();location.reload();return}
   if(action==='remove'){
@@ -703,9 +708,9 @@ function addExtraSettings(){
     '<h2>قراءة الأذكار</h2><div class="g" id="readingSettings161">'+
     '<div class="row">عند إتمام الذكر في الصباح أو المساء</div>'+
     '<div class="chs">'+
-    '<button type="button" class="ch '+(!S.stepMode?'on':'')+'" data-step-mode="all">إبقاء الأذكار المكتملة</button>'+
-    '<button type="button" class="ch '+(S.stepMode?'on':'')+'" data-step-mode="hide">إخفاء الذكر المكتمل</button></div>'+
-    '<p class="nt2">عند إتمام الذكر تختفي بطاقته، مع حفظ تقدمك.</p>'+
+    '<button type="button" class="ch '+(!S.stepMode?'on':'')+'" data-step-mode="all">إبقاء المكتمل ظاهرًا</button>'+
+    '<button type="button" class="ch '+(S.stepMode?'on':'')+'" data-step-mode="hide">إخفاء المكتمل</button></div>'+
+    '<p class="nt2">يمكنك إبقاء البطاقات المكتملة أو إخفاءها بانسيابية.</p>'+
     
     '</div>'+
     '<h2>التقويم الهجري</h2><div class="g"><details id="hijriCalendarSettings16"><summary>عرض التقويم الهجري</summary><div id="hijriCalendar16">'+hijriCalendarMarkup(hijriCalendarOffset)+'</div></details></div>'
@@ -719,14 +724,18 @@ function addExtraSettings(){
   );
 }
 const viewSettingsBeforeExtra16=viewS;
-viewS=function(){viewSettingsBeforeExtra16();addExtraSettings()};
+viewS=function(){viewSettingsBeforeExtra16();addExtraSettings();decoratePortableData17()};
 function applyStepCards(){
   if(!['m','e'].includes(tab))return;
-  const list=document.getElementById('ls');
-  if(!list)return;
+  const list=document.getElementById('ls');if(!list)return;
   list.querySelector('.dhikr-step-notice')?.remove();
-  const cards=[...list.querySelectorAll('.c[data-k]')];
-  for(const card of cards)card.hidden=!!S.stepMode&&card.classList.contains('done');
+  for(const card of list.querySelectorAll('.c[data-k]')){
+    const shouldHide=!!S.stepMode&&card.classList.contains('done');
+    if(!shouldHide){card.hidden=false;card.classList.remove('dhikr-card-hiding');continue}
+    if(card.hidden||card.dataset.hiding==='1')continue;
+    card.dataset.hiding='1';card.classList.add('dhikr-card-hiding');
+    setTimeout(()=>{if(!card.isConnected)return;if(S.stepMode&&card.classList.contains('done'))card.hidden=true;card.classList.remove('dhikr-card-hiding');delete card.dataset.hiding},390);
+  }
 }
 const renderBeforeStepCards16=render;
 render=function(){
@@ -854,3 +863,57 @@ const renderBeforeAccessibility17=render;
 render=function(){renderBeforeAccessibility17();enhanceScreen17()};
 if(location.hash&&location.hash!=='#home')routeFromHash17();
 else {if(!location.hash&&history.replaceState)history.replaceState({dhikr:true},'',location.pathname+location.search+'#home');render()}
+
+
+/* Private by default: every device stores its own progress, no signup required. */
+function makeTransferFile17(){
+  const data={};
+  for(const key of backupKeys){
+    const raw=DhikrStore.getItem(key);
+    if(raw!==null)data[key]=JSON.parse(raw);
+  }
+  const bytes=JSON.stringify({version:1,data});
+  return new File([bytes],'dhikr-wa-nur-progress.json',{type:'application/json'});
+}
+function decoratePortableData17(){
+  const old=document.querySelector('#ls .profile-welcome');
+  const panel=old?.parentElement;
+  if(!panel||panel.querySelector('#portableData17'))return;
+  const previous=[...panel.querySelectorAll('.local-auth-group')];
+  if(previous.length){
+    const details=document.createElement('details');
+    details.className='local-legacy-profiles';
+    details.innerHTML='<summary>ملفات محلية سابقة (اختياري)</summary>';
+    previous[0].before(details);
+    previous.forEach(p=>details.append(p));
+  }
+  const transfer=document.createElement('section');
+  transfer.id='portableData17';
+  transfer.className='portable-data17';
+  transfer.innerHTML='<div class="portable-heading17"><strong>حفظ تلقائي على هذا الهاتف</strong><span>تُحفَظ قراءاتك ومفضّلتك ووردك مباشرة، دون حساب أو كلمة مرور.</span></div>'+
+   '<div class="transfer-art17" aria-hidden="true"><svg viewBox="0 0 300 94" width="100%" height="94" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="11" y="7" width="54" height="80" rx="11" stroke="currentColor" stroke-width="3"/><path d="M28 17h20M30 74h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="235" y="7" width="54" height="80" rx="11" stroke="currentColor" stroke-width="3"/><path d="M250 17h22m-19 57h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="transfer-path17" d="M89 47h115" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/><path d="m193 37 15 10-15 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="transfer-dot17" cx="98" cy="47" r="7" fill="#e1c47d"/></svg></div>'+
+   '<div class="chs"><button type="button" class="ch on" id="shareProgress17">إرسال تقدمي إلى هاتف آخر</button><button type="button" class="ch" id="restoreProgress17">استيراد تقدّم سابق</button></div>'+
+   '<p class="nt2">يمكنك مشاركة ملف التقدم مع هاتفك الآخر، ثم استيراده هناك. لا توجد مزامنة سحابية. احتفظ بنسخة قبل حذف بيانات الموقع.</p>'+
+   '<p class="transfer-message17" id="transferStatus17" role="status" aria-live="polite"></p>';
+  panel.insertBefore(transfer,panel.firstChild);
+  old?.remove();
+  const oldNote=panel.querySelector('.profile-note');if(oldNote)oldNote.remove();
+}
+document.addEventListener('click',async e=>{
+  if(e.target.closest('#restoreProgress17')){document.getElementById('file13')?.click();return}
+  if(!e.target.closest('#shareProgress17'))return;
+  const status=document.getElementById('transferStatus17');
+  const say=text=>{if(status)status.textContent=text};
+  try{
+    const file=makeTransferFile17();
+    if(navigator.canShare?.({files:[file]})&&navigator.share){
+      say('اختر طريقة إرسال ملف تقدمك…');
+      await navigator.share({title:'تقدمي في ذكر ونور',text:'نسخة خاصة من تقدمي في ذكر ونور',files:[file]});
+      say('تم فتح المشاركة. استورد الملف في هاتفك الآخر.');return;
+    }
+    const url=URL.createObjectURL(file),link=document.createElement('a');
+    link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    say('تم تنزيل ملف تقدمك. أرسله إلى الهاتف الآخر واستورده من هذا القسم.');
+  }catch(error){if(error?.name==='AbortError'){say('أُلغيت المشاركة دون تغيير البيانات.');return}say('تعذر تجهيز الملف. تأكد من السماح بالتخزين وحاول مجددًا.')}
+});
