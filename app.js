@@ -197,7 +197,7 @@ else if(a==='nx')memOpen(MS.k,MS.L+1,[]);
 else if(a==='done'){MEM.add(MS.k);try{DhikrStore.setItem('adhkar-mem',JSON.stringify([...MEM]))}catch(_){}mclose();render()}
 else{if(a==='wadd')WA=!WA;else if(a==='wedit')WE=!WE;else if(a==='wn')W[i].n=Math.max(1,W[i].n+ +q);else if(a==='wu'&&i>0)[W[i-1],W[i]]=[W[i],W[i-1]];else if(a==='wd'&&i<W.length-1)[W[i+1],W[i]]=[W[i],W[i+1]];else if(a==='wx'){
   if(!W[i])return;
-  modal('<div class="g confirm-modal171" role="dialog" aria-modal="true" aria-label="تأكيد حذف ذكر من وردي"><h2>حذف هذا الذكر؟</h2><p>'+escapeUserText((W[i].f||W[i].t).slice(0,100))+'</p><div class="chs"><button type="button" class="ch on" data-act="wremove:${i}">تأكيد الحذف</button><button type="button" class="ch" data-act="cls">إلغاء</button></div></div>');
+  modal('<div class="g confirm-modal171" role="dialog" aria-modal="true" aria-label="تأكيد حذف ذكر من وردي"><h2>حذف هذا الذكر؟</h2><p>'+escapeUserText((W[i].f||W[i].t).slice(0,100))+'</p><div class="chs"><button type="button" class="ch on" data-act="wremove:'+i+'">تأكيد الحذف</button><button type="button" class="ch" data-act="cls">إلغاء</button></div></div>');
   return;
 }else if(a==='wremove'){
   if(!Number.isInteger(i)||i<0||i>=W.length)return;
