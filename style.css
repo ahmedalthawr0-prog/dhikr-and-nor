@@ -580,3 +580,69 @@ body[data-active-tab="h"] .dhikr-banner-illustration{
 @media (prefers-reduced-motion:reduce){
   #zn-intro .zn-intro-panel,#zn-intro.zn-intro-exit{transition:none!important}
 }
+
+
+
+/* 1.7.0 — Safe visual overrides for first-run, touch, accessible reading and transfer. */
+#zn-intro{background:#053d35}
+#zn-intro .zn-intro-panel{position:absolute;inset:0;padding:0;overflow:hidden}
+#zn-intro .zn-intro-brand{background:#084a40}
+#zn-intro .zn-intro-brand .zn-intro-fullart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
+#zn-intro .zn-intro-brand::before{
+  content:'';position:absolute;inset:0 0 auto;height:75px;z-index:5;pointer-events:none;
+  background:linear-gradient(180deg,#07493e 0%,rgba(7,73,62,.94) 42%,transparent 100%)
+}
+#zn-intro .zn-intro-brand::after{
+  content:'';position:absolute;z-index:5;top:66px;right:0;width:min(42vw,220px);height:160px;
+  pointer-events:none;background:radial-gradient(ellipse at 92% 38%,#136457 0%,#106153 51%,transparent 83%);
+}
+#zn-intro .zn-intro-skip{z-index:15;top:calc(env(safe-area-inset-top,0px) + 32px);right:24px;left:auto;min-width:94px;min-height:46px;padding:8px 18px;font:inherit;font-size:17px}
+#zn-intro .zn-intro-ready{background:radial-gradient(ellipse at center,#137867 0%,#07604f 37%,#033d36 82%,#022c29 100%)!important}
+#zn-intro .zn-intro-ready::before,#zn-intro .zn-intro-ready::after{display:none!important}
+#zn-intro .zn-ready-native{position:relative;z-index:7;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;gap:24px;padding:26px}
+#zn-intro .zn-ready-logo{display:block;width:min(45vw,205px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,20,20,.38));animation:zn-logo-enter .9s cubic-bezier(.15,.7,.22,1) both}
+#zn-intro .zn-ready-native p{font-family:'Amiri','Noto Naskh Arabic',serif;color:#fff4d8;font-size:clamp(23px,6.6vw,35px);margin:0;line-height:1.55}
+#zn-intro .zn-ready-track{display:block;width:min(71vw,320px);height:11px;border:1.5px solid #dfb871;border-radius:20px;overflow:hidden;background:rgba(1,36,32,.55);box-shadow:0 0 15px rgba(228,179,93,.19)}
+#zn-intro .zn-ready-track span{display:block;width:40%;height:100%;border-radius:20px;background:linear-gradient(90deg,#c29451,#fff1bc,#dfbb6f);box-shadow:0 0 14px #f4d189;animation:zn-loading-real 1.55s cubic-bezier(.4,0,.2,1) infinite alternate}
+@keyframes zn-loading-real{from{transform:translateX(-104%)}to{transform:translateX(265%)}}
+@keyframes zn-logo-enter{from{opacity:.45;transform:scale(.88) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media (prefers-reduced-motion:reduce){#zn-intro .zn-ready-track span,#zn-intro .zn-ready-logo{animation:none!important}}
+/* Navigation and counting are real controls, keyboard- and touch-accessible. */
+#nv button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:50px;min-width:0;white-space:normal;overflow-wrap:normal}
+#nv button::before{display:none!important}
+#nv .nav-svg17{width:24px;height:24px;display:block;flex-shrink:0}
+#ls .tile[role="link"],#ls [data-go][role="link"],#ls [data-act^="oc:"][role="link"]{cursor:pointer;min-height:49px;touch-action:manipulation}
+#ls .c[data-k]{position:relative;overflow-wrap:anywhere}
+#ls .dhikr-count-action{
+  min-height:44px;width:100%;display:block;cursor:pointer;margin-top:12px;padding:8px 12px;
+  border:1px solid var(--bd);background:color-mix(in srgb,var(--acc) 10%,var(--card));
+  color:var(--ink);border-radius:14px;font:inherit;font-weight:700;font-size:16px;
+  touch-action:manipulation;transition:background .16s,transform .12s
+}
+#ls .dhikr-count-action:active{transform:scale(.99)}
+#ls .c.done .dhikr-count-action{opacity:.7}
+#ls .dhikr-card-hiding{opacity:0!important;transform:translateY(-10px) scale(.98);pointer-events:none;transition:opacity .34s,transform .34s}
+#ls .c:not([hidden]){content-visibility:visible}
+#ls [data-act^="wu:"],#ls [data-act^="wd:"],#ls [data-act^="wx:"],#ls [data-act^="wn:"]{min-width:44px;min-height:44px}
+#ls [data-s].tg[role="switch"],#ls .ch,#ls .fav-action{touch-action:manipulation}
+:where(button,[tabindex="0"],[role="link"],[role="switch"]):focus-visible{outline:3px solid #e8bc5c!important;outline-offset:3px}
+#gr,h2,.section-banner-copy strong,.tile{word-break:normal;overflow-wrap:anywhere;hyphens:none}
+#nv button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .pg[hidden]{display:none!important}
+:where(.b,.stn,.big b,.bx b,.goal-stage strong,.wkr i){font-family:system-ui,-apple-system,'Segoe UI',sans-serif!important;font-variant-numeric:tabular-nums;min-width:1.6ch}
+body .mut,body .nt2,body .nt,body .s{color:var(--mut)}
+#shareSection17{display:inline-flex;align-items:center;min-height:42px;padding:7px 12px;margin:6px 0;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:12px;font:inherit;font-size:14px}
+.toast{position:fixed!important;z-index:10005!important;top:auto!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:max-content;max-width:min(90vw,430px);padding:11px 20px;border-radius:14px;text-align:center;line-height:1.5;background:#0d4c41!important;color:#fff7e2!important;box-shadow:0 7px 28px rgba(0,0,0,.2)}
+.portable-data17{border:1px solid color-mix(in srgb,var(--acc) 42%,var(--bd));border-radius:20px;padding:18px 14px;margin-bottom:16px;background:color-mix(in srgb,var(--card) 90%,var(--acc2));color:var(--ink)}
+.portable-heading17{display:flex;flex-direction:column;gap:9px}
+.portable-heading17 strong{font-size:20px;color:var(--acc)}
+.portable-heading17 span{font-size:15px;line-height:1.8}
+.transfer-art17{height:94px;max-width:320px;margin:14px auto;color:var(--acc)}
+.transfer-art17 svg{max-width:100%}
+.transfer-dot17{animation:transfer-activity17 2.4s ease-in-out infinite}
+@keyframes transfer-activity17{0%{transform:translateX(0);opacity:.2}20%{opacity:1}80%{opacity:1}100%{transform:translateX(111px);opacity:.2}}
+.transfer-message17{font-size:14px;font-weight:700;line-height:1.7;min-height:20px;color:var(--acc)}
+.local-legacy-profiles{border-top:1px solid var(--bd);padding:13px 0;margin-top:14px}
+.local-legacy-profiles summary{min-height:44px;font-size:15px;cursor:pointer}
+.portable-data17 .ch{min-height:47px}
+@media(prefers-reduced-motion:reduce){.transfer-dot17{animation:none!important}#ls .dhikr-card-hiding{transition:none!important}}
