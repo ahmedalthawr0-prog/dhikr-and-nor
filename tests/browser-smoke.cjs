@@ -44,9 +44,14 @@ async function main(){
     }
     await send('Page.enable');await send('Runtime.enable');
     await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/?intro=1'});
-    await sleep(2200);
-    assert.equal(await evalJs("document.querySelector('#zn-intro')?.dataset.phase"),'ready','Preview has real second stage');
-    await sleep(2500);
+    let phase=null;
+    for(let i=0;i<24;i++){
+      await sleep(200);
+      phase=await evalJs("document.querySelector('#zn-intro')?.dataset.phase");
+      if(phase==='ready')break;
+    }
+    assert.equal(phase,'ready','Preview reaches real animated second stage');
+    await sleep(2600);
     const ready=await evalJs("({tab,ui:!!document.querySelector('#nv button'),day:DY.includes(fd(new Date())),intro:!!document.querySelector('#zn-intro'),portable:!!document.querySelector('#portableData17')})");
     assert.ok(ready.ui&&ready.day&&!ready.intro,'Home loads without losing data');
     await evalJs("document.querySelector('[data-t=\"m\"]').click()");
