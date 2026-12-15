@@ -1029,3 +1029,80 @@ render=function(){
   }
 };
 render();
+
+
+/* 1.7.1 — Validate a backup entirely before showing any restore option. */
+function parseLocalBackup171(text){
+  if(typeof text!=='string'||text.length>2000000)throw Error('invalid-size');
+  const source=JSON.parse(text);
+  if(!source||source.version!==1||!source.data||typeof source.data!=='object'||
+     Array.isArray(source.data))throw Error('bad-format');
+  const allowed=new Set(backupKeys);
+  const keys=Object.keys(source.data);
+  if(!keys.length||keys.some(k=>!allowed.has(k)))throw Error('unrecognized-data');
+  const plain=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+  const counts=obj=>plain(obj)&&Object.values(obj).every(n=>Number.isInteger(n)&&n>=0&&n<=100000000);
+  for(const [key,value] of Object.entries(source.data)){
+    if(key==='adhkar-days'||key==='adhkar-days100'||key==='adhkar-visit-days-legacy'){
+      if(!Array.isArray(value)||value.length>2000||value.some(d=>typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)))throw Error('bad-days');
+    }else if(key==='adhkar-v1'){
+      if(!plain(value)||typeof value.d!=='string'||!counts(value.c||{}))throw Error('bad-progress');
+    }else if(key==='adhkar-wird'){
+      if(!Array.isArray(value)||value.length>500||value.some(x=>!plain(x)||typeof x.t!=='string'||!x.t.trim()||x.t.length>5000||!Number.isInteger(x.n)||x.n<1||x.n>1000000))throw Error('bad-wird');
+    }else if(key==='adhkar-mem'){
+      if(!Array.isArray(value)||value.length>10000||value.some(x=>typeof x!=='string'))throw Error('bad-mem');
+    }else if(key==='adhkar-favorites-v1'){
+      if(!Array.isArray(value)||value.length>2000||value.some(x=>!plain(x)||typeof x.t!=='string'))throw Error('bad-favorites');
+    }else if(key==='adhkar-completion-migrated-171'){
+      if(value!==1&&value!=='1')throw Error('bad-flag');
+    }else if(!plain(value))throw Error('bad-object');
+  }
+  return source.data;
+}
+function applyLocalBackup171(data){
+  const before={};
+  for(const key of Object.keys(data))before[key]=DhikrStore.getItem(key);
+  const applied=[];
+  try{
+    for(const [key,value] of Object.entries(data)){
+      DhikrStore.setItem(key,JSON.stringify(value));applied.push(key);
+    }
+  }catch(error){
+    for(const key of applied){
+      try{if(before[key]===null)DhikrStore.removeItem(key);else DhikrStore.setItem(key,before[key])}catch(_){}
+    }
+    throw error;
+  }
+}
+let pendingBackup171=null;
+document.addEventListener('change',async e=>{
+  if(e.target?.id!=='file13')return;
+  e.stopImmediatePropagation();
+  const status=document.getElementById('transferStatus17')||document.getElementById('status13');
+  try{
+    const file=e.target.files?.[0];
+    e.target.value='';
+    if(!file||file.size<2||file.size>2000000)throw Error('invalid-file');
+    pendingBackup171=parseLocalBackup171(await file.text());
+    if(!Object.keys(pendingBackup171).length)throw Error('empty');
+    modal('<div class="g confirm-modal171" role="dialog" aria-modal="true" aria-label="استعادة البيانات"><h2>استيراد التقدم</h2><p>تم فحص الملف. سيستبدل البيانات المطابقة داخل ملفك الحالي. هل تريد المتابعة؟</p><div class="chs"><button type="button" class="ch on" data-import-choice="apply">استعادة التقدم</button><button type="button" class="ch" data-import-choice="cancel">إلغاء</button></div></div>');
+    if(status)status.textContent='الملف صالح للاستيراد. أكّد العملية من النافذة.';
+  }catch(_){
+    pendingBackup171=null;
+    if(status)status.textContent='الملف غير صالح أو تالف؛ لم تُغيّر بياناتك.';
+    toast('الملف غير صالح أو تالف؛ لم تُغيّر بياناتك.');
+  }
+},true);
+document.addEventListener('click',e=>{
+  const action=e.target.closest('[data-import-choice]');
+  if(!action)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(action.dataset.importChoice==='cancel'){pendingBackup171=null;mclose();return}
+  if(!pendingBackup171)return;
+  try{
+    applyLocalBackup171(pendingBackup171);
+    pendingBackup171=null;mclose();
+    toast('تمت استعادة البيانات بنجاح');
+    setTimeout(()=>location.reload(),350);
+  }catch(_){mclose();toast('تعذّرت الاستعادة ولم يُحذف تقدمك الحالي.')}
+},true);
