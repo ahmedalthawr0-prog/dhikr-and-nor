@@ -4,7 +4,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const js=fs.readFileSync('app.js','utf8');
 const css=fs.readFileSync('style.css','utf8');
 const profile=fs.readFileSync('profile-store.js','utf8');
-const goal=js.match(/function goalRequiredEntries\(period\)\{[^\n]+\}/);
+const goal=js.match(/function goalRequiredEntries\(period\)\{.*?\}(?=const fd=)/);
 assert.ok(goal,'Completion guidance may still identify mandatory adhkar');
 const ctx={C:[{n:1},{n:3},{n:100},{only:'m',n:1},{only:'e',n:1}]};
 vm.runInNewContext(goal[0],ctx);
