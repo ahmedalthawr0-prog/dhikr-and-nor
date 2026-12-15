@@ -74,15 +74,17 @@ async function main(){
     assert.equal(await evalJs("!!document.querySelector('#portableData17')"),true,'Local backup transfer visible in settings');
     const transfer=await evalJs("({size:makeTransferFile17().size,name:makeTransferFile17().name})");
     assert.ok(transfer.size>30&&transfer.name.endsWith('.json'),'Real backup file can be generated');
-    await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/#home'});
+    const beforeOrigin=await evalJs('performance.timeOrigin');
+    await evalJs("history.replaceState({dhikr:true},'',location.pathname+'#home')");
+    await send('Page.reload',{ignoreCache:true});
     let state=null;
     for(let i=0;i<35;i++){
       await sleep(240);
-      state=await evalJs("({href:location.href,ready:document.readyState,intro:!!document.getElementById('zn-intro'),flag:localStorage.getItem('dhikr-intro-shown-1.7')})");
-      if(state.href.endsWith('/#home')&&state.ready==='complete')break;
+      state=await evalJs("({href:location.href,ready:document.readyState,intro:!!document.getElementById('zn-intro'),flag:localStorage.getItem('dhikr-intro-shown-1.7'),origin:performance.timeOrigin})");
+      if(state.href.endsWith('/#home')&&state.ready==='complete'&&state.origin!==beforeOrigin)break;
     }
     console.log('RELOAD STATE',JSON.stringify(state));
-    assert.ok(state.href.endsWith('/#home'),'Reload reached correct page');
+    assert.ok(state.href.endsWith('/#home')&&state.origin!==beforeOrigin,'Real browser reload reached a new document');
     assert.equal(state.intro,false,'Normal reload skips introductory delay');
     ws.close();
     console.log('PASS: real Chrome opens the site, counts one daily open, navigation and back work, backup exports, splash shows only on request.');
