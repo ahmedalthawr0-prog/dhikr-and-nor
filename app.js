@@ -64,7 +64,7 @@ function render(){
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;if(tab==='o')OC=null;pushAppRoute17();render();scrollTo(0,0);return}
  if(e.target.id==="rs"){entries().forEach(r=>{if(r.k)delete st.c[r.k]});save();render();return}
- const c=e.target.closest(".c");if(!c||e.target.closest("[data-sh],[data-cp],button,[data-act],[data-go]"))return;
+ const c=e.target.closest(".c");if(!c||e.target.closest("[data-sh],[data-cp],button:not(.dhikr-count-action),[data-act],[data-go]"))return;
  const k=c.dataset.k,n=+c.dataset.n,v=st.c[k]||0;
  if(v<n){st.c[k]=v+1;save();bump('c');try{S.vib&&navigator.vibrate&&navigator.vibrate(v+1>=n?40:12)}catch(_){}
   const value=v+1,done=value>=n;c.classList.toggle('done',done);const count=c.querySelector('.b');if(count)count.textContent=(done?'✓ ':'')+ar(value)+'/'+ar(n);const bar=c.querySelector('.bar i');if(bar)bar.style.width=(value/n*100)+'%';const cards=[...document.querySelectorAll('#ls .c')],progressCards=['m','e'].includes(tab)?cards.filter(card=>+card.dataset.n!==100):cards;const finished=progressCards.filter(card=>card.classList.contains('done')).length;const pb=document.getElementById('pb'),pt=document.getElementById('pt');if(pb)pb.style.width=(progressCards.length?finished/progressCards.length*100:0)+'%';if(pt)pt.textContent=ar(finished)+' من '+ar(progressCards.length);if(done){c.classList.add('dhikr-celebrate');setTimeout(()=>c.classList.remove('dhikr-celebrate'),600)}if((tab==='m'||tab==='e')&&goalRequiredEntries(tab).length>0&&goalRequiredEntries(tab).every(r=>(st.c[r.k]||0)>=r.x.n)){mark(tab);if(!document.querySelector('#ls .fin'))document.getElementById('ls').insertAdjacentHTML('afterbegin',"<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>")}}
@@ -755,8 +755,102 @@ document.addEventListener('click',e=>{
     if(panel)panel.innerHTML=hijriCalendarMarkup(hijriCalendarOffset);
     return;
   }
-  if(S.stepMode&&['m','e'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('button,[data-fav-toggle]')){
+  if(S.stepMode&&['m','e'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('button:not(.dhikr-count-action),[data-fav-toggle]')){
     queueMicrotask(applyStepCards);
   }
 });
 render();
+
+
+/* 1.7.0 — accessible keyboard controls and real deep-link history. */
+const ROUTES17={h:'home',m:'morning',e:'evening',o:'adhkar',w:'wird',t:'tasbih',p:'achievements',s:'settings',f:'favorites'};
+const REVERSE_ROUTES17=Object.fromEntries(Object.entries(ROUTES17).map(([k,v])=>[v,k]));
+function appHash17(){
+  return '#'+(tab==='o'&&Number.isInteger(OC)&&OC>=0?'adhkar/'+OC:(ROUTES17[tab]||'home'));
+}
+function pushAppRoute17(){
+  const hash=appHash17();
+  if(location.hash!==hash&&history.pushState)history.pushState({dhikr:true},'',hash);
+}
+function routeFromHash17(){
+  const raw=decodeURIComponent((location.hash||'#home').slice(1));
+  const [route,detail]=raw.split('/');
+  const key=REVERSE_ROUTES17[route];
+  if(!key)return;
+  tab=key;
+  OC=key==='o'&&/^\d+$/.test(detail||'')&&Number(detail)<G.length?Number(detail):null;
+  render();
+  scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('popstate',routeFromHash17);
+window.addEventListener('hashchange',routeFromHash17);
+const NAV_SVG17={
+h:'<path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-7h6v7"/>',
+m:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>',
+e:'<path d="M20.9 13A9 9 0 0 1 11 3.1a9 9 0 1 0 9.9 9.9Z"/>',
+o:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5V5.5"/><path d="M8 7h8m-8 4h6"/>',
+s:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-2 2-.06-.06a1.65 1.65 0 0 0-1.82-.33l-.08.04A1.65 1.65 0 0 0 15 20.05V21h-6v-.95a1.65 1.65 0 0 0-.83-1.43l-.08-.04a1.65 1.65 0 0 0-1.82.33l-.06.06-2-2 .06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.43-1H2v-4h1.17a1.65 1.65 0 0 0 1.43-1A1.65 1.65 0 0 0 4.27 7.2l-.06-.06 2-2 .06.06A1.65 1.65 0 0 0 8.09 5l.08-.04A1.65 1.65 0 0 0 9 3.53V3h6v.53a1.65 1.65 0 0 0 .83 1.43l.08.04a1.65 1.65 0 0 0 1.82-.33l.06-.06 2 2-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.43 1H22v4h-1.17A1.65 1.65 0 0 0 19.4 15Z"/>'
+};
+function enhanceScreen17(){
+  const header=document.querySelector('header');
+  const progress=header?.querySelector('.pg');
+  if(progress)progress.hidden=!['m','e','w'].includes(tab);
+  if(tab==='o'){
+    const reset=document.getElementById('rst');
+    if(reset)reset.style.display='none';
+  }
+  for(const card of document.querySelectorAll('#ls .c[data-k]')){
+    card.setAttribute('role','group');
+    const label=(card.querySelector('.f')?.textContent||card.querySelector('.t')?.textContent||'الذكر').slice(0,80).trim();
+    if(!card.querySelector('.dhikr-count-action')){
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='dhikr-count-action';
+      button.textContent='تسجيل الذكر +١';
+      button.setAttribute('aria-label','زيادة عداد '+label+' مرة واحدة');
+      card.append(button);
+    }
+    const b=card.querySelector('.b');
+    if(b){b.setAttribute('aria-live','polite');b.setAttribute('aria-atomic','true')}
+  }
+  for(const item of document.querySelectorAll('#ls .tile:not(button),#ls [data-act^="oc:"]:not(button),#ls [data-s].tg:not(button),#ls [data-go]:not(button)')){
+    item.tabIndex=0;
+    item.setAttribute('role',item.matches('[data-s]')?'switch':'link');
+    if(item.matches('[data-s]'))item.setAttribute('aria-checked',String(!!item.querySelector('i.on')));
+    item.setAttribute('aria-label',(item.textContent||'فتح القسم').trim().slice(0,100));
+  }
+  for(const nav of document.querySelectorAll('#nv [data-t]')){
+    const icon=NAV_SVG17[nav.dataset.t];
+    if(icon&&!nav.querySelector('.nav-svg17')){
+      nav.insertAdjacentHTML('afterbegin','<svg class="nav-svg17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon+'</svg>');
+    }
+    if(nav.dataset.t===tab)nav.setAttribute('aria-current','page');
+  }
+  const old=header?.querySelector('#shareSection17');if(old)old.remove();
+  if(tab!=='h'&&header){
+    const button=document.createElement('button');button.type='button';button.id='shareSection17';
+    button.setAttribute('aria-label','مشاركة رابط هذا القسم');button.textContent='↗ مشاركة القسم';
+    header.append(button);
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const target=e.target;
+  if(target?.matches('#ls .tile:not(button),#ls [data-go]:not(button),#ls [data-act^="oc:"]:not(button),#ls [data-s].tg:not(button)')){
+    e.preventDefault();target.click();
+  }
+});
+document.addEventListener('click',async e=>{
+  if(e.target.closest('#shareSection17')){
+    const url=location.origin+location.pathname+appHash17();
+    try{
+      if(navigator.share){await navigator.share({title:'ذكر ونور',url});return}
+      if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);toast('تم نسخ رابط القسم');return}
+    }catch(error){if(error?.name==='AbortError')return}
+    prompt('انسخ رابط القسم',url);
+  }
+});
+const renderBeforeAccessibility17=render;
+render=function(){renderBeforeAccessibility17();enhanceScreen17()};
+if(location.hash&&location.hash!=='#home')routeFromHash17();
+else {if(!location.hash&&history.replaceState)history.replaceState({dhikr:true},'',location.pathname+location.search+'#home');render()}
