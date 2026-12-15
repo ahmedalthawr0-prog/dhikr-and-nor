@@ -1169,17 +1169,21 @@ hijriCalendarMarkup=function(offset=0){
     let d=first,firstKey=fd(first);
     const currentInMonth=p.year===original.year&&p.month===original.month;
     const currentlySelected=hijriSelectedDate171;
+    let effectiveSelection=currentInMonth?fd(date):firstKey;
+    if(currentlySelected){
+      try{const h=hijriPartsFor(calendarDay171(currentlySelected));if(h.year===p.year&&h.month===p.month)effectiveSelection=currentlySelected}catch(_){}
+    }
     for(let i=0;i<30;i++){
       const part=hijriPartsFor(d);
       if(part.year!==p.year||part.month!==p.month)break;
       const isToday=fd(d)===fd(date);
-      const active=currentlySelected?fd(d)===currentlySelected:isToday||(!currentInMonth&&i===0);
+      const active=fd(d)===effectiveSelection;
       const events=hijriOccasion171(part.month,part.day);
       const label=ar(part.day)+' '+name+' '+ar(p.year)+(events.length?'، '+events.join('، '):'');
       cells+='<button type="button" class="hijri-day'+(isToday?' is-today':'')+(active?' is-selected':'')+'" data-hijri-date="'+fd(d)+'" aria-label="'+label+'" aria-pressed="'+(active?'true':'false')+'"'+(isToday?' aria-current="date"':'')+'><b>'+ar(part.day)+'</b><small>'+ar(d.getDate())+'م</small>'+(events.length?'<i aria-hidden="true">✦</i>':'')+'</button>';
       d=addCalendarDays(d,1);
     }
-    const selected=currentlySelected&&cells.includes('data-hijri-date="'+currentlySelected+'"')?currentlySelected:(currentInMonth?fd(date):firstKey);
+    const selected=effectiveSelection;
     const selectedDate=calendarDay171(selected);
     const years=[];
     for(let year=original.year-10;year<=original.year+10;year++)years.push('<option value="'+year+'"'+(year===p.year?' selected':'')+'>'+ar(year)+'</option>');
