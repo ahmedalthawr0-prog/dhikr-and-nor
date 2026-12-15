@@ -921,15 +921,17 @@ document.addEventListener('click',async e=>{
 /* 1.7.1 — Faithful editorial clarification of voluntary repetitions.
    Number targets in "ذكر مطلق" are user-interface goals, not fixed Sunnah. */
 (function correctAdhkarNotes171(){
-  const healthMain=C.find(x=>x.t?.startsWith('اللَّهُمَّ عَافِنِي فِي بَدَنِي'));
-  const healthPart=C.find(x=>x.t?.startsWith('اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ'));
+  const healthMains=C.filter(x=>x.t?.startsWith('اللَّهُمَّ عَافِنِي فِي بَدَنِي'));
+  const healthParts=C.filter(x=>x.t?.startsWith('اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ'));
+  const healthMain=healthMains[0],healthPart=healthParts[0];
   if(healthMain&&healthPart){
     healthMain.f='دعاء العافية والاستعاذة';
     healthMain.t=healthMain.t+'، '+healthPart.t;
     healthMain.s='أبو داود · رواية تجمع الدعاءين · درجات طرقه تحتاج مراجعة';
     healthMain.note='يُقرأ الدعاء متصلًا، بدل تكرار جزأيه في بطاقتين.';
     // Keep indexes stable so already-saved daily counters never point at a different dhikr.
-    healthPart.only='legacy-hidden';
+    for(const x of healthMains.slice(1))x.only='legacy-hidden';
+    for(const x of healthParts)x.only='legacy-hidden';
   }
   for(const x of C){
     if(x.f==='الصلاة على النبي ﷺ'){
@@ -970,6 +972,34 @@ document.addEventListener('click',async e=>{
     }
   }
 })();
+
+
+/* Migration 1.7.1: previous versions counted app visits, not completed adhkar.
+   Retain the old dates as private backup, then rebuild from explicit completion flags. */
+function migrateCompletionDays171(){
+  const flag='adhkar-completion-migrated-171';
+  try{if(DhikrStore.getItem(flag)==='1')return}catch(_){}
+  try{
+    if(DhikrStore.getItem('adhkar-visit-days-legacy')===null)
+      DhikrStore.setItem('adhkar-visit-days-legacy',JSON.stringify(DY));
+    const complete=new Set();
+    if(SG.d&&typeof SG.d==='object'){
+      for(const [date,value] of Object.entries(SG.d)){
+        if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&value&&(value.m===1||value.e===1))complete.add(date);
+      }
+    }
+    const now=fd(new Date());
+    if(['m','e'].some(p=>{
+      const list=goalRequiredEntries(p);
+      return list.length&&list.every(r=>(st.c[r.k]||0)>=r.x.n);
+    }))complete.add(now);
+    DY=[...complete].sort().slice(-400);
+    DhikrStore.setItem(DK,JSON.stringify(DY));
+    DhikrStore.setItem(flag,'1');
+  }catch(error){/* Keep local data intact if storage is unavailable. */}
+}
+migrateCompletionDays171();
+
 const renderWithCollection171=render;
 render=function(){
   renderWithCollection171();
