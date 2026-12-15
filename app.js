@@ -184,7 +184,19 @@ else if(a==='hint'){const h=memHid(x,MS.L).filter(j=>!MS.rv.includes(j));if(h.le
 else if(a==='all')memOpen(MS.k,MS.L,memHid(x,MS.L));
 else if(a==='nx')memOpen(MS.k,MS.L+1,[]);
 else if(a==='done'){MEM.add(MS.k);try{DhikrStore.setItem('adhkar-mem',JSON.stringify([...MEM]))}catch(_){}mclose();render()}
-else{if(a==='wadd')WA=!WA;else if(a==='wedit')WE=!WE;else if(a==='wn')W[i].n=Math.max(1,W[i].n+ +q);else if(a==='wu'&&i>0)[W[i-1],W[i]]=[W[i],W[i-1]];else if(a==='wd'&&i<W.length-1)[W[i+1],W[i]]=[W[i],W[i+1]];else if(a==='wx'){if(!confirm('هل تريد حذف هذا الذكر من وردك؟ يمكنك إضافته مجددًا لاحقًا.'))return;W.splice(i,1)}
+else{if(a==='wadd')WA=!WA;else if(a==='wedit')WE=!WE;else if(a==='wn')W[i].n=Math.max(1,W[i].n+ +q);else if(a==='wu'&&i>0)[W[i-1],W[i]]=[W[i],W[i-1]];else if(a==='wd'&&i<W.length-1)[W[i+1],W[i]]=[W[i],W[i+1]];else if(a==='wx'){
+  if(!W[i])return;
+  modal('<div class="g confirm-modal171" role="dialog" aria-modal="true" aria-label="تأكيد حذف ذكر من وردي"><h2>حذف هذا الذكر؟</h2><p>'+escapeUserText((W[i].f||W[i].t).slice(0,100))+'</p><div class="chs"><button type="button" class="ch on" data-act="wremove:${i}">تأكيد الحذف</button><button type="button" class="ch" data-act="cls">إلغاء</button></div></div>');
+  return;
+}else if(a==='wremove'){
+  if(!Number.isInteger(i)||i<0||i>=W.length)return;
+  W.splice(i,1);
+  for(let j=i;j<=W.length;j++){
+    const from=st.c['w'+(j+1)];
+    if(from===undefined)delete st.c['w'+j];else st.c['w'+j]=from;
+  }
+  save();mclose();
+}
 else if(a==='wpick'){W.push({...WL[i]});WA=false}else if(a==='wown'){const v=$('wtx').value.trim();if(!v){toast('اكتب نص الذكر قبل إضافته.');$('wtx').focus();return}W.push({f:'ذكري',t:v,n:Math.max(1,+$('wnn').value||1)});WA=false}sw();render()}},true);
 document.addEventListener('input',e=>{if(e.target.id==='wq')wres()});document.addEventListener('change',e=>{if(e.target.id==='t3'){S.t3=e.target.value;sv()}});
 
@@ -316,9 +328,12 @@ document.addEventListener('click',async e=>{
   }
   if(action==='logout'){DhikrStore.logout();location.reload();return}
   if(action==='remove'){
-    if(!confirm('سيُحذف هذا الحساب المحلي وتقدّمه ومفضّلته من هذا المتصفح نهائيًا. هل أنت متأكد؟'))return;
-    try{DhikrStore.removeCurrent();location.reload()}
-    catch(_){say('تعذّر حذف الحساب. جرّب مجددًا')}
+    modal('<div class="g confirm-modal171" role="dialog" aria-modal="true" aria-label="حذف الحساب المحلي"><h2>تأكيد حذف الحساب المحلي</h2><p>سيُحذف هذا الملف وما بداخله من هذا المتصفح، ولا يمكن استعادته دون نسخة احتياطية.</p><div class="chs"><button type="button" class="ch on" data-local-action="confirm-remove">حذف نهائي</button><button type="button" class="ch" data-act="cls">إلغاء</button></div></div>');
+    return;
+  }
+  if(action==='confirm-remove'){
+    try{if(!DhikrStore.removeCurrent())throw Error('not-found');mclose();location.reload()}
+    catch(_){say('تعذّر حذف الحساب المحلي. حاول مرة أخرى.')}
     return;
   }
   if(action!=='login'&&action!=='create')return;
@@ -892,11 +907,14 @@ function decoratePortableData17(){
   transfer.innerHTML='<div class="portable-heading17"><strong>حفظ تلقائي على هذا الهاتف</strong><span>تُحفَظ قراءاتك ومفضّلتك ووردك مباشرة، دون حساب أو كلمة مرور.</span></div>'+
    '<div class="transfer-art17" aria-hidden="true"><svg viewBox="0 0 300 94" width="100%" height="94" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="11" y="7" width="54" height="80" rx="11" stroke="currentColor" stroke-width="3"/><path d="M28 17h20M30 74h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="235" y="7" width="54" height="80" rx="11" stroke="currentColor" stroke-width="3"/><path d="M250 17h22m-19 57h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="transfer-path17" d="M89 47h115" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/><path d="m193 37 15 10-15 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="transfer-dot17" cx="98" cy="47" r="7" fill="#e1c47d"/></svg></div>'+
    '<div class="chs"><button type="button" class="ch on" id="shareProgress17">إرسال تقدمي إلى هاتف آخر</button><button type="button" class="ch" id="restoreProgress17">استيراد تقدّم سابق</button></div>'+
-   '<p class="nt2">يمكنك مشاركة ملف التقدم مع هاتفك الآخر، ثم استيراده هناك. لا توجد مزامنة سحابية. احتفظ بنسخة قبل حذف بيانات الموقع.</p>'+
+   '<p class="nt2">الحفظ على هذا المتصفح فقط. مسح بيانات المتصفح أو تغيير الهاتف يُفقد التقدم دون نسخة احتياطية. يُرسل الملف إلى هاتفك الآخر ويُستورد هناك، ولا توجد مزامنة تلقائية.</p>'+
    '<p class="transfer-message17" id="transferStatus17" role="status" aria-live="polite"></p>';
   panel.insertBefore(transfer,panel.firstChild);
   old?.remove();
   const oldNote=panel.querySelector('.profile-note');if(oldNote)oldNote.remove();
+  const help=document.createElement('details');help.className='local-security-help171';
+  help.innerHTML='<summary>الحساب المحلي وكلمة المرور</summary><p>كلمة المرور في الملفات القديمة قفل لهذا المتصفح، وليست حماية سحابية أو تشفيرًا لنسخة البيانات. لا توجد خدمة لإعادة تعيينها عند نسيانها؛ قد تحتاج إلى نسخة احتياطية أو ملف جديد. على جهاز مشترك يمكن للآخرين الوصول إلى بيانات التخزين إن كانت لديهم صلاحيات الجهاز.</p>';
+  panel.append(help);
 }
 document.addEventListener('click',async e=>{
   if(e.target.closest('#restoreProgress17')){document.getElementById('file13')?.click();return}
