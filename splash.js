@@ -5,7 +5,8 @@
   const flag='dhikr-intro-shown-1.7';
   try{
     if(!force&&localStorage.getItem(flag)==='1')return;
-    if(!force)localStorage.setItem(flag,'1');
+    // Explicit previews count as having seen the intro too; the next normal visit is instant.
+    localStorage.setItem(flag,'1');
   }catch(_){}
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
   const times=reduce?{swap:130,end:390}:{swap:2150,end:4000};
