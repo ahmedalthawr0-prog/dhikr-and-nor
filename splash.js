@@ -15,11 +15,11 @@
   intro.setAttribute('aria-label','افتتاح تطبيق ذكر ونور');
   intro.innerHTML=[
     '<section class="zn-intro-panel zn-intro-brand" aria-label="ذكر ونور عند الفجر">',
-      '<img class="zn-intro-fullart" src="assets/launch-dawn-hq.webp?v=1.7.0" alt="شعار ذكر ونور، فانوس ذهبي ومصحف عند الفجر" fetchpriority="high" decoding="async">',
+      '<img class="zn-intro-fullart" src="assets/launch-dawn-hq.webp?v=1.7.1" alt="شعار ذكر ونور، فانوس ذهبي ومصحف عند الفجر" fetchpriority="high" decoding="async">',
     '</section>',
     '<section class="zn-intro-panel zn-intro-ready" aria-label="جاري فتح التطبيق">',
       '<div class="zn-ready-native">',
-        '<img src="icons/icon-512.png?v=1.7.0" alt="شعار ذكر ونور" class="zn-ready-logo">',
+        '<img src="icons/icon-512.png?v=1.7.1" alt="شعار ذكر ونور" class="zn-ready-logo">',
         '<p>جاري التحضير...</p>',
         '<div class="zn-ready-track" role="progressbar" aria-label="فتح التطبيق"><span></span></div>',
       '</div>',
