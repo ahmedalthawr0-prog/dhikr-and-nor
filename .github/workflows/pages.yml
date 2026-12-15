@@ -44,6 +44,15 @@ jobs:
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('assets/home-banner.svg')"
       - name: Verify installed icon and short 3-stage opening
         run: node tests/launch-icons.cjs
+      - name: Check real app behavior in Chromium
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            CHROME_BIN="$(command -v google-chrome)" node tests/browser-smoke.cjs
+          elif command -v chromium >/dev/null 2>&1; then
+            CHROME_BIN="$(command -v chromium)" node tests/browser-smoke.cjs
+          else
+            echo "::warning::Chromium unavailable in this runner; manual device verification remains necessary"
+          fi
       - name: Prepare public site
         run: |
           mkdir -p _site
