@@ -75,8 +75,15 @@ async function main(){
     const transfer=await evalJs("({size:makeTransferFile17().size,name:makeTransferFile17().name})");
     assert.ok(transfer.size>30&&transfer.name.endsWith('.json'),'Real backup file can be generated');
     await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/#home'});
-    await sleep(1200);
-    assert.equal(await evalJs("!!document.getElementById('zn-intro')"),false,'Normal reload skips introductory delay');
+    let state=null;
+    for(let i=0;i<35;i++){
+      await sleep(240);
+      state=await evalJs("({href:location.href,ready:document.readyState,intro:!!document.getElementById('zn-intro'),flag:localStorage.getItem('dhikr-intro-shown-1.7')})");
+      if(state.href.endsWith('/#home')&&state.ready==='complete')break;
+    }
+    console.log('RELOAD STATE',JSON.stringify(state));
+    assert.ok(state.href.endsWith('/#home'),'Reload reached correct page');
+    assert.equal(state.intro,false,'Normal reload skips introductory delay');
     ws.close();
     console.log('PASS: real Chrome opens the site, counts one daily open, navigation and back work, backup exports, splash shows only on request.');
   }finally{child.kill('SIGTERM');server.close()}
