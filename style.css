@@ -660,3 +660,39 @@ body .mut,body .nt2,body .nt,body .s{color:var(--mut)}
 #ls .tiles.ot .tile[data-act^="oc:"] small{display:block;color:var(--ink);opacity:.86;font-size:13px;font-weight:600;margin-top:8px}
 #ls .tiles.ot .tile[data-act^="oc:"]:focus-visible{outline-offset:3px}
 #dhikr-update17{position:fixed;z-index:10006;inset:auto 16px calc(88px + env(safe-area-inset-bottom,0px));margin:auto;min-height:48px;max-width:360px;display:block;padding:11px 20px;background:#0d5145;color:#fff4db;border:2px solid #e6c77e;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.25);font:inherit;font-weight:700;cursor:pointer}
+
+
+
+/* 1.7.1 — Quranic text, accurate count numerals, confirmation sheets and Hijri controls. */
+#ls .t{line-height:2.45!important;letter-spacing:normal!important;text-wrap:pretty;overflow-wrap:normal;word-break:normal;padding-block:4px}
+#ls .t :is(sup,small){vertical-align:baseline}
+#ls .dhikr-source-note{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.9;margin:11px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border-inline-start:3px solid var(--ok);color:var(--ink);font-weight:550;overflow-wrap:break-word}
+#ls :is(.b,.stn,.big b,.bx b,.goal-stage strong,.wkr i){
+  font-family:system-ui,'Segoe UI','Noto Sans Arabic',sans-serif!important;font-feature-settings:"tnum" 1;
+  font-weight:800;line-height:1.6!important;font-size:max(19px,1.1em);font-variant-numeric:tabular-nums
+}
+#ls .big b{font-size:clamp(48px,12vw,80px)!important;line-height:1.35!important}
+#ls .b{font-size:20px!important;display:inline-flex;align-items:center;justify-content:center;min-height:34px}
+#ls .dhikr-undo171{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:14px;min-height:44px;width:100%;margin-top:8px;font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
+#ls .dhikr-undo171:active{transform:scale(.99)}
+#md .confirm-modal171{width:min(90vw,450px);max-height:85dvh;overflow:auto;text-align:right;padding:24px;border:1.5px solid var(--ok);background:var(--card);color:var(--ink)}
+#md .confirm-modal171 h2{color:var(--ink);margin:0 0 10px}
+#md .confirm-modal171 .chs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+#md .confirm-modal171 .ch{min-width:110px;min-height:48px}
+.local-security-help171{margin-top:14px;border:1px solid var(--bd);border-radius:14px;padding:12px;line-height:1.9;color:var(--ink)}
+.local-security-help171 summary{font-weight:700;cursor:pointer;min-height:44px}
+.hijri-jump171{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:12px 0 18px;font-size:15px;color:var(--ink)}
+.hijri-jump171 select{background:var(--card);color:var(--ink);border:1px solid var(--bd);border-radius:10px;padding:7px;min-height:44px;font:inherit}
+.hijri-jump171 .ch{min-height:44px}
+.hijri-grid button.hijri-day{display:flex;position:relative;align-items:center;justify-content:center;cursor:pointer;font:inherit;color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 22%,var(--bd));min-width:0;min-height:56px;padding:5px 1px}
+.hijri-grid .hijri-day i{position:absolute;top:2px;left:2px;color:var(--ok);font-style:normal;font-size:12px}
+.hijri-grid .hijri-day.is-selected{outline:2px solid var(--acc);outline-offset:0;background:color-mix(in srgb,var(--acc2) 28%,var(--card))}
+.hijri-grid .hijri-day.is-today{border:2px solid var(--ok)}
+.hijri-grid .hijri-day:focus-visible{outline:3px solid var(--ok);outline-offset:2px;z-index:3}
+.hijri-selected171{margin:12px 0;padding:12px;border-radius:15px;border:1px solid var(--bd);background:color-mix(in srgb,var(--acc) 7%,var(--card));color:var(--ink);font-size:15px;line-height:1.8}
+.hijri-selected171 strong{display:block;font-size:18px}
+.hijri-selected171 p{margin:7px 0}
+.hijri-occasion-detail{color:var(--acc);font-weight:700}
+.curated-note171{margin:10px 0!important;padding:7px 12px;border:1px solid var(--bd);border-radius:12px;line-height:1.8}
+#ls [data-hijri-step],#ls button[data-hijri-today]{touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){.dhikr-undo171{transition:none!important}}
