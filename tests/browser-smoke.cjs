@@ -80,7 +80,7 @@ async function main(){
     let state=null;
     for(let i=0;i<35;i++){
       await sleep(240);
-      state=await evalJs("({href:location.href,ready:document.readyState,intro:!!document.getElementById('zn-intro'),flag:localStorage.getItem('dhikr-intro-shown-1.7'),origin:performance.timeOrigin})");
+      state=await evalJs("({href:location.href,ready:document.readyState,intro:!!document.getElementById('zn-intro'),markup:document.getElementById('zn-intro')?.innerHTML.slice(0,90),flag:localStorage.getItem('dhikr-intro-shown-1.7'),origin:performance.timeOrigin,kind:performance.getEntriesByType('navigation')[0]?.type,search:location.search})");
       if(state.href.endsWith('/#home')&&state.ready==='complete'&&state.origin!==beforeOrigin)break;
     }
     console.log('RELOAD STATE',JSON.stringify(state));
