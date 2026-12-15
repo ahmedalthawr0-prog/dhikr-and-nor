@@ -111,6 +111,42 @@ async function main(){
     assert.ok(transfer.size>30&&transfer.name.endsWith('.json'),'Real backup file can be generated');
     const integrity=await evalJs("(async()=>{const text=await makeTransferFile17().text();const obj=parseLocalBackup171(text);let corrupt=false;try{parseLocalBackup171('{broken-json')}catch(_){corrupt=true}const a=DhikrStore.getItem('adhkar-v1');applyLocalBackup171(obj);return {corrupt,unchanged:a===DhikrStore.getItem('adhkar-v1'),size:text.length}})()");
     assert.ok(integrity.corrupt&&integrity.unchanged&&integrity.size>10,'Export, valid import and corrupted-file rejection work');
+
+    const directory=path.join('/tmp','dhikr-browser-downloads-'+process.pid);
+    fs.mkdirSync(directory,{recursive:true});
+    try{await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:directory})}
+    catch(_){await send('Page.setDownloadBehavior',{behavior:'allow',downloadPath:directory})}
+    await evalJs("document.getElementById('backup13').click()");
+    let backupPath=null;
+    for(let i=0;i<35;i++){
+      await sleep(150);
+      const files=fs.readdirSync(directory).filter(name=>name.endsWith('.json'));
+      if(files.length){backupPath=path.join(directory,files[0]);break}
+    }
+    assert.ok(backupPath,'Export button really downloads a JSON file in Chrome');
+    const downloaded=fs.readFileSync(backupPath,'utf8');
+    assert.equal(JSON.parse(downloaded).version,1,'Real export uses recognized backup format');
+    const initialData=await evalJs("DhikrStore.getItem('adhkar-v1')");
+    await evalJs("(()=>{const field=document.getElementById('file13');const files=new DataTransfer();files.items.add(new File(['broken json'],'corrupt.json',{type:'application/json'}));field.files=files.files;field.dispatchEvent(new Event('change',{bubbles:true}))})()");
+    await sleep(300);
+    assert.ok((await evalJs("(document.getElementById('transferStatus17')?.textContent||'')")).includes('تالف'),'Malformed file receives clear error');
+    assert.equal(await evalJs("DhikrStore.getItem('adhkar-v1')"),initialData,'Corrupt import cannot alter progress');
+    const str=JSON.stringify(downloaded);
+    await evalJs("(()=>{const field=document.getElementById('file13');const files=new DataTransfer();files.items.add(new File(["+str+"],'valid.json',{type:'application/json'}));field.files=files.files;field.dispatchEvent(new Event('change',{bubbles:true}))})()");
+    await sleep(350);
+    assert.ok(await evalJs("!!document.querySelector('[data-import-choice=apply]')"),'Valid file asks for real confirmation');
+    await evalJs("document.querySelector('[data-import-choice=apply]').click()");
+    await sleep(850);
+    assert.equal(await evalJs("DhikrStore.getItem('adhkar-v1')"),initialData,'Import roundtrip keeps a real progress record');
+    const testAccount=await evalJs("(()=>{const a=DhikrStore.addAccount({name:'Browser smoke profile',salt:'salt',hash:'hash'},false);DhikrStore.login(a.id);tab='s';render();return a.id})()");
+    assert.ok(await evalJs("!!document.querySelector('[data-local-action=remove]')"),'Logged-in local profile offers deletion');
+    await evalJs("document.querySelector('[data-local-action=remove]').click()");
+    assert.ok(await evalJs("!!document.querySelector('[data-local-action=confirm-remove]')"),'Delete requires accessible in-app confirmation');
+    await evalJs("document.querySelector('[data-local-action=confirm-remove]').click()");
+    await sleep(850);
+    assert.equal(await evalJs("DhikrStore.accounts().some(a=>a.name==='Browser smoke profile')"),false,'Account is deleted from local account store');
+    assert.equal(await evalJs("DhikrStore.activeId()"),'guest','Deleting an account returns to local guest');
+
     const beforeOrigin=await evalJs('performance.timeOrigin');
     await evalJs("history.replaceState({dhikr:true},'',location.pathname+'#home')");
     await send('Page.reload',{ignoreCache:true});
