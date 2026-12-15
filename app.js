@@ -773,7 +773,7 @@ document.addEventListener('click',e=>{
   }
   const month=e.target.closest('[data-hijri-step]');
   if(month){
-    hijriCalendarOffset=Math.max(-24,Math.min(24,hijriCalendarOffset+Number(month.dataset.hijriStep)));
+    hijriCalendarOffset=Math.max(-120,Math.min(120,hijriCalendarOffset+Number(month.dataset.hijriStep)));
     const panel=document.getElementById('hijriCalendar16');
     if(panel)panel.innerHTML=hijriCalendarMarkup(hijriCalendarOffset);
     return;
@@ -1106,3 +1106,111 @@ document.addEventListener('click',e=>{
     setTimeout(()=>location.reload(),350);
   }catch(_){mclose();toast('تعذّرت الاستعادة ولم يُحذف تقدمك الحالي.')}
 },true);
+
+
+/* 1.7.1 — Navigable, keyboard-accessible Hijri calendar (Umm al-Qura when supported). */
+let hijriSelectedDate171='';
+const hijriOccasion171=(m,d)=>{
+  const o=[];
+  if(m===9){if(d===1)o.push('بداية رمضان');else o.push('شهر رمضان')}
+  if(m===10&&d===1)o.push('عيد الفطر');
+  if(m===12&&d===9)o.push('يوم عرفة');
+  if(m===12&&d===10)o.push('عيد الأضحى');
+  if(m===1&&d===10)o.push('عاشوراء');
+  if([13,14,15].includes(d))o.push('الأيام البيض');
+  return o;
+};
+function calendarDay171(ymd){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(ymd))throw Error('invalid-date');
+  const [y,m,d]=ymd.split('-').map(Number);
+  const date=new Date(y,m-1,d,12);
+  if(date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)throw Error('invalid-date');
+  return date;
+}
+function hijriDayDetails171(date){
+  const part=hijriPartsFor(date),calendar=part.calendar,occasion=hijriOccasion171(part.month,part.day);
+  const hijri=new Intl.DateTimeFormat('ar-SA-u-ca-'+calendar,{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(date);
+  const gregorian=new Intl.DateTimeFormat('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(date);
+  return '<strong>'+hijri+'</strong><p>الموافق ميلاديًا: '+gregorian+'</p>'+
+    (occasion.length?'<div class="hijri-occasion-detail">✦ '+occasion.join(' · ')+'</div>':'<p class="nt2">لا توجد مناسبة محددة مسجلة لهذا اليوم.</p>');
+}
+hijriCalendarMarkup=function(offset=0){
+  try{
+    const todayDate=new Date(),date=new Date(todayDate.getFullYear(),todayDate.getMonth(),todayDate.getDate(),12);
+    const original=hijriPartsFor(date),target=original.year*12+original.month+offset;
+    let pivot=addCalendarDays(date,Math.round(offset*29.53));
+    for(let i=0;i<12;i++){
+      const now=hijriPartsFor(pivot);
+      const difference=target-(now.year*12+now.month);
+      if(!difference)break;
+      pivot=addCalendarDays(pivot,Math.round(difference*29.53));
+    }
+    const p0=hijriPartsFor(pivot);
+    if(p0.year*12+p0.month!==target)throw Error('unavailable-month');
+    const first=addCalendarDays(pivot,1-p0.day),p=hijriPartsFor(first);
+    const title=new Intl.DateTimeFormat('ar-SA-u-ca-'+p.calendar,{month:'long',year:'numeric'}).format(first);
+    const name=new Intl.DateTimeFormat('ar-SA-u-ca-'+p.calendar,{month:'long'}).format(first);
+    const headers=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    let cells=headers.map(x=>'<span class="hijri-weekday" role="columnheader">'+x+'</span>').join('');
+    for(let i=0;i<first.getDay();i++)cells+='<span class="hijri-empty" aria-hidden="true"></span>';
+    let d=first,firstKey=fd(first);
+    const currentInMonth=p.year===original.year&&p.month===original.month;
+    const currentlySelected=hijriSelectedDate171;
+    for(let i=0;i<30;i++){
+      const part=hijriPartsFor(d);
+      if(part.year!==p.year||part.month!==p.month)break;
+      const isToday=fd(d)===fd(date);
+      const active=currentlySelected?fd(d)===currentlySelected:isToday||(!currentInMonth&&i===0);
+      const events=hijriOccasion171(part.month,part.day);
+      const label=ar(part.day)+' '+name+' '+ar(p.year)+(events.length?'، '+events.join('، '):'');
+      cells+='<button type="button" class="hijri-day'+(isToday?' is-today':'')+(active?' is-selected':'')+'" data-hijri-date="'+fd(d)+'" aria-label="'+label+'" aria-pressed="'+(active?'true':'false')+'"'+(isToday?' aria-current="date"':'')+'><b>'+ar(part.day)+'</b><small>'+ar(d.getDate())+'م</small>'+(events.length?'<i aria-hidden="true">✦</i>':'')+'</button>';
+      d=addCalendarDays(d,1);
+    }
+    const selected=currentlySelected&&cells.includes('data-hijri-date="'+currentlySelected+'"')?currentlySelected:(currentInMonth?fd(date):firstKey);
+    const selectedDate=calendarDay171(selected);
+    const years=[];
+    for(let year=original.year-10;year<=original.year+10;year++)years.push('<option value="'+year+'"'+(year===p.year?' selected':'')+'>'+ar(year)+'</option>');
+    return '<div class="hijri-nav">'+
+      '<button type="button" class="ch" data-hijri-step="-1" aria-label="الشهر الهجري السابق">السابق</button>'+
+      '<strong aria-live="polite">'+title+'</strong>'+
+      '<button type="button" class="ch" data-hijri-step="1" aria-label="الشهر الهجري التالي">التالي</button></div>'+
+      '<div class="hijri-jump171"><label for="hijriYear171">السنة الهجرية</label><select id="hijriYear171" aria-label="اختيار السنة الهجرية">'+years.join('')+'</select>'+
+      '<button class="ch" type="button" data-hijri-today="1">اليوم</button></div>'+
+      '<div class="hijri-grid" role="group" aria-label="أيام '+title+'">'+cells+'</div>'+
+      '<div class="hijri-selected171" id="hijriSelected171" role="status" aria-live="polite">'+hijriDayDetails171(selectedDate)+'</div>'+
+      '<p class="nt2">'+(currentInMonth?'التاريخ الهجري اليوم موضح بإطار ذهبي.':'أنت تستعرض '+title+'، وليس الشهر الحالي. اضغط «اليوم» للعودة.')+' التواريخ الصغيرة ميلادية.</p>'+
+      '<p class="nt2">بحسب تقويم أم القرى إن كان متاحًا على الجهاز، وإلا يُستخدم التقويم الهجري الحسابي؛ قد تختلف رؤية الهلال الرسمية في بلدك.</p>';
+  }catch(_){return '<p class="nt">التقويم الهجري غير مدعوم أو السنة خارج النطاق في هذا المتصفح.</p>'}
+};
+document.addEventListener('change',e=>{
+  if(e.target?.id!=='hijriYear171')return;
+  const selected=Number(e.target.value);
+  const now=hijriPartsFor(new Date());
+  const shown=now.year*12+now.month+hijriCalendarOffset;
+  const shownMonth=((shown-1)%12+12)%12+1;
+  hijriCalendarOffset=Math.max(-120,Math.min(120,(selected-now.year)*12+(shownMonth-now.month)));
+  hijriSelectedDate171='';
+  const panel=document.getElementById('hijriCalendar16');
+  if(panel)panel.innerHTML=hijriCalendarMarkup(hijriCalendarOffset);
+});
+document.addEventListener('click',e=>{
+  const todayButton=e.target.closest('[data-hijri-today]');
+  if(todayButton){
+    hijriCalendarOffset=0;hijriSelectedDate171='';
+    const panel=document.getElementById('hijriCalendar16');
+    if(panel)panel.innerHTML=hijriCalendarMarkup(0);
+    return;
+  }
+  const button=e.target.closest('button[data-hijri-date]');
+  if(!button)return;
+  try{
+    const date=calendarDay171(button.dataset.hijriDate);
+    hijriSelectedDate171=fd(date);
+    const panel=document.getElementById('hijriSelected171');
+    if(panel)panel.innerHTML=hijriDayDetails171(date);
+    document.querySelectorAll('button[data-hijri-date]').forEach(x=>{
+      x.classList.toggle('is-selected',x===button);
+      x.setAttribute('aria-pressed',String(x===button));
+    });
+  }catch(_){}
+});
