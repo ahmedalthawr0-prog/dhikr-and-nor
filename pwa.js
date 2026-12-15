@@ -1,23 +1,21 @@
-/* ذكر ونور — تسجيل عامل الخدمة وتحديث النسخة بدون مسح بيانات الأذكار. */
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  const VERSION = '1.6.6';
-  let refreshed = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshed) return;
-    try {
-      const key = 'dhikr-sw-refresh-' + VERSION;
-      if (sessionStorage.getItem(key)) return;
-      sessionStorage.setItem(key, '1');
-    } catch (_) {}
-    refreshed = true;
-    location.reload();
+/* 1.7.0 — Offline support, unobtrusive updates, no forced reload or repeated splash. */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  const VERSION='1.7.0';
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadController||document.getElementById('dhikr-update17'))return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.id='dhikr-update17';
+    button.textContent='تحديث جديد جاهز — اضغط لتطبيقه';
+    button.setAttribute('aria-label','تحديث ذكر ونور إلى أحدث نسخة');
+    button.addEventListener('click',()=>location.reload());
+    document.body.append(button);
   });
-  addEventListener('load', async () => {
-    try {
-      const registration = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
-      await registration.update();
-    } catch (error) {
-      // The app remains usable online even if offline caching is unavailable.
-    }
+  addEventListener('load',async()=>{
+    try{
+      const r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+      await r.update();
+    }catch(error){/* App continues online even if service workers are disabled. */}
   });
 }
