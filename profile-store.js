@@ -4,7 +4,7 @@
   const DATA_KEYS=new Set([
     'adhkar-days','adhkar-mem','adhkar-set','adhkar-stats','adhkar-tz',
     'adhkar-v1','adhkar-wird','adhkar-favorites-v1','adhkar-reminders',
-    'adhkar-days100'
+    'adhkar-days100','adhkar-visit-days-legacy','adhkar-completion-migrated-171'
   ]);
   const ACCOUNTS='dhikr-local-accounts-v2';
   const READY='dhikr-local-scope-migrated-v2';
