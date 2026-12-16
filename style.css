@@ -613,14 +613,6 @@ body[data-active-tab="h"] .dhikr-banner-illustration{
 #nv .nav-svg17{width:24px;height:24px;display:block;flex-shrink:0}
 #ls .tile[role="link"],#ls [data-go][role="link"],#ls [data-act^="oc:"][role="link"]{cursor:pointer;min-height:49px;touch-action:manipulation}
 #ls .c[data-k]{position:relative;overflow-wrap:anywhere}
-#ls .dhikr-count-action{
-  min-height:44px;width:100%;display:block;cursor:pointer;margin-top:12px;padding:8px 12px;
-  border:1px solid var(--bd);background:color-mix(in srgb,var(--acc) 10%,var(--card));
-  color:var(--ink);border-radius:14px;font:inherit;font-weight:700;font-size:16px;
-  touch-action:manipulation;transition:background .16s,transform .12s
-}
-#ls .dhikr-count-action:active{transform:scale(.99)}
-#ls .c.done .dhikr-count-action{opacity:.7}
 #ls .dhikr-card-hiding{opacity:0!important;transform:translateY(-10px) scale(.98);pointer-events:none;transition:opacity .34s,transform .34s}
 #ls .c:not([hidden]){content-visibility:visible}
 #ls [data-act^="wu:"],#ls [data-act^="wd:"],#ls [data-act^="wx:"],#ls [data-act^="wn:"]{min-width:44px;min-height:44px}
@@ -673,8 +665,6 @@ body .mut,body .nt2,body .nt,body .s{color:var(--mut)}
 }
 #ls .big b{font-size:clamp(48px,12vw,80px)!important;line-height:1.35!important}
 #ls .b{font-size:20px!important;display:inline-flex;align-items:center;justify-content:center;min-height:34px}
-#ls .dhikr-undo171{border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:14px;min-height:44px;width:100%;margin-top:8px;font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
-#ls .dhikr-undo171:active{transform:scale(.99)}
 #md .confirm-modal171{width:min(90vw,450px);max-height:85dvh;overflow:auto;text-align:right;padding:24px;border:1.5px solid var(--ok);background:var(--card);color:var(--ink)}
 #md .confirm-modal171 h2{color:var(--ink);margin:0 0 10px}
 #md .confirm-modal171 .chs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
@@ -696,3 +686,16 @@ body .mut,body .nt2,body .nt,body .s{color:var(--mut)}
 .curated-note171{margin:10px 0!important;padding:7px 12px;border:1px solid var(--bd);border-radius:12px;line-height:1.8}
 #ls [data-hijri-step],#ls button[data-hijri-today]{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){.dhikr-undo171{transition:none!important}}
+
+
+/* 1.7.2 — Benefits are succinct; their references appear only under source review. */
+#ls .dhikr-benefits172{padding:16px 18px;background:color-mix(in srgb,var(--card) 90%,var(--acc2));border-radius:18px;border:1px solid var(--bd)}
+#ls .dhikr-benefits172 p{font-size:clamp(15px,3.8vw,17px);color:var(--ink);line-height:1.9;margin:6px 0;padding:9px 5px}
+#ls .dhikr-benefits172 p:not(:last-child){border-bottom:1px solid color-mix(in srgb,var(--bd) 80%,transparent)}
+#ls .dhikr-benefits172 .benefits-intro172{color:var(--acc);font-weight:750}
+#ls .dhikr-benefits172 .benefits-footer172{color:var(--mut);font-size:13px;padding-top:12px;line-height:1.9}
+#ls .benefits-evidence172 summary{color:var(--acc);font-weight:700;min-height:44px;cursor:pointer}
+#ls .benefits-evidence172 p{color:var(--ink);font-size:15px;line-height:2;margin:12px 0;padding:8px 12px;border-bottom:1px solid var(--bd)}
+#ls .c[data-k][role="button"]{cursor:pointer;touch-action:pan-y}
+#ls .c[data-k][role="button"]:focus-visible{outline:3px solid var(--ok)!important;outline-offset:3px}
+#ls .c[data-k] .r button{min-height:40px}
