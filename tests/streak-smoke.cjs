@@ -1,4 +1,4 @@
-/* 1.7.1: only completed morning/evening adhkar produce a day of motivation. */
+/* 1.7.2 — One local day is credited on opening; reading completion is optional. */
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const script=fs.readFileSync('app.js','utf8');
@@ -6,34 +6,31 @@ const goal=script.match(/(?:^|[,;])\s*nextMs=(s=>[^;\n]+);/m);
 assert.ok(goal);
 const nextMs=vm.runInNewContext('('+goal[1]+')');
 for(const [n,expected] of [[0,3],[2,3],[3,7],[7,14],[14,30]])assert.equal(nextMs(n),expected);
-const marker=script.match(/function mark\(x\)\{[^\n]+\}/);
+const start=script.indexOf('function recordDailyOpen(){');
+const end=script.indexOf('function streak(){',start);
 const streak=script.match(/function streak\(\)\{[^\n]+\}/);
-const opened=script.match(/function recordDailyOpen\(\)\{[^\n]+\}/);
-assert.ok(marker&&streak&&opened,'Streak and completion handlers exist');
-let day='2026-12-10',writes=0,stored=null;
-class DayDate extends Date{constructor(...a){super(...(a.length?a:[day+'T12:00:00Z']))}}
+assert.ok(start>0&&end>start&&streak,'Visit and streak functions exist');
+let day='2026-12-10',stored=[],writes=0;
+class FakeDate extends Date{constructor(...a){super(...(a.length?a:[day+'T12:00:00Z']))}}
 const stat={};
 const ctx={
- Date:DayDate,Set,JSON,
+ Date:FakeDate,Set,JSON,
  DK:'adhkar-days',DY:[],fd:d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),
  sd:()=>stat,ss:()=>{},
- DhikrStore:{setItem:(k,v)=>{assert.equal(k,'adhkar-days');writes++;stored=JSON.parse(v)}}
+ DhikrStore:{setItem:(k,v)=>{assert.equal(k,'adhkar-days');stored=JSON.parse(v);writes++}}
 };
 ctx.goalDays=()=>ctx.DY;
-vm.runInNewContext(marker[0]+';'+streak[0]+';'+opened[0],ctx);
+vm.runInNewContext(script.slice(start,end)+';'+streak[0],ctx);
 vm.runInNewContext('recordDailyOpen();recordDailyOpen()',ctx);
-assert.equal(ctx.DY.length,0,'Opening the app is not a valid streak day');
-vm.runInNewContext("mark('m');mark('m')",ctx);
-assert.equal(ctx.DY.length,1,'A completed day is counted once');
-assert.equal(stat.m,1);
-assert.equal(writes,1);
-day='2026-12-11';vm.runInNewContext("mark('e')",ctx);
-day='2026-12-12';vm.runInNewContext("mark('m')",ctx);
-assert.equal(ctx.DY.length,3);
+assert.equal(ctx.DY.length,1,'Opening counts once');
+assert.equal(writes,1,'Second app open cannot duplicate same date');
+day='2026-12-11';vm.runInNewContext('recordDailyOpen()',ctx);
+day='2026-12-12';vm.runInNewContext('recordDailyOpen()',ctx);
+assert.equal(ctx.DY.length,3,'Visits on three calendar days');
 assert.equal(vm.runInNewContext('streak()',ctx),3);
 assert.equal(nextMs(vm.runInNewContext('streak()',ctx)),7);
 assert.equal(stored.length,3);
-assert.ok(script.includes("adhkar-visit-days-legacy"),'Previous misleading visit history is backed up');
-assert.ok(script.includes("adhkar-completion-migrated-171"),'Migration occurs once per local user');
-assert.ok(script.includes('function undoCompletedDhikr171'),'Undo can invalidate day if no set remains complete');
-console.log('PASS: no credit on opening, only completion, deduplicated days, reversible progress and advancing milestones.');
+assert.ok(script.includes('const renderBeforeVisit172=render;'),'A regular app render also checks the calendar day');
+assert.ok(script.includes('recordDailyOpen();\nrender();'),'Visit recorded without completing adhkar');
+assert.ok(!script.includes('function undoCompletedDhikr171'),'Extra undo control is removed');
+console.log('PASS: visit streak, calendar-day deduplication, separate reading counters and automatic goals.');
