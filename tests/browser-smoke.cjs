@@ -98,10 +98,12 @@ async function main(){
     assert.equal(await evalJs('TZ.l'),newWord);
     assert.equal(await evalJs('TZ.n'),0);
     await evalJs("(()=>{tab='s';render()})()");
-    const benefits=await evalJs("({section:document.querySelector('.dhikr-benefits172')?.textContent||'',evidence:document.querySelector('.dhikr-benefits172 + h2 + .g')?.textContent||'',count:document.querySelectorAll('.dhikr-benefits172 details p').length})");
-    assert.ok(benefits.count===26&&benefits.section.includes('سيّد الاستغفار')&&benefits.section.includes('تسبيح النوم'),'Prophetic benefits shown in settings');
-    assert.ok(!benefits.section.includes('صحيح البخاري')&&!benefits.section.includes('سورة الرعد')&&!benefits.section.includes('صحيح مسلم')&&!benefits.section.includes('الألباني'),'Proof not displayed alongside benefits');
-    assert.ok(benefits.evidence.includes('سورة الرعد')&&benefits.evidence.includes('صحيح البخاري ٦٣٠٦')&&benefits.evidence.includes('صحيح مسلم ٥٩٧'),'Evidence belongs in source-review details');
+    assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !document.querySelector('.dhikr-benefits172')"));
+    assert.ok(await evalJs("document.querySelector('#virtueSources174').textContent.includes('صحيح البخاري ٦٣٠٦')"));
+    assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('موقنًا')&&!el.textContent.includes('البخاري'))})()"));
+    assert.ok(await evalJs("(()=>{tab='t';render();return document.querySelectorAll('.zgroup .ch').length===14&&!document.querySelector('[data-z^=g]')})()"));
+    await evalJs("(()=>{tab='s';render();document.querySelector('[data-s^=showVirtues]').click()})()");
+    assert.ok(await evalJs("!S.showVirtues"));
     assert.ok(await evalJs("!!document.getElementById('hijriYear171')"),'Hijri year selector exists');
     assert.ok(await evalJs("document.querySelectorAll('button[data-hijri-date]').length>=29"),'Hijri day buttons are present');
     await evalJs("document.querySelector('button[data-hijri-date]').click()");

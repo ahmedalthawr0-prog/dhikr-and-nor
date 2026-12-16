@@ -33,21 +33,149 @@ const G=[
 {g:"الطهارة والمسجد",i:[{f:"دخول الخلاء",n:1,s:"البخاري ومسلم",t:"بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ"},{f:"الخروج من الخلاء",n:1,s:"أبو داود والترمذي",t:"غُفْرَانَكَ"},{f:"بعد الوضوء",n:1,s:"صحيح مسلم",t:"أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"},{f:"دخول المسجد",n:1,s:"صحيح مسلم",t:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ"},{f:"الخروج من المسجد",n:1,s:"صحيح مسلم",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ"},{f:"بعد الأذان",n:1,s:"صحيح البخاري",t:"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ"}]},{g:"أذكار الصلاة",i:[{f:"الركوع",n:3,s:"صحيح مسلم",t:"سُبْحَانَ رَبِّيَ الْعَظِيمِ"},{f:"الرفع من الركوع",n:1,s:"صحيح البخاري",t:"سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ"},{f:"السجود",n:3,s:"صحيح مسلم",t:"سُبْحَانَ رَبِّيَ الْأَعْلَى"},{f:"بين السجدتين",n:1,s:"أبو داود والنسائي",t:"رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي"},{f:"الصلاة الإبراهيمية",n:1,s:"متفق عليه (بألفاظ متقاربة)",t:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ"}]},{g:"الطعام والسفر",i:[{f:"قبل الطعام",n:1,s:"أبو داود والترمذي",t:"بِسْمِ اللَّهِ"},{f:"بعد الطعام",n:1,s:"أبو داود والترمذي · حسّنه الألباني",t:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ"},{f:"عند الإفطار",n:1,s:"أبو داود · حسّنه الألباني",t:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ"},{f:"دعاء الركوب والسفر",n:1,s:"صحيح مسلم",t:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ. اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى"}]},{g:"الهمّ والمصيبة والغضب والمرض",i:[{f:"دعاء الهمّ والحزن والدَّيْن",n:1,s:"صحيح البخاري",t:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ"},{f:"دعاء ذي النون",n:1,s:"الأنبياء ٨٧ · "+Q,t:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ"},{f:"عند المصيبة",n:1,s:"صحيح مسلم",t:"إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا"},{f:"عند الغضب",n:1,s:"البخاري ومسلم",t:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ"},{f:"رقية المريض (ضع يدك على موضع الألم)",n:7,s:"صحيح مسلم",t:"أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ"}]},{g:"أدعية قرآنية جامعة",i:[{n:1,s:"البقرة ٢٠١ · "+Q,t:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"},{n:1,s:"الأعراف ٢٣ · "+Q,t:"رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ"},{n:1,s:"طه ٢٥–٢٦ · "+Q,t:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي"},{n:1,s:"طه ١١٤ · "+Q,t:"رَبِّ زِدْنِي عِلْمًا"},{n:1,s:"الإسراء ٢٤ · "+Q,t:"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"},{n:1,s:"الفرقان ٧٤ · "+Q,t:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا"},{n:1,s:"نوح ٢٨ · "+Q,t:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ"}]},{g:"أدعية نبوية جامعة",i:[{n:1,s:"الترمذي · صحّحه الألباني",t:"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"},{n:1,s:"صحيح مسلم",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى"},{n:1,s:"صحيح مسلم",t:"اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ"},{n:1,s:"أبو داود والنسائي · صحّحه الألباني",t:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ"},{f:"دعاء ليلة القدر",n:1,s:"الترمذي · صحّحه الألباني",t:"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"}]},{g:"أحبّ الذكر وأثقله",i:[{f:"الباقيات الصالحات",n:10,s:"صحيح مسلم (أحب الكلام إلى الله)",t:"سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ"},{f:"كلمتان خفيفتان على اللسان",n:10,s:"البخاري ومسلم",t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ"},{f:"الاستغفار",n:3,s:"أبو داود والترمذي · صحّحه الألباني",t:"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ"}]},{g:"ذكر مطلق (العدد اختياري)",i:[{f:"كنز من كنوز الجنة",n:100,s:"متفق عليه",t:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"}]}
 ];
 const TABS=[["m","☀️ الصباح"],["e","🌙 المساء"],["o","✨ أخرى"]];
-const ar=n=>Number(n).toLocaleString('ar-EG');TABS.length=0;TABS.push(['m','الصباح'],['e','المساء'],['o','أذكار'],['t','المسبحة'],['s','الإعدادات']);const TH={z:{n:'زمردي',l:['#0f6b57','#d9efe8','#f6f3ec','#fffdf8'],d:['#4fc3a3','#1f3a32','#0f1714','#17221e']},b:{n:'أزرق',l:['#1f5fa8','#dce9f7','#f2f5f9','#ffffff'],d:['#6fb1ee','#1d3248','#0e141b','#16202b']},p:{n:'بنفسجي',l:['#6d3fa0','#ece1f6','#f6f2f9','#ffffff'],d:['#b995e3','#2e2340','#130f1a','#1c1626']},g:{n:'عنبري',l:['#a8680f','#f5e6c8','#faf5ea','#fffcf4'],d:['#e5b04d','#3b2f17','#16120a','#211b0f']},r:{n:'وردي',l:['#b83a64','#f8dde6','#fbf3f6','#ffffff'],d:['#ee86a8','#402030','#180f13','#22161b']},s:{n:'فحمي',l:['#3d4a52','#e3e8eb','#f1f3f4','#ffffff'],d:['#9db2bd','#26323a','#0e1113','#171c20']}};const FN={a:['أميري','Amiri'],n:['نسخ','Noto Naskh Arabic'],y:['النظام','system-ui,-apple-system,sans-serif']};const SD={th:'z',md:'auto',fs:1,fn:'a',vib:true,src:true,cardStyle:'original',stepMode:false};let S={...SD};try{Object.assign(S,JSON.parse(DhikrStore.getItem('adhkar-set')||'{}'))}catch(e){}if(S.cardStyle==='classic'||S.cardStyle==='glass')S.cardStyle='original';try{const flag='dhikr-original-card-default-1.3.9';if(DhikrStore.getItem(flag)!=='1'){S.cardStyle='original';DhikrStore.setItem('adhkar-set',JSON.stringify(S));DhikrStore.setItem(flag,'1')}}catch(_){S.cardStyle='original'}const sv=()=>{try{DhikrStore.setItem('adhkar-set',JSON.stringify(S))}catch(e){}};if(!S.stepVisibilityDefault17){S.stepMode=false;S.stepVisibilityDefault17=true;sv()}const autoNightAtTime=()=>{const h=new Date().getHours();return h>=18||h<6};function ap(){document.documentElement.dataset.cardStyle=['original','royal'].includes(S.cardStyle)?S.cardStyle:'original';const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)').matches,dk=S.md==='dark'||S.md==='oled'||(S.md==='auto'&&autoNightAtTime())||(S.md==='system'&&mq),t=TH[S.th]||TH.z,c=dk?t.d:t.l,o=S.md==='oled',v={'--acc':c[0],'--acc2':c[1],'--bg':o?'#000':c[2],'--card':o?'#0b0b0b':c[3],'--ink':dk?'#eae6da':'#1d2b26','--mut':dk?'#c5d4cb':'#53645b','--ok':dk?'#e0b552':'#b8892b','--bd':'color-mix(in srgb,'+c[0]+' 22%,transparent)','--fs':S.fs};for(const k in v)R.style.setProperty(k,v[k]);R.dataset.theme=dk?'dark':'light';R.dataset.appliedMode=S.md;R.style.colorScheme=dk?'dark':'light';document.body.style.fontFamily=FN[S.fn][1]+',serif'}ap();try{const colorMQ=matchMedia('(prefers-color-scheme: dark)');if(colorMQ.addEventListener)colorMQ.addEventListener('change',ap);else if(colorMQ.addListener)colorMQ.addListener(ap)}catch(e){}{const h=new Date().getHours();document.getElementById('gr').textContent=h<12?'صباح الخير':h<18?'نهارك سعيد':'مساء الخير'}
+const ar=n=>Number(n).toLocaleString('ar-EG');TABS.length=0;TABS.push(['m','الصباح'],['e','المساء'],['o','أذكار'],['t','المسبحة'],['s','الإعدادات']);const TH={z:{n:'زمردي',l:['#0f6b57','#d9efe8','#f6f3ec','#fffdf8'],d:['#4fc3a3','#1f3a32','#0f1714','#17221e']},b:{n:'أزرق',l:['#1f5fa8','#dce9f7','#f2f5f9','#ffffff'],d:['#6fb1ee','#1d3248','#0e141b','#16202b']},p:{n:'بنفسجي',l:['#6d3fa0','#ece1f6','#f6f2f9','#ffffff'],d:['#b995e3','#2e2340','#130f1a','#1c1626']},g:{n:'عنبري',l:['#a8680f','#f5e6c8','#faf5ea','#fffcf4'],d:['#e5b04d','#3b2f17','#16120a','#211b0f']},r:{n:'وردي',l:['#b83a64','#f8dde6','#fbf3f6','#ffffff'],d:['#ee86a8','#402030','#180f13','#22161b']},s:{n:'فحمي',l:['#3d4a52','#e3e8eb','#f1f3f4','#ffffff'],d:['#9db2bd','#26323a','#0e1113','#171c20']}};const FN={a:['أميري','Amiri'],n:['نسخ','Noto Naskh Arabic'],y:['النظام','system-ui,-apple-system,sans-serif']};const SD={th:'z',md:'auto',fs:1,fn:'a',vib:true,src:true,cardStyle:'original',stepMode:false,showVirtues:false};let S={...SD};try{Object.assign(S,JSON.parse(DhikrStore.getItem('adhkar-set')||'{}'))}catch(e){}if(S.cardStyle==='classic'||S.cardStyle==='glass')S.cardStyle='original';try{const flag='dhikr-original-card-default-1.3.9';if(DhikrStore.getItem(flag)!=='1'){S.cardStyle='original';DhikrStore.setItem('adhkar-set',JSON.stringify(S));DhikrStore.setItem(flag,'1')}}catch(_){S.cardStyle='original'}const sv=()=>{try{DhikrStore.setItem('adhkar-set',JSON.stringify(S))}catch(e){}};if(!S.stepVisibilityDefault17){S.stepMode=false;S.stepVisibilityDefault17=true;sv()}const autoNightAtTime=()=>{const h=new Date().getHours();return h>=18||h<6};function ap(){document.documentElement.dataset.cardStyle=['original','royal'].includes(S.cardStyle)?S.cardStyle:'original';const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)').matches,dk=S.md==='dark'||S.md==='oled'||(S.md==='auto'&&autoNightAtTime())||(S.md==='system'&&mq),t=TH[S.th]||TH.z,c=dk?t.d:t.l,o=S.md==='oled',v={'--acc':c[0],'--acc2':c[1],'--bg':o?'#000':c[2],'--card':o?'#0b0b0b':c[3],'--ink':dk?'#eae6da':'#1d2b26','--mut':dk?'#c5d4cb':'#53645b','--ok':dk?'#e0b552':'#b8892b','--bd':'color-mix(in srgb,'+c[0]+' 22%,transparent)','--fs':S.fs};for(const k in v)R.style.setProperty(k,v[k]);R.dataset.theme=dk?'dark':'light';R.dataset.appliedMode=S.md;R.style.colorScheme=dk?'dark':'light';document.body.style.fontFamily=FN[S.fn][1]+',serif'}ap();try{const colorMQ=matchMedia('(prefers-color-scheme: dark)');if(colorMQ.addEventListener)colorMQ.addEventListener('change',ap);else if(colorMQ.addListener)colorMQ.addListener(ap)}catch(e){}{const h=new Date().getHours();document.getElementById('gr').textContent=h<12?'صباح الخير':h<18?'نهارك سعيد':'مساء الخير'}
 C.splice(7,0,{n:1,s:'أبو داود والترمذي · صحيح',t:'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ'},{only:'m',n:3,s:'صحيح مسلم · وردت ثلاث مرات صباحًا',t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ'},{only:'m',n:1,s:'ابن ماجه · حسّنه الألباني',t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا'});G.find(g=>g.g==='بعد السلام من الصلاة').i.push({...C[0],f:'آية الكرسي دبر كل صلاة',s:'النسائي · صحّحه الألباني'},...[1,2,3].map(i=>({...C[i],n:1,s:'أبو داود والترمذي والنسائي · صحيح'})));G.splice(G.length-1,0,{g:'أذكار النوم كاملة',i:[{...C[0],s:'البخاري · لا يزال عليه حافظ من الله'},...[1,2,3].map(i=>({...C[i],s:'البخاري · يُقرأ بعد النفث في الكفين ويمسح جسده'})),{f:'خواتيم سورة البقرة',n:1,s:'متفق عليه · كفتاه',t:'آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ'},{f:'تسبيح النوم',n:33,s:'متفق عليه',t:'سُبْحَانَ اللَّهِ'},{n:33,s:'متفق عليه',t:'الْحَمْدُ لِلَّهِ'},{n:34,s:'متفق عليه',t:'اللَّهُ أَكْبَرُ'}]},{g:'دعاء الاستخارة',i:[{n:1,s:'صحيح البخاري · وتُسمّي حاجتك عند قوله: هذا الأمر',t:'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ'}]},{g:'مناسبات يومية',i:[{f:'عيادة المريض',n:1,s:'صحيح البخاري',t:'لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ'},{f:'عند العطاس',n:1,s:'صحيح البخاري',t:'الْحَمْدُ لِلَّهِ'},{f:'الرد على العاطس',n:1,s:'صحيح البخاري',t:'يَرْحَمُكَ اللَّهُ ← يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ'},{f:'للمتزوّج',n:1,s:'أبو داود والترمذي · صحيح',t:'بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ'},{f:'عند نزول المطر',n:1,s:'صحيح البخاري',t:'اللَّهُمَّ صَيِّبًا نَافِعًا'},{f:'كفارة المجلس',n:1,s:'أبو داود والترمذي · صحيح',t:'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ'}]});
-const clr=()=>{document.getElementById('pt').textContent='';document.getElementById('pb').style.width='0'};function viewS(){clr();const ch=(g,k,l)=>`<button class='ch ${S[g]===k?'on':''}' data-s='${g}:${k}'>${l}</button>`,tg=(k,l)=>`<div class='tg' data-s='${k}:t'><span>${l}</span><i class='${S[k]?'on':''}'></i></div>`,sw=Object.keys(TH).map(k=>`<button class='sw ${S.th===k?'on':''}' data-s='th:${k}' style='background:${TH[k].l[0]}' aria-label='${TH[k].n}'></button>`).join('');document.getElementById('ls').innerHTML=`<h2>المظهر</h2><div class='g'><div class='row'>الوضع</div><div class='chs'>${ch('md','light','فاتح')+ch('md','dark','ليلي')+ch('md','oled','أسود')+ch('md','auto','تلقائي حسب الوقت')+ch('md','system','حسب الهاتف')}</div><p class='nt2' id='autoModeHint'>${S.md==='auto'?'تلقائي: نهارًا فاتح، وليلًا داكن.':S.md==='system'?'يستخدم الوضع المختار في الهاتف.':'يبقى المظهر الذي تختاره.'}</p><div class='row'>مظهر بطاقات الأذكار</div><div class='chs card-style-options'>${ch('cardStyle','original','أساسي')+ch('cardStyle','royal','زمردي ملكي')}</div><p class='nt'>ينطبق على جميع بطاقات الأذكار.</p><div class='c card-style-preview' aria-label='معاينة مظهر البطاقة'><div class='f'>معاينة التصميم</div><p class='t'>سُبْحَانَ اللَّهِ</p><div class='r'><span class='b'>٠/٣٣</span></div><div class='bar'><i style='width:0%'></i></div></div><div class='row'>اللون</div><div class='sws'>${sw}</div><div class='row'>الخط</div><div class='chs'>${Object.keys(FN).map(k=>ch('fn',k,FN[k][0])).join('')}</div><div class='row'>حجم النص</div><input type='range' id='fs' min='.8' max='1.5' step='.05' value='${S.fs}'><p class='t'>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div><h2>عام</h2><div class='g'>${tg('vib','الاهتزاز عند العدّ')+tg('src','إظهار المصدر ودرجة الحديث')}</div><h2>البيانات</h2><div class='g'><div class='chs' style='margin-top:12px'><button class='ch' data-s='x:day'>إعادة عدّادات أذكار اليوم إلى الصفر</button><button class='ch' data-s='x:all'>استعادة الإعدادات</button></div></div><h2>المصادر والتدقيق</h2><div class='g nt2'>تظهر مصادر الأذكار، لكن التدقيق المستقل لكل نص وعدد ودرجة حديث لم يكتمل بعد.<br>الإصدار ١.٧.٢</div>`}
+const clr=()=>{document.getElementById('pt').textContent='';document.getElementById('pb').style.width='0'};function viewS(){clr();const ch=(g,k,l)=>`<button class='ch ${S[g]===k?'on':''}' data-s='${g}:${k}'>${l}</button>`,tg=(k,l)=>`<div class='tg' data-s='${k}:t'><span>${l}</span><i class='${S[k]?'on':''}'></i></div>`,sw=Object.keys(TH).map(k=>`<button class='sw ${S.th===k?'on':''}' data-s='th:${k}' style='background:${TH[k].l[0]}' aria-label='${TH[k].n}'></button>`).join('');document.getElementById('ls').innerHTML=`<h2>المظهر</h2><div class='g'><div class='row'>الوضع</div><div class='chs'>${ch('md','light','فاتح')+ch('md','dark','ليلي')+ch('md','oled','أسود')+ch('md','auto','تلقائي حسب الوقت')+ch('md','system','حسب الهاتف')}</div><p class='nt2' id='autoModeHint'>${S.md==='auto'?'تلقائي: نهارًا فاتح، وليلًا داكن.':S.md==='system'?'يستخدم الوضع المختار في الهاتف.':'يبقى المظهر الذي تختاره.'}</p><div class='row'>مظهر بطاقات الأذكار</div><div class='chs card-style-options'>${ch('cardStyle','original','أساسي')+ch('cardStyle','royal','زمردي ملكي')}</div><p class='nt'>ينطبق على جميع بطاقات الأذكار.</p><div class='c card-style-preview' aria-label='معاينة مظهر البطاقة'><div class='f'>معاينة التصميم</div><p class='t'>سُبْحَانَ اللَّهِ</p><div class='r'><span class='b'>٠/٣٣</span></div><div class='bar'><i style='width:0%'></i></div></div><div class='row'>اللون</div><div class='sws'>${sw}</div><div class='row'>الخط</div><div class='chs'>${Object.keys(FN).map(k=>ch('fn',k,FN[k][0])).join('')}</div><div class='row'>حجم النص</div><input type='range' id='fs' min='.8' max='1.5' step='.05' value='${S.fs}'><p class='t'>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div><h2>عام</h2><div class='g'>${tg('vib','الاهتزاز عند العدّ')+tg('src','إظهار المصدر ودرجة الحديث')}</div><h2>البيانات</h2><div class='g'><div class='chs' style='margin-top:12px'><button class='ch' data-s='x:day'>إعادة عدّادات أذكار اليوم إلى الصفر</button><button class='ch' data-s='x:all'>استعادة الإعدادات</button></div></div><h2>المصادر والتدقيق</h2><div class='g nt2'>تظهر مصادر الأذكار، لكن التدقيق المستقل لكل نص وعدد ودرجة حديث لم يكتمل بعد.<br>الإصدار ١.٧.٤</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const[k,v]=b.dataset.s.split(':');if(k==='x'){if(v==='day'){if(!confirm('إعادة عدّادات الأذكار الحالية إلى الصفر؟ سيبقى سجل الإنجاز والمسبحة محفوظًا.'))return;st.c={};save()}else {if(!confirm('استعادة الإعدادات الافتراضية؟'))return;S={...SD}}}else if(v==='t')S[k]=!S[k];else S[k]=v;sv();ap();const y=scrollY;render();scrollTo(0,y)});document.addEventListener('input',e=>{if(e.target.id==='fs'){S.fs=+e.target.value;sv();ap()}});
-let TZ={n:0,g:33,k:0,l:'سبحان الله'};try{Object.assign(TZ,JSON.parse(DhikrStore.getItem('adhkar-tz')||'{}'))}catch(e){}const zv=()=>{try{DhikrStore.setItem('adhkar-tz',JSON.stringify(TZ))}catch(e){}},ZL=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','اللهم صلّ وسلّم على نبينا محمد'];function viewT(){clr();document.getElementById('ls').innerHTML=`<div class='tz'><div class='chs'>${ZL.map((z,i)=>`<button class='ch ${TZ.l===z?'on':''}' data-z='l:${i}'>${z}</button>`).join('')}</div><div class='t'>${TZ.l}</div><button class='big' id='bg' style='--p:${TZ.g?TZ.n/TZ.g*100:0}%'><b>${ar(TZ.n)}</b><small>${TZ.g?'من '+ar(TZ.g):'بلا حد'}${TZ.k?' · الدورات '+ar(TZ.k):''}</small></button><div class='chs'>${[33,100,0].map(g=>`<button class='ch ${TZ.g===g?'on':''}' data-z='g:${g}'>${g?ar(g):'مفتوح'}</button>`).join('')}<button class='ch' data-z='r:0'>تصفير</button></div></div>`}document.addEventListener('click',e=>{const b=e.target.closest('[data-z],#bg');if(!b)return;if(b.id==='bg'){TZ.n++;bump('t');let m=10;if(TZ.g&&TZ.n>=TZ.g){TZ.n=0;TZ.k++;m=60}S.vib&&navigator.vibrate&&navigator.vibrate(m);zv();viewT();return}const[k,v]=b.dataset.z.split(':');if(k==='l'&&TZ.l!==ZL[v]){
-  if(TZ.n>0){
-    modal('<div class="g confirm-modal171" role="dialog" aria-modal="true" aria-label="تغيير ذكر المسبحة"><h2>تغيير الذكر؟</h2><p>لديك '+ar(TZ.n)+' تكرارًا. عند التغيير يبدأ عداد الذكر الجديد من الصفر. يمكنك إلغاء العملية والاحتفاظ بعدّك.</p><div class="chs"><button class="ch on" type="button" data-tasbih-change171="'+v+'">تأكيد التغيير</button><button class="ch" type="button" data-act="cls">إلغاء</button></div></div>');
-    return;
+const virtueGroups=[["الصباح والمساء",[["sayyid","سيّد الاستغفار","من قاله موقنًا به نهارًا فمات قبل المساء، أو ليلًا فمات قبل الصباح، فهو من أهل الجنة.","البخاري ٦٣٠٦"],
+  ["surahs","الإخلاص والفلق والناس","قراءة كل سورة ثلاث مرات حين تصبح وثلاثًا حين تمسي تكفيك من كل شيء.","أبو داود ٥٠٨٢ · حسّنه الألباني"],
+  ["safety","بسم الله الذي لا يضرّ مع اسمه شيء","من أتمّ الذكر ثلاثًا صباحًا لم تصبه فجأة بلاء حتى يمسي، ومن قاله ثلاثًا مساءً فكذلك حتى يصبح.","أبو داود ٥٠٨٨ · صحّحه الألباني"],
+  ["morning","سبحان الله وبحمده","من قالها مئة مرة صباحًا ومئة مساءً لم يأتِ أحد يوم القيامة بأفضل مما جاء به إلا من قال مثله أو زاد عليه.","مسلم ٢٦٩٢"],
+  ["weight","سبحان الله وبحمده عدد خلقه","قال النبي ﷺ لجويرية إن هذه الكلمات، مع «ورضا نفسه وزنة عرشه ومداد كلماته»، ثلاث مرات بعد صلاة الصبح، لو وُزنت بما قالت من الفجر إلى الضحى لوزنته.","مسلم ٢٧٢٦"],
+  ["evening","أعوذ بكلمات الله التامّات من شرّ ما خلق","أخبر النبي ﷺ من لدغته عقرب أنه لو قالها حين أمسى لم تضرّه.","مسلم ٢٧٠٩"]]],
+  ["الوضوء والأذان والصلاة",[["wudu","الشهادتان بعد الوضوء","من أسبغ الوضوء ثم أتى بالشهادتين فُتحت له أبواب الجنة الثمانية يدخل من أيّها شاء.","مسلم ٢٣٤"],
+  ["adhan","اللهم ربّ هذه الدعوة التامّة","من قال الدعاء كاملًا عند سماع النداء، وسأل للنبي ﷺ الوسيلة والفضيلة والمقام المحمود، حلّت له شفاعته يوم القيامة.","البخاري ٦١٤"],
+  ["praise","ربّنا ولك الحمد حمدًا كثيرًا طيّبًا مباركًا فيه","حين قالها رجل بعد الرفع من الركوع رأى النبي ﷺ بضعةً وثلاثين مَلَكًا يتسابقون أيّهم يكتبها أولًا.","البخاري ٧٩٩"],
+  ["witness","السلام علينا وعلى عباد الله الصالحين","إذا قلتها في التشهّد شمل سلامك كل عبد صالح لله في السماء والأرض.","البخاري ٨٣١"],
+  ["prayer","التسبيح بعد الصلاة","من سبّح الله وحمده وكبّره بعد كل صلاة مكتوبة ٣٣ مرة لكلٍّ منها، وأتمّ المئة بقول «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»، غُفرت خطاياه وإن كانت مثل زبد البحر.","مسلم ٥٩٧"]]],
+  ["الليل والنوم",[["kursiSleep","آية الكرسي","من قرأها كاملة عند الإيواء إلى الفراش لم يزل عليه من الله حافظ ولا يقربه شيطان حتى يصبح.","البخاري ٢٣١١"],
+  ["last","آخر آيتين من سورة البقرة","من قرأهما في ليلة كفتاه.","البخاري ٥٠٠٩"],
+  ["sleep","تسبيح النوم","عند أخذ المضجع، التسبيح ٣٣ مرة والتحميد ٣٣ والتكبير ٣٤ خير من خادم.","البخاري ٥٣٦١"],
+  ["trust","تفويض الأمر","من قال دعاء «اللهم أسلمت نفسي إليك» كاملًا عند مضجعه ثم مات ليلته مات على الفطرة.","البخاري ٦٣١٣"]]],
+  ["المواقف اليومية والدعاء",[["yunus","دعوة ذي النون","ما دعا مسلم بشيء بقول «لا إله إلا أنت سبحانك إني كنت من الظالمين» إلا استجاب الله له.","الترمذي ٣٥٠٥ · صحّحه الألباني"],
+  ["loss","دعاء المصيبة","من أصابته مصيبة فقال «إنّا لله وإنّا إليه راجعون، اللهم أجرني في مصيبتي وأخلف لي خيرًا منها» أجره الله فيها وأخلف له خيرًا منها.","مسلم ٩١٨"],
+  ["anger","الاستعاذة عند الغضب","أخبر النبي ﷺ عن رجل اشتدّ غضبه أنه لو قال «أعوذ بالله من الشيطان» لذهب عنه ما يجد.","البخاري ٣٢٨٢"],
+  ["food","التسمية عند الدخول والطعام","إذا ذكر الله عند دخول بيته وعند طعامه قال الشيطان لأصحابه «لا مبيت لكم ولا عشاء».","مسلم ٢٠١٨"],
+  ["visit","دعاء عيادة المريض","من عاد مريضًا لم يحضر أجله فقال عنده «أسأل الله العظيم رب العرش العظيم أن يشفيك» سبع مرات، عافاه الله من ذلك المرض.","أبو داود ٣١٠٦ · صحّحه الألباني"]]],
+  ["فضائل لا تختصّ بوقت",[["salat","الصلاة على النبي ﷺ","من صلّى عليه مرة واحدة صلّى الله عليه عشرًا.","مسلم ٤٠٨"],
+  ["daily","سبحان الله وبحمده","من قالها في يوم مئة مرة حُطّت خطاياه وإن كانت مثل زبد البحر. وحمل الشُّرّاح ذلك على الصغائر.","البخاري ٦٤٠٥"],
+  ["pair","سبحان الله وبحمده، سبحان الله العظيم","كلمتان حبيبتان إلى الرحمن، خفيفتان على اللسان، ثقيلتان في الميزان.","البخاري ٧٥٦٣"],
+  ["treasure","لا حول ولا قوة إلا بالله","كنز من كنوز الجنة.","البخاري ٤٢٠٥"],
+  ["kursi","آية الكرسي","أعظم آية في كتاب الله، دون تخصيص وقت لهذا الفضل.","مسلم ٨١٠"],
+  ["four","سبحان الله والحمد لله ولا إله إلا الله والله أكبر","هذه الكلمات الأربع أحبّ الكلام إلى الله، ولا يضرّك بأيّها بدأت. وقال النبي ﷺ إن قولها أحبّ إليه مما طلعت عليه الشمس.","مسلم ٢١٣٧ و٢٦٩٥"],
+  ["hamd","الحمد لله","تملأ الميزان.","مسلم ٢٢٣"],
+  ["tahlil","التهليل الكامل مئة مرة في اليوم","من قال التهليل كاملًا مئة مرة في يوم كان له عِدل عشر رقاب، وكُتبت له مئة حسنة، ومُحيت عنه مئة سيئة، وكان له حرزًا من الشيطان يومه حتى يمسي.","البخاري ٦٤٠٣"]]]];
+const virtues=new Map(virtueGroups.flatMap(([,items])=>items.map(([id,,text])=>[id,text])));
+function virtueLine(id){
+  if(S.showVirtues&&id==='fourSingle')return '<p class="virtue174"><strong>الفضل</strong> · من الكلمات الأربع التي هي أحبّ الكلام إلى الله.</p>';
+  return S.showVirtues && virtues.has(id)?'<p class="virtue174"><strong>الفضل</strong> · '+virtues.get(id)+'</p>':'';
+}
+function virtueSources(){
+  return virtueGroups.map(([group,items])=>'<details class="benefits-evidence172"><summary>'+group+'</summary>'+
+    items.map(([,name,text,src])=>'<p><strong>'+name+'</strong><br>'+(src.includes(' · ')?src:'صحيح '+src+' · حديث صحيح')+'<br>'+text+'</p>').join('')+'</details>').join('');
+}
+function cardVirtue({x,k}){
+  if(!S.showVirtues)return '';
+  const n=x.n, f=x.f||'', period=k[0];
+  const t=nz(x.t||'').replace(/[^ء-ي]/g,'');
+  const starts=s=>t.startsWith(nz(s).replace(/[^ء-ي]/g,''));
+  if(period==='m'||period==='e'){
+    if(f==='آية الكرسي')return 'kursi';
+    if(n===3&&['سورة الإخلاص','سورة الفلق','سورة الناس'].includes(f))return 'surahs';
+    if(n===1&&f==='سيد الاستغفار')return 'sayyid';
+    if(n===3&&starts('بسم الله الذي لا يضر'))return 'safety';
+    if(period==='m'&&n===3&&starts('سبحان الله وبحمده عدد خلقه'))return 'weight';
+    if(period==='e'&&n===1&&starts('أعوذ بكلمات الله التامات'))return 'evening';
+    if(n===100&&t==='سبحاناللهوبحمده')return 'morning';
+    if(f==='الصلاة على النبي ﷺ')return 'salat';
+    return '';
   }
-  TZ.l=ZL[v];TZ.n=0;TZ.k=0;
-}if(k==='g'){TZ.g=+v}if(k==='r'){
+  if(period!=='o')return '';
+  const section=G[Number(k.slice(1).split('-')[0])]?.g;
+  if(section==='بعد السلام من الصلاة'){
+    if(f.startsWith('آية الكرسي'))return 'kursi';
+    if((n===33&&['سبحانالله','الحمدلله','اللهاكبر'].includes(t))||(n===1&&f==='تمام المائة'))return 'prayer';
+  }
+  if(section==='مختارات من أذكار النوم'){
+    if(f==='آية الكرسي')return 'kursiSleep';
+    if(f==='خواتيم سورة البقرة')return 'last';
+    if(f==='تفويض الأمر')return 'trust';
+    if((n===33&&['سبحانالله','الحمدلله'].includes(t))||(n===34&&t==='اللهاكبر'))return 'sleep';
+  }
+  if(f==='للمريض'&&n===7&&starts('أسأل الله العظيم رب العرش'))return 'visit';
+  return new Map([['بعد الوضوء','wudu'],['بعد الأذان','adhan'],['بعد الرفع من الركوع','praise'],['التشهد','witness'],['الصلاة الإبراهيمية','salat'],['قبل الطعام','food'],['دعاء ذي النون','yunus'],['عند المصيبة','loss'],['عند الغضب','anger'],['كلمتان خفيفتان على اللسان','pair'],['الباقيات الصالحات','four'],['كنز من كنوز الجنة','treasure']]).get(f);
+}
+const ZL=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','لا حول ولا قوة إلا بالله','اللهم صلِّ وسلِّم على نبينا محمد','سبحان الله وبحمده، سبحان الله العظيم','سبحان الله والحمد لله ولا إله إلا الله والله أكبر ولا حول ولا قوة إلا بالله',
+  'سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','أستغفر الله وأتوب إليه','سبحان الله وبحمده'];
+const zModes=['عدّاد مفتوح','بعد الصلاة المكتوبة','في اليوم'];
+const zMode=i=>i<8?0:i<11?1:2;
+const zVirtues=['fourSingle','hamd','fourSingle','fourSingle','treasure','salat','pair','','prayer','prayer','prayer','tahlil','','daily'];
+const zDay=()=>new Date().toDateString();
+const TZ={i:0,n:0,l:ZL[0],counts:Array(ZL.length).fill(0),day:zDay()};
+function setTasbih(i){
+  TZ.i=i;TZ.l=ZL[i];TZ.n=TZ.counts[i];
+}
+function checkTasbihDay(){
+  if(TZ.day===zDay())return;
+  TZ.day=zDay();TZ.counts.fill(0,11);setTasbih(TZ.i);
+}
+function zv(){
+  TZ.counts[TZ.i]=TZ.n;
+  try{DhikrStore.setItem('adhkar-tz',JSON.stringify(TZ))}catch(_){}
+}
+try{
+  const prev=JSON.parse(DhikrStore.getItem('adhkar-tz')||'{}');
+  const valid=n=>Number.isSafeInteger(n)&&n>=0;
+  if(Array.isArray(prev.counts)&&valid(prev.i)&&prev.i<ZL.length){
+    TZ.counts=ZL.map((_,i)=>valid(prev.counts[i])?prev.counts[i]:0);
+    TZ.day=prev.day;setTasbih(prev.i);checkTasbihDay();
+  }else if(prev.l){
+    const i=ZL.indexOf(prev.l);
+    if(i>=0&&i<8){
+      TZ.counts[i]=valid(prev.n)?prev.n:0;
+      setTasbih(i);
+    }
+    TZ.legacy={l:prev.l,n:prev.n,k:prev.k};
+  }
+}catch(_){}
+function viewT(){
+  clr();checkTasbihDay();
+  const mode=zMode(TZ.i),limit=[0,33,100][mode];
+  const choices=zModes.map((label,m)=>`<details class="zgroup" ${mode===m?'open':''}><summary>${label}${m===1?' · ٣٣ لكل ذكر':m===2?' · ١٠٠ لكل ذكر':''}</summary><div class="chs">${ZL.map((word,i)=>zMode(i)===m?`<button class="ch ${i===TZ.i?'on':''}" aria-pressed="${i===TZ.i}" data-z="l:${i}">${word}</button>`:'').join('')}</div></details>`).join('');
+  document.getElementById('ls').innerHTML=`<div class="tz">
+    <strong>${zModes[mode]}</strong><div class="t">${TZ.l}</div>
+    <button class="big" id="bg" style="--p:${limit?Math.min(100,TZ.n/limit*100):0}%"><b>${ar(TZ.n)}</b><small>${limit?'من '+ar(limit)+(TZ.n>=limit?' · اكتمل':''):'بلا حد'}</small></button>
+    <div class="chs"><button class="ch" data-z="r:0">تصفير</button>${mode===1?'<button class="ch" data-z="next:0">صلاة جديدة</button>':''}</div>
+    ${mode===1?'<p class="nt2">بعد التسبيح والتحميد والتكبير، أتمّ المئة مرة واحدة بقول «'+ZL[11]+'».</p>':''}
+    ${virtueLine(zVirtues[TZ.i])}
+    <div class="g">${choices}</div></div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-z],#bg');if(!b)return;
+  checkTasbihDay();
+  if(b.id==='bg'){
+    const limit=[0,33,100][zMode(TZ.i)];
+    if(limit&&TZ.n>=limit)return;
+    TZ.n++;bump('t');
+    if(S.vib&&navigator.vibrate)navigator.vibrate(TZ.n===limit?60:10);
+    zv();viewT();return;
+  }
+  const [k,v]=b.dataset.z.split(':');
+  if(k==='l'&&Number(v)!==TZ.i){
+    if(TZ.n>0){
+      modal('<div class="g confirm-modal171" role="dialog" aria-modal="true"><h2>تغيير الذكر؟</h2><p>سيُحفظ عدّك لهذا الذكر في موضعه.</p><div class="chs"><button class="ch on" data-tasbih-change171="'+v+'">تأكيد التغيير</button><button class="ch" data-act="cls">إلغاء</button></div></div>');
+      return;
+    }
+    setTasbih(Number(v));
+  }
+  if(k==='next'){
+    modal('<div class="g confirm-modal171" role="dialog" aria-modal="true"><h2>بدء صلاة جديدة؟</h2><p>ستُصفّر العدّادات الثلاثة بعد الصلاة فقط.</p><div class="chs"><button class="ch on" data-tasbih-reset171="prayer">تأكيد</button><button class="ch" data-act="cls">إلغاء</button></div></div>');return;
+  }
+if(k==='r'){
   if(TZ.n>0){
     modal('<div class="g confirm-modal171" role="dialog" aria-modal="true" aria-label="تصفير المسبحة"><h2>تصفير العداد؟</h2><p>ستفقد عدد الدورة الحالية إذا أكّدت.</p><div class="chs"><button class="ch on" type="button" data-tasbih-reset171="1">تصفير</button><button class="ch" type="button" data-act="cls">إلغاء</button></div></div>');
     return;
-  }TZ.n=0;TZ.k=0;
+  }TZ.n=0;
 }zv();viewT()});
 let tab='h';
 let st={d:"",c:{}};
@@ -65,7 +193,7 @@ function render(){
  es.forEach(r=>{
   if(r.h){h+=`<h2>${r.h}</h2>`;return}
   const x=r.x,c=Math.min(st.c[r.k]||0,x.n),d=c>=x.n;if(!(['m','e'].includes(tab)&&x.n===100)){tot++;if(d)done++;}
-  h+=`<div class="c ${d?"done":""}" data-k="${r.k}" data-n="${x.n}"><div class="f">${x.f||""}</div><p class="t">${x[tab]||x.t}</p>${x.note?`<p class="dhikr-source-note">${escapeUserText(x.note)}</p>`:""}<div class="r"><span class="s"><button class='ic' data-sh='${r.k}'>مشاركة</button><button class='ic' data-cp='${r.k}'>نسخ</button></span><span class="b">${d?"✓ ":""}${ar(c)}/${ar(x.n)}</span></div><div class="bar"><i style="width:${c/x.n*100}%"></i></div></div>`;
+  h+=`<div class="c ${d?"done":""}" data-k="${r.k}" data-n="${x.n}"><div class="f">${x.f||""}</div><p class="t">${x[r.k[0]]||x[tab]||x.t}</p>${virtueLine(cardVirtue(r))}${x.note?`<p class="dhikr-source-note">${escapeUserText(x.note)}</p>`:""}<div class="r"><span class="s"><button class='ic' data-sh='${r.k}'>مشاركة</button><button class='ic' data-cp='${r.k}'>نسخ</button></span><span class="b">${d?"✓ ":""}${ar(c)}/${ar(x.n)}</span></div><div class="bar"><i style="width:${c/x.n*100}%"></i></div></div>`;
  });
  if(tab==='m'||tab==='e')h+=`<p class="nt">${ST}.</p>`;
  document.getElementById("ls").innerHTML=h;
@@ -86,7 +214,7 @@ Object.assign(SD,{t1:'06:00',t2:'17:00',rm:false});S={...SD,...S};
 const DK='adhkar-days';let DY=[];try{DY=JSON.parse(DhikrStore.getItem(DK)||'[]')}catch(e){}function goalDays(){return DY}function goalRequiredEntries(period){return C.map((x,i)=>({x,k:period+i})).filter(r=>(!r.x.only||r.x.only===period)&&r.x.n!==100)}const fd=x=>[x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');function recordDailyOpen(){const day=fd(new Date());if(!DY.includes(day)){DY=[...new Set([...DY,day])].sort().slice(-400);try{DhikrStore.setItem(DK,JSON.stringify(DY))}catch(_){}}}function streak(){const s=new Set(goalDays());let n=0,d=new Date();if(!s.has(fd(d)))d.setDate(d.getDate()-1);while(s.has(fd(d))){n++;d.setDate(d.getDate()-1)}return n}
 const skE=document.createElement('div');skE.className='d';skE.id='sk';document.getElementById('gr').after(skE);
 const _r=render;render=function(){_r();if(tab==='m'||tab==='e'){const es=goalRequiredEntries(tab);const complete=es.length>0&&es.every(r=>(st.c[r.k]||0)>=r.x.n);if(complete){mark(tab);document.getElementById('ls').insertAdjacentHTML('afterbegin',`<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>`)}}const n=streak();skE.textContent=n?'أيام الحماس: '+ar(n):'ابدأ أيام الحماس بفتح التطبيق اليوم'};
-const _vS=viewS;viewS=function(){_vS();const L=document.getElementById('ls'),q=document.querySelector(`[data-s='src:t']`);if(q)q.remove();const hs=L.querySelectorAll('h2');hs[hs.length-1].textContent='عن التطبيق';document.querySelector('.nt2').innerHTML='ذكر ونور: أذكار الصباح والمساء والنوم والصلاة وغيرها، مع مسبحة وتنبيه يومي.<br>الإصدار ١.٧.٢';L.insertAdjacentHTML('afterbegin',`<h2>التنبيه اليومي</h2><div class='g'><div class='tg' data-s='rm:t'><span>تفعيل التنبيه</span><i class='${S.rm?'on':''}'></i></div><div class='row'>وقت أذكار الصباح</div><input type='time' id='t1' value='${S.t1}'><div class='row'>وقت أذكار المساء</div><input type='time' id='t2' value='${S.t2}'><p class='nt2'>${RMS||'تظهر التنبيهات عند فتح الموقع وقت التذكير فقط. لا توجد تنبيهات مجدولة في الخلفية بعد إغلاقه؛ ذلك يحتاج إلى خدمة إشعارات مستقلة غير مفعّلة هنا.'}</p></div>`)};
+const _vS=viewS;viewS=function(){_vS();const L=document.getElementById('ls'),q=document.querySelector(`[data-s='src:t']`);if(q)q.remove();const hs=L.querySelectorAll('h2');hs[hs.length-1].textContent='عن التطبيق';document.querySelector('.nt2').innerHTML='ذكر ونور: أذكار الصباح والمساء والنوم والصلاة وغيرها، مع مسبحة وتنبيه يومي.<br>الإصدار ١.٧.٤';L.insertAdjacentHTML('afterbegin',`<h2>التنبيه اليومي</h2><div class='g'><div class='tg' data-s='rm:t'><span>تفعيل التنبيه</span><i class='${S.rm?'on':''}'></i></div><div class='row'>وقت أذكار الصباح</div><input type='time' id='t1' value='${S.t1}'><div class='row'>وقت أذكار المساء</div><input type='time' id='t2' value='${S.t2}'><p class='nt2'>${RMS||'تظهر التنبيهات عند فتح الموقع وقت التذكير فقط. لا توجد تنبيهات مجدولة في الخلفية بعد إغلاقه؛ ذلك يحتاج إلى خدمة إشعارات مستقلة غير مفعّلة هنا.'}</p></div>`)};
 document.addEventListener('click',e=>{const b=e.target.closest(`[data-s='rm:t']`);if(!b)return;e.stopImmediatePropagation();if(S.rm){S.rm=false;RMS='';sv();render();return}if(typeof Notification==='undefined'){RMS='متصفحك لا يدعم الإشعارات.';render();return}Notification.requestPermission().then(p=>{S.rm=p==='granted';RMS=S.rm?'تم منح إذن الإشعارات. ستصل في وقتها عندما يكون الموقع مفتوحًا؛ لا توجد إشعارات خلفية وهو مغلق.':'لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات الموقع في المتصفح ثم المحاولة مجددًا.';sv();render()}).catch(()=>{RMS='تعذّر طلب الإذن.';render()})},true);document.addEventListener('change',e=>{if(e.target.id==='t1'||e.target.id==='t2'){S[e.target.id]=e.target.value;sv()}});
 function toast(t,tb){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');d.textContent=t;d.onclick=()=>{if(tb){tab=tb;render()}d.remove()};document.body.appendChild(d);setTimeout(()=>{if(d.isConnected)d.remove()},3500)}
 async function checkDhikrReminders(){if(!S.rm||document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;const d=new Date(),hm=d.getHours()*60+d.getMinutes();for(const [id,time,body] of [['m',S.t1,'حان وقت أذكار الصباح'],['e',S.t2,'حان وقت أذكار المساء'],['w',W.length?(S.t3||'20:00'):'','حان وقت وردك الخاص']]){if(!/^\d{2}:\d{2}$/.test(time||''))continue;const [h,m]=time.split(':').map(Number),delta=hm-h*60-m;if(delta<0||delta>2)continue;const key=fd(d)+'-'+id;let sent={};try{sent=JSON.parse(DhikrStore.getItem('adhkar-reminders')||'{}')}catch(_){}if(sent[id]===key)continue;if(await showDhikrNotification(body,'dhikr-'+key)){sent[id]=key;try{DhikrStore.setItem('adhkar-reminders',JSON.stringify(sent))}catch(_){}}}}
@@ -272,7 +400,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;tr
 
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.7.3';
+const LOCAL_LOGIN_VERSION='1.7.4';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -318,7 +446,7 @@ viewS=function(){
     '<details class="profile-backup"><summary>الحفظ والاستعادة</summary><p class="nt2">لنقل التقدم إلى جهاز آخر: نزّل النسخة هنا واستعدها هناك. اسم المستخدم وكلمة المرور وحدهما لا ينقلان البيانات.</p><div class="chs"><button class="ch" id="backup13" type="button">تنزيل نسخة</button><button class="ch" id="restore13" type="button">استعادة ملف</button></div></details>'+
     '<div class="chs profile-refresh"><button class="ch" type="button" data-local-action="refresh">فحص تحديث التطبيق</button></div>'+
     '<input hidden type="file" id="file13" accept="application/json,.json">'+
-    '<p class="mut">الإصدار ١.٧.٢</p><p id="status13" role="status"></p>';
+    '<p class="mut">الإصدار ١.٧.٤</p><p id="status13" role="status"></p>';
 };
 document.addEventListener('click',async e=>{
   const button=e.target.closest('[data-local-action]');
@@ -333,7 +461,7 @@ document.addEventListener('click',async e=>{
       const registration=await navigator.serviceWorker?.getRegistration();
       if(!registration){say('تعمل نسخة الويب حاليًا؛ يمكنك فتح الرابط لتحديثها.');return}
       await registration.update();
-      say(registration.waiting?'تحديث جديد جاهز. أغلق التطبيق وافتحه ليظهر.':'تم فحص التحديثات؛ أنت تستخدم الإصدار ١.٧.٢.');
+      say(registration.waiting?'تحديث جديد جاهز. أغلق التطبيق وافتحه ليظهر.':'تم فحص التحديثات؛ أنت تستخدم الإصدار ١.٧.٤.');
     }catch(_){say('تعذّر فحص التحديث بسبب الاتصال. جرّب لاحقًا.')}
     return;
   }
@@ -731,6 +859,7 @@ function addExtraSettings(){
   document.querySelector('.calendar-setup')?.remove();
   list.insertAdjacentHTML('afterbegin',
     '<h2>قراءة الأذكار</h2><div class="g" id="readingSettings161">'+
+    '<div class="tg" data-s="showVirtues:t"><span>إظهار فوائد الأذكار تحت الذكر</span><i class="'+(S.showVirtues?'on':'')+'"></i></div>'+
     '<div class="row">عند إتمام الذكر في الصباح أو المساء</div>'+
     '<div class="chs">'+
     '<button type="button" class="ch '+(!S.stepMode?'on':'')+'" data-step-mode="all">إبقاء المكتمل ظاهرًا</button>'+
@@ -741,12 +870,9 @@ function addExtraSettings(){
     '<h2>التقويم الهجري</h2><div class="g"><details id="hijriCalendarSettings16"><summary>عرض التقويم الهجري</summary><div id="hijriCalendar16">'+hijriCalendarMarkup(hijriCalendarOffset)+'</div></details></div>'
   );
   list.insertAdjacentHTML('beforeend',
-    '<h2>فوائد الأذكار المأثورة عن النبي ﷺ</h2><div class="g dhikr-benefits172">'+
-    '<p class="benefits-intro172">اختر القسم لقراءة الفضل مع شرطه. الأعداد الاختيارية في العدّاد لا تُقيّد الفضل.</p>'+
-    propheticBenefits173()+
-    '<p class="benefits-footer172">المصدر والحكم لكل ذكر في القسم التالي. لم نذكر فضلاً خاصًا عند عدم التحقق منه.</p></div>'+
-    '<h2>مراجعة الأذكار والمصادر</h2><div class="g">'+
-    '<h3>مصادر الفضائل المأثورة وأحكامها</h3>'+propheticBenefits173(true)+
+    '<h2>مراجعة الأذكار والمصادر</h2><div class="g" id="virtueSources174">'+
+    '<h3>مصادر الفضائل المأثورة وأحكامها</h3>'+virtueSources()+
+    '<details class="benefits-evidence172"><summary>أعداد المسبحة</summary><p>بعد الصلاة المكتوبة · صحيح مسلم ٥٩٧. التهليل الكامل في اليوم · صحيح البخاري ٦٤٠٣. التسبيح بحمد الله في اليوم · صحيح البخاري ٦٤٠٥. الاستغفار والتوبة مئة مرة في اليوم · صحيح مسلم ٢٧٠٢، وهو لأصل العدد دون تخصيص ثواب لهذه الصيغة.</p></details>'+
      '<details class="benefits-evidence172"><summary>أدلة فضائل الأذكار العامة</summary>'+
      '<p><b>طمأنينة القلب:</b> قال تعالى: ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾ — سورة الرعد، الآية ٢٨.</p>'+
      '<p><b>ذكر الله لعبده:</b> ﴿فَاذْكُرُونِي أَذْكُرْكُمْ﴾ — سورة البقرة، الآية ١٥٢.</p>'+
@@ -1264,8 +1390,10 @@ document.addEventListener('click',e=>{
   if(change){
     const index=Number(change.dataset.tasbihChange171);
     if(!Number.isInteger(index)||index<0||index>=ZL.length)return;
-    TZ.l=ZL[index];TZ.n=0;TZ.k=0;
-  }else{TZ.n=0;TZ.k=0}
+    checkTasbihDay();setTasbih(index);
+   }else if(reset.dataset.tasbihReset171==='prayer'){
+    TZ.counts.fill(0,8,11);setTasbih(8);
+  }else{TZ.n=0}
   zv();mclose();viewT();enhanceScreen17();
 },true);
 /* 1.7.2: A visit counts once locally on any ordinary opening, not on completion.
@@ -1275,40 +1403,3 @@ render=function(){recordDailyOpen();renderBeforeVisit172()};
 recordDailyOpen();
 render();
 
-// One record supplies both the benefit and its matching source and conditions.
-function propheticBenefits173(sources=false){
-  const groups=[["الصباح والمساء",[["سيّد الاستغفار","من قاله موقنًا به نهارًا فمات قبل المساء، أو ليلًا فمات قبل الصباح، فهو من أهل الجنة.","البخاري ٦٣٠٦"],
-    ["الإخلاص والفلق والناس","قراءة كل سورة ثلاث مرات حين تصبح وثلاثًا حين تمسي تكفيك من كل شيء.","أبو داود ٥٠٨٢ · حسّنه الألباني"],
-    ["بسم الله الذي لا يضرّ مع اسمه شيء","من أتمّ الذكر ثلاثًا صباحًا لم تصبه فجأة بلاء حتى يمسي، ومن قاله ثلاثًا مساءً فكذلك حتى يصبح.","أبو داود ٥٠٨٨ · صحّحه الألباني"],
-    ["سبحان الله وبحمده","من قالها مئة مرة صباحًا ومئة مساءً لم يأتِ أحد يوم القيامة بأفضل مما جاء به إلا من قال مثله أو زاد عليه.","مسلم ٢٦٩٢"],
-    ["سبحان الله وبحمده عدد خلقه","قال النبي ﷺ لجويرية إن هذه الكلمات، مع «ورضا نفسه وزنة عرشه ومداد كلماته»، ثلاث مرات صباحًا، لو وُزنت بما قالت من الفجر إلى الضحى لوزنته.","مسلم ٢٧٢٦"],
-    ["أعوذ بكلمات الله التامّات من شرّ ما خلق","أخبر النبي ﷺ من لدغته عقرب أنه لو قالها حين أمسى لم تضرّه.","مسلم ٢٧٠٩"]]],
-    ["الوضوء والأذان والصلاة",[["الشهادتان بعد الوضوء","من أسبغ الوضوء ثم أتى بالشهادتين فُتحت له أبواب الجنة الثمانية يدخل من أيّها شاء.","مسلم ٢٣٤"],
-    ["اللهم ربّ هذه الدعوة التامّة","من قال الدعاء كاملًا عند سماع النداء، وسأل للنبي ﷺ الوسيلة والفضيلة والمقام المحمود، حلّت له شفاعته يوم القيامة.","البخاري ٦١٤"],
-    ["ربّنا ولك الحمد حمدًا كثيرًا طيّبًا مباركًا فيه","حين قالها رجل بعد الرفع من الركوع رأى النبي ﷺ بضعةً وثلاثين مَلَكًا يتسابقون أيّهم يكتبها أولًا.","البخاري ٧٩٩"],
-    ["السلام علينا وعلى عباد الله الصالحين","إذا قلتها في التشهّد شمل سلامك كل عبد صالح لله في السماء والأرض.","البخاري ٨٣١"],
-    ["التسبيح بعد الصلاة","من سبّح الله وحمده وكبّره بعد كل صلاة ٣٣ مرة لكلٍّ منها، وأتمّ المئة بقول «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»، غُفرت خطاياه وإن كانت مثل زبد البحر.","مسلم ٥٩٧"]]],
-    ["الليل والنوم",[["آية الكرسي","من قرأها كاملة عند الإيواء إلى الفراش لم يزل عليه من الله حافظ ولا يقربه شيطان حتى يصبح.","البخاري ٢٣١١"],
-    ["آخر آيتين من سورة البقرة","من قرأهما في ليلة كفتاه.","البخاري ٥٠٠٩"],
-    ["تسبيح النوم","عند أخذ المضجع، التسبيح ٣٣ مرة والتحميد ٣٣ والتكبير ٣٤ خير من خادم.","البخاري ٥٣٦١"]]],
-    ["المواقف اليومية والدعاء",[["الخروج من المنزل","من قال عند خروجه «بسم الله، توكّلت على الله، لا حول ولا قوة إلا بالله» قيل له هُديت وكُفيت ووُقيت، وتنحّت عنه الشياطين.","أبو داود ٥٠٩٥ · صحّحه الألباني"],
-    ["حمد الله بعد الطعام والشراب","يرضى الله عن العبد يأكل الأكلة فيحمده عليها أو يشرب الشربة فيحمده عليها.","مسلم ٢٧٣٤"],
-    ["دعوة ذي النون","ما دعا مسلم بشيء بقول «لا إله إلا أنت سبحانك إني كنت من الظالمين» إلا استجاب الله له.","الترمذي ٣٥٠٥ · صحّحه الألباني"],
-    ["دعاء المصيبة","من أصابته مصيبة فقال «إنّا لله وإنّا إليه راجعون، اللهم أجرني في مصيبتي وأخلف لي خيرًا منها» أجره الله فيها وأخلف له خيرًا منها.","مسلم ٩١٨"],
-    ["الاستعاذة عند الغضب","أخبر النبي ﷺ عن رجل اشتدّ غضبه أنه لو قال «أعوذ بالله من الشيطان» لذهب عنه ما يجد.","البخاري ٣٢٨٢"],
-    ["كفّارة المجلس","من كثر لغطه في مجلس فقال «سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك» قبل أن يقوم، غُفر له ما كان في مجلسه ذلك.","الترمذي ٣٤٣٣ · صحّحه الألباني"]]],
-    ["فضائل لا تختصّ بوقت",[["الصلاة على النبي ﷺ","من صلّى عليه مرة واحدة صلّى الله عليه عشرًا.","مسلم ٤٠٨"],
-    ["سبحان الله وبحمده","من قالها في يوم مئة مرة حُطّت خطاياه وإن كانت مثل زبد البحر.","البخاري ٦٤٠٥"],
-    ["سبحان الله وبحمده، سبحان الله العظيم","كلمتان حبيبتان إلى الرحمن، خفيفتان على اللسان، ثقيلتان في الميزان.","البخاري ٧٥٦٣"],
-    ["لا حول ولا قوة إلا بالله","كنز من كنوز الجنة.","البخاري ٤٢٠٥"],
-    ["سورة الإخلاص","تعدل ثلث القرآن.","البخاري ٥٠١٣"],
-    ["سبحان الله والحمد لله ولا إله إلا الله والله أكبر","أحبّ الكلام إلى الله، ولا يضرّك بأيّها بدأت.","مسلم ٢١٣٧"]]]];
-  return groups.map(([group,items],i)=>{
-    const entries=items.map(([name,benefit,source])=>{
-      const grade=source.includes(' · ')?source:'صحيح '+source+' · حديث صحيح';
-      const body=sources?'<br>'+grade+'<br>خلاصة الحديث وشروطه — '+benefit:'<br>'+benefit;
-      return '<p><strong>'+name+'</strong>'+body+'</p>';
-    }).join('');
-    return '<details class="benefits-evidence172"'+(!sources&&!i?' open':'')+'><summary>'+group+' · '+ar(items.length)+'</summary>'+entries+'</details>';
-  }).join('');
-}

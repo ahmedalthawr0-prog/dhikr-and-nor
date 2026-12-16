@@ -699,3 +699,11 @@ body .mut,body .nt2,body .nt,body .s{color:var(--mut)}
 #ls .c[data-k][role="button"]{cursor:pointer;touch-action:pan-y}
 #ls .c[data-k][role="button"]:focus-visible{outline:3px solid var(--ok)!important;outline-offset:3px}
 #ls .c[data-k] .r button{min-height:40px}
+
+#ls .virtue174{width:100%;box-sizing:border-box;text-align:start;line-height:1.9;font-size:1rem;color:var(--ink);border-inline-start:3px solid var(--acc);padding:8px 12px;margin:10px 0;background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:8px}
+#ls .virtue174 strong,#ls .zgroup summary{color:var(--acc)}
+#ls .tz .g{width:100%;box-sizing:border-box}
+#ls .zgroup summary{padding:14px 0;font-weight:700;cursor:pointer;text-align:start}
+#ls .zgroup+.zgroup{border-top:1px solid var(--bd)}
+#ls .zgroup .chs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:14px}
+#ls .zgroup .ch{white-space:normal;height:auto;max-width:100%;line-height:1.7;padding:8px 12px}
