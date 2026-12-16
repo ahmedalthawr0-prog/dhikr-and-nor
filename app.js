@@ -83,9 +83,9 @@ document.addEventListener("click",e=>{
 try{document.getElementById("dt").textContent=new Date().toLocaleDateString("ar-SA-u-ca-islamic",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){}
 const RU=[[8,0,1],[10,1,1],[10,2,1],[11,0,10],[11,1,10],[11,2,3],[9,0,1],[15,0,10],[6,4,1]];C.push(...RU.map(([a,b,n])=>({...G[a].i[b],n})));C.push({f:'العفو والعافية والحفظ',n:1,t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي'},{f:'شكر النعمة',n:1,m:'اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ',e:'اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ'},{f:'التهليل',n:10,t:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ'},{f:'الصلاة على النبي ﷺ',n:10,t:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ'});
 Object.assign(SD,{t1:'06:00',t2:'17:00',rm:false});S={...SD,...S};
-const DK='adhkar-days';let DY=[];try{DY=JSON.parse(DhikrStore.getItem(DK)||'[]')}catch(e){}function goalDays(){return DY}function goalRequiredEntries(period){return C.map((x,i)=>({x,k:period+i})).filter(r=>(!r.x.only||r.x.only===period)&&r.x.n!==100)}const fd=x=>[x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');function recordDailyOpen(){/* Days count only on completed morning or evening adhkar. */}function streak(){const s=new Set(goalDays());let n=0,d=new Date();if(!s.has(fd(d)))d.setDate(d.getDate()-1);while(s.has(fd(d))){n++;d.setDate(d.getDate()-1)}return n}
+const DK='adhkar-days';let DY=[];try{DY=JSON.parse(DhikrStore.getItem(DK)||'[]')}catch(e){}function goalDays(){return DY}function goalRequiredEntries(period){return C.map((x,i)=>({x,k:period+i})).filter(r=>(!r.x.only||r.x.only===period)&&r.x.n!==100)}const fd=x=>[x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');function recordDailyOpen(){const day=fd(new Date());if(!DY.includes(day)){DY=[...new Set([...DY,day])].sort().slice(-400);try{DhikrStore.setItem(DK,JSON.stringify(DY))}catch(_){}}}function streak(){const s=new Set(goalDays());let n=0,d=new Date();if(!s.has(fd(d)))d.setDate(d.getDate()-1);while(s.has(fd(d))){n++;d.setDate(d.getDate()-1)}return n}
 const skE=document.createElement('div');skE.className='d';skE.id='sk';document.getElementById('gr').after(skE);
-const _r=render;render=function(){_r();if(tab==='m'||tab==='e'){const es=goalRequiredEntries(tab);const complete=es.length>0&&es.every(r=>(st.c[r.k]||0)>=r.x.n);if(complete){mark(tab);document.getElementById('ls').insertAdjacentHTML('afterbegin',`<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>`)}}const n=streak();skE.textContent=n?'أيام الحماس: '+ar(n):'ابدأ أيام الحماس بإتمام أذكارك اليوم'};
+const _r=render;render=function(){_r();if(tab==='m'||tab==='e'){const es=goalRequiredEntries(tab);const complete=es.length>0&&es.every(r=>(st.c[r.k]||0)>=r.x.n);if(complete){mark(tab);document.getElementById('ls').insertAdjacentHTML('afterbegin',`<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>`)}}const n=streak();skE.textContent=n?'أيام الحماس: '+ar(n):'ابدأ أيام الحماس بفتح التطبيق اليوم'};
 const _vS=viewS;viewS=function(){_vS();const L=document.getElementById('ls'),q=document.querySelector(`[data-s='src:t']`);if(q)q.remove();const hs=L.querySelectorAll('h2');hs[hs.length-1].textContent='عن التطبيق';document.querySelector('.nt2').innerHTML='ذكر ونور: أذكار الصباح والمساء والنوم والصلاة وغيرها، مع مسبحة وتنبيه يومي.<br>الإصدار ١.٧.١';L.insertAdjacentHTML('afterbegin',`<h2>التنبيه اليومي</h2><div class='g'><div class='tg' data-s='rm:t'><span>تفعيل التنبيه</span><i class='${S.rm?'on':''}'></i></div><div class='row'>وقت أذكار الصباح</div><input type='time' id='t1' value='${S.t1}'><div class='row'>وقت أذكار المساء</div><input type='time' id='t2' value='${S.t2}'><p class='nt2'>${RMS||'تظهر التنبيهات عند فتح الموقع وقت التذكير فقط. لا توجد تنبيهات مجدولة في الخلفية بعد إغلاقه؛ ذلك يحتاج إلى خدمة إشعارات مستقلة غير مفعّلة هنا.'}</p></div>`)};
 document.addEventListener('click',e=>{const b=e.target.closest(`[data-s='rm:t']`);if(!b)return;e.stopImmediatePropagation();if(S.rm){S.rm=false;RMS='';sv();render();return}if(typeof Notification==='undefined'){RMS='متصفحك لا يدعم الإشعارات.';render();return}Notification.requestPermission().then(p=>{S.rm=p==='granted';RMS=S.rm?'تم منح إذن الإشعارات. ستصل في وقتها عندما يكون الموقع مفتوحًا؛ لا توجد إشعارات خلفية وهو مغلق.':'لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات الموقع في المتصفح ثم المحاولة مجددًا.';sv();render()}).catch(()=>{RMS='تعذّر طلب الإذن.';render()})},true);document.addEventListener('change',e=>{if(e.target.id==='t1'||e.target.id==='t2'){S[e.target.id]=e.target.value;sv()}});
 function toast(t,tb){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');d.textContent=t;d.onclick=()=>{if(tb){tab=tb;render()}d.remove()};document.body.appendChild(d);setTimeout(()=>{if(d.isConnected)d.remove()},3500)}
@@ -421,7 +421,7 @@ render();
 
 /* نسخة 1.3.5 — توثيق الهدف التلقائي من إنجازات الأيام المحفوظة فقط. */
 function reconcileDhikrStreak(){
-  // Only known completion dates; opening the app never adds a day.
+  // Preserve all valid visit dates locally, regardless of optional adhkar completion.
   const dayPattern=/^\d{4}-\d{2}-\d{2}$/;
   const normalized=[...new Set((Array.isArray(DY)?DY:[]).filter(k=>typeof k==='string'&&dayPattern.test(k)))].sort().slice(-400);
   if(JSON.stringify(normalized)!==JSON.stringify(DY)){
@@ -651,7 +651,7 @@ viewH=function(){
     return '<div class="goal-stage '+state+'" aria-label="هدف '+ar(days)+' يومًا '+(state==='reached'?'مكتمل':state==='current'?'حالي':'قادم')+'"><strong>'+ar(days)+'</strong><span>يوم</span><em>'+status+'</em></div>';
   }).join('');
   const hint=completed===0
-    ?'يُحتسب اليوم عند إتمام أذكار الصباح أو المساء، ولا يلزم إتمام تكرارات المئة الاختيارية.'
+    ?'يُحتسب اليوم تلقائيًا عند فتح التطبيق لأول مرة، مرة واحدة في اليوم.'
     :'أنجزت '+ar(completed)+' يومًا متتاليًا. عند بلوغ '+ar(target)+' يومًا ينتقل هدفك تلقائيًا إلى المرحلة التالية.';
   panel.insertAdjacentHTML('beforeend',
     '<div class="goal-stages"><h3>مراحل الحماس</h3><div class="goal-stage-track">'+items+
@@ -772,7 +772,7 @@ render=function(){
       const hint=goal.querySelector('.goal-stage-hint');
       if(hint){
         const target=nextMs(streak());
-        hint.textContent='الهدف القادم: '+ar(target)+' يومًا. أكمل أذكار الصباح أو المساء لتستمر السلسلة.';
+        hint.textContent='الهدف القادم: '+ar(target)+' يومًا. افتح التطبيق كل يوم لتستمر السلسلة.';
       }
     }
   }
@@ -836,16 +836,12 @@ function enhanceScreen17(){
     if(reset)reset.style.display='none';
   }
   for(const card of document.querySelectorAll('#ls .c[data-k]')){
-    card.setAttribute('role','group');
+    // Tap anywhere on the card to record one repetition. No extra +1 or Undo buttons.
+    card.tabIndex=0;
+    card.setAttribute('role','button');
     const label=(card.querySelector('.f')?.textContent||card.querySelector('.t')?.textContent||'الذكر').slice(0,80).trim();
-    if(!card.querySelector('.dhikr-count-action')){
-      const button=document.createElement('button');
-      button.type='button';
-      button.className='dhikr-count-action';
-      button.textContent='تسجيل الذكر +١';
-      button.setAttribute('aria-label','زيادة عداد '+label+' مرة واحدة');
-      card.append(button);
-    }
+    card.setAttribute('aria-label','اضغط لعدّ الذكر: '+label);
+    card.setAttribute('aria-keyshortcuts','Enter Space');
     const b=card.querySelector('.b');
     if(b){b.setAttribute('aria-live','polite');b.setAttribute('aria-atomic','true')}
   }
@@ -872,7 +868,7 @@ function enhanceScreen17(){
 document.addEventListener('keydown',e=>{
   if(e.key!=='Enter'&&e.key!==' ')return;
   const target=e.target;
-  if(target?.matches('#ls .tile:not(button),#ls [data-go]:not(button),#ls [data-act^="oc:"]:not(button),#ls [data-s].tg:not(button)')){
+  if(target?.matches('#ls .tile:not(button),#ls [data-go]:not(button),#ls [data-act^="oc:"]:not(button),#ls [data-s].tg:not(button),#ls .c[data-k]')){
     e.preventDefault();target.click();
   }
 });
@@ -1259,44 +1255,9 @@ document.addEventListener('click',e=>{
   }else{TZ.n=0;TZ.k=0}
   zv();mclose();viewT();enhanceScreen17();
 },true);
-/* Restore one tap; keep stats and completed-day marker consistent after an undo. */
-function undoCompletedDhikr171(key){
-  if(typeof key!=='string'||!Number.isInteger(st.c[key])||st.c[key]<=0)return false;
-  st.c[key]--;save();
-  if(SG.r>0)SG.r--;
-  const daily=sd();if(daily.r>0)daily.r--;
-  for(const period of ['m','e']){
-    const es=goalRequiredEntries(period);
-    daily[period]=es.length&&es.every(r=>(st.c[r.k]||0)>=r.x.n)?1:0;
-  }
-  ss();
-  if(!daily.m&&!daily.e){
-    const day=fd(new Date());
-    if(DY.includes(day)){DY=DY.filter(d=>d!==day);DhikrStore.setItem(DK,JSON.stringify(DY))}
-  }
-  render();
-  toast('تم التراجع عن آخر تكرار');
-  return true;
-}
-document.addEventListener('click',e=>{
-  const undo=e.target.closest('[data-dhikr-undo171]');
-  if(undo){e.preventDefault();e.stopImmediatePropagation();undoCompletedDhikr171(undo.dataset.dhikrUndo171)}
-},true);
-function addUndo171(){
-  for(const c of document.querySelectorAll('#ls .c[data-k].done')){
-    if(c.querySelector('[data-dhikr-undo171]'))continue;
-    const button=document.createElement('button');
-    button.type='button';button.className='dhikr-undo171';
-    button.dataset.dhikrUndo171=c.dataset.k;
-    button.textContent='↶ تراجع عن آخر تكرار';
-    button.setAttribute('aria-label','التراجع عن آخر تكرار للذكر المكتمل');
-    c.append(button);
-  }
-}
-document.addEventListener('click',e=>{
-  const card=e.target.closest('#ls .c[data-k]');
-  if(card&&!e.target.closest('[data-dhikr-undo171]'))queueMicrotask(addUndo171);
-});
-const renderBeforeUndo171=render;
-render=function(){renderBeforeUndo171();addUndo171()};
+/* 1.7.2: A visit counts once locally on any ordinary opening, not on completion.
+   Keep the previous streak ledger and all personal adhkar progress untouched. */
+const renderBeforeVisit172=render;
+render=function(){recordDailyOpen();renderBeforeVisit172()};
+recordDailyOpen();
 render();
