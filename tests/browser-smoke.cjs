@@ -53,23 +53,24 @@ async function main(){
     assert.equal(phase,'ready','Preview reaches real animated second stage');
     await sleep(2600);
     const ready=await evalJs("({tab,ui:!!document.querySelector('#nv button'),day:DY.includes(fd(new Date())),intro:!!document.querySelector('#zn-intro'),portable:!!document.querySelector('#portableData17')})");
-    assert.ok(ready.ui&&!ready.day&&!ready.intro,'Opening does not count a day before completing adhkar');
+    assert.ok(ready.ui&&ready.day&&!ready.intro,'Opening alone counts a daily visit');
+    const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
+    assert.equal(originalDays,1,'Day is counted only once');
     await evalJs("document.querySelector('[data-t=\"m\"]').click()");
     await sleep(250);
     assert.equal(await evalJs("location.hash"),'#morning');
-    const before=await evalJs("({count:+st.c[document.querySelector('#ls .c[data-k]').dataset.k]||0,btn:!!document.querySelector('#ls .c .dhikr-count-action')})");
-    assert.ok(before.btn,'Card has a real keyboard button');
-    await evalJs("document.querySelector('#ls .c .dhikr-count-action').click()");
+    const before=await evalJs("({count:+st.c[document.querySelector('#ls .c[data-k]').dataset.k]||0,extra:!!document.querySelector('#ls .c .dhikr-count-action'),undo:!!document.querySelector('#ls .c .dhikr-undo171')})");
+    assert.ok(!before.extra&&!before.undo,'Neither unwanted +1 nor Undo button exists');
+    await evalJs("document.querySelector('#ls .c[data-k]').click()");
     const after=await evalJs("+st.c[document.querySelector('#ls .c[data-k]').dataset.k]||0");
-    assert.equal(after,before.count+1,'Keyboard-activatable button counts');
-    assert.equal(await evalJs("DY.includes(fd(new Date()))"),false,'A single tap cannot count the daily goal');
+    assert.equal(after,before.count+1,'Tapping entire adhkar card counts a reading');
+    const keyboard=await evalJs("(()=>{const c=[...document.querySelectorAll('#ls .c[data-k]')].find(x=>+x.dataset.n>1&&(st.c[x.dataset.k]||0)<+x.dataset.n);const old=st.c[c.dataset.k]||0;c.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));return {before:old,after:st.c[c.dataset.k]||0,focus:c.tabIndex}})()");
+    assert.equal(keyboard.after,keyboard.before+1,'Enter counts a card for keyboard users');
+    assert.equal(keyboard.focus,0,'Card is in tab order');
     const completed=await evalJs("(()=>{goalRequiredEntries('m').forEach(r=>st.c[r.k]=r.x.n);save();render();return DY.includes(fd(new Date()))})()");
-    assert.equal(completed,true,'Finishing eligible morning adhkar records a day');
-    assert.ok(await evalJs("!!document.querySelector('#ls .dhikr-undo171')"),'Completed card has undo');
-    await evalJs("document.querySelector('#ls .dhikr-undo171').click()");
-    assert.equal(await evalJs("DY.includes(fd(new Date()))"),false,'Undo removes incorrect completion credit');
-    await evalJs("document.querySelector('#ls .dhikr-count-action').click()");
-    assert.equal(await evalJs("DY.includes(fd(new Date()))"),true,'Completing again restores one day');
+    assert.equal(completed,true,'Finishing adhkar does not invalidate already-earned visit');
+    assert.equal(await evalJs("DY.filter(d=>d===fd(new Date())).length"),1,'Completing adhkar does not duplicate streak date');
+    assert.ok(await evalJs("!document.querySelector('.dhikr-count-action,.dhikr-undo171')"),'No redundant card controls after completion');
     await evalJs("document.querySelector('[data-t=\"o\"]').click()");
     await sleep(180);
     assert.equal(await evalJs("document.querySelector('header .pg').hidden"),true,'No fake other-adhkar progress');
@@ -97,6 +98,10 @@ async function main(){
     assert.equal(await evalJs('TZ.l'),newWord);
     assert.equal(await evalJs('TZ.n'),0);
     await evalJs("(()=>{tab='s';render()})()");
+    const benefits=await evalJs("({section:document.querySelector('.dhikr-benefits172')?.textContent||'',evidence:document.querySelector('.benefits-evidence172')?.textContent||''})");
+    assert.ok(benefits.section.includes('طمأنينة القلب')&&benefits.section.includes('أحب الكلام إلى الله'),'General benefits shown in settings');
+    assert.ok(!benefits.section.includes('صحيح البخاري')&&!benefits.section.includes('سورة الرعد'),'Proof not displayed alongside benefits');
+    assert.ok(benefits.evidence.includes('سورة الرعد')&&benefits.evidence.includes('صحيح البخاري'),'Evidence belongs in source-review details');
     assert.ok(await evalJs("!!document.getElementById('hijriYear171')"),'Hijri year selector exists');
     assert.ok(await evalJs("document.querySelectorAll('button[data-hijri-date]').length>=29"),'Hijri day buttons are present');
     await evalJs("document.querySelector('button[data-hijri-date]').click()");
@@ -160,7 +165,7 @@ async function main(){
     assert.ok(state.href.endsWith('/#home')&&state.origin!==beforeOrigin,'Real browser reload reached a new document');
     assert.equal(state.intro,false,'Normal reload skips introductory delay');
     ws.close();
-    console.log('PASS: real Chrome opens the site, counts one daily open, navigation and back work, backup exports, splash shows only on request.');
+    console.log('PASS: daily visits, tap/keyboard-only card counting, separated benefits and references, backups and app navigation.');
   }finally{child.kill('SIGTERM');server.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;server.close()});
