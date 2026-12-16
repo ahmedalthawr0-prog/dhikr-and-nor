@@ -24,7 +24,7 @@ assert.ok(app.includes('DhikrStore.login(profile.id,!!document.getElementById(')
 assert.ok(profiles.includes("sessionStorage.getItem(ACTIVE)||rawGet(ACTIVE)"),'Persistent login is restored');
 assert.ok(profiles.includes("if(remember)rawSet(ACTIVE,id);else rawRemove(ACTIVE)"),'Remember-me is persisted safely');
 assert.ok(profiles.includes("rawRemove(ACTIVE)}"),'Logout clears the persistent session');
-assert.ok(app.includes('الإصدار ١.٧.٢'),'Product version label is unchanged for users');
+assert.ok(app.includes('الإصدار ١.٧.٤'),'Product version label matches this release');
 assert.ok(!app.includes('versionNotice14'),'Old version-update pill no longer crowds home');
 assert.ok(app.includes('assets/home-banner.svg'),'Home uses the dedicated banner file');
 assert.ok(banner.includes('data:image/jpeg;base64,'),'Banner includes original logo directly');
