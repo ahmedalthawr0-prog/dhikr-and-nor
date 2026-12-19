@@ -99,10 +99,12 @@ async function main(){
     assert.equal(await evalJs('TZ.n'),0);
     await evalJs("(()=>{tab='s';render()})()");
     assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !document.querySelector('.dhikr-benefits172')"));
-    assert.ok(await evalJs("!document.querySelector('#virtueSources174')"));
+    assert.ok(await evalJs("!document.querySelector('#virtueSources174') && !!document.querySelector('#virtueHelp176')"));
     assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('موقنًا')&&el.querySelector('a.source175')?.href==='https://sunnah.com/bukhari:6306')})()"));
     assert.ok(await evalJs(`(()=>{
       const cards=[...document.querySelectorAll('.c[data-k]')];
+      const ten=()=>[...document.querySelectorAll('.c[data-n="10"]')].some(c=>c.querySelector('.virtue174')?.textContent.includes('مائة حسنة')&&c.querySelector('a[href$="#L463-L468"]'));
+      if(!ten())return false;
       const salat=cards.find(c=>c.textContent.includes('الصلاة على النبي'));
       if(!salat||salat.dataset.n!=='1'||cards.length!==cntT('m')[1]||cards.length!==goalRequiredEntries('m').length)return false;
       if(!cards.every(c=>c.querySelector('a.source175')))return false;
@@ -113,6 +115,9 @@ async function main(){
       if(reset.textContent!=='إعادة العدّ')return false;
       tab='e';render();
       if(document.querySelectorAll('.c[data-k]').length!==cntT('e')[1])return false;
+      if(!ten())return false;
+      tab='o';OC=13;render();
+      if(![...document.querySelectorAll('.virtue174')].some(el=>el.textContent.includes('أبلغ في الثناء')&&el.querySelector('a[href$="tirmidhi:2035"]')))return false;
       tab='o';OC=11;render();
       if(!document.querySelector('a[href$="muslim:2710a"]'))return false;
       tab='f';render();return !!document.querySelector('#nv [data-t=f].on');
