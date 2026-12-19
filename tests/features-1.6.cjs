@@ -7,7 +7,7 @@ const goal=js.match(/function goalRequiredEntries\(period\)\{.*?\}(?=const fd=)/
 assert.ok(goal);
 const ctx={C:[{n:1},{n:3},{n:100},{only:'m',n:1},{only:'e',n:1},{only:'legacy-hidden',n:1}]};
 vm.runInNewContext(goal[0],ctx);
-assert.deepEqual(Array.from(vm.runInNewContext("goalRequiredEntries('m')",ctx)).map(x=>x.x.n),[1,3,1]);
+assert.deepEqual(Array.from(vm.runInNewContext("goalRequiredEntries('m')",ctx)).map(x=>x.x.n),[1,3,100,1]);
 assert.ok(js.includes('function mark(x){'),'Reading completion records remain available separately');
 assert.ok(js.includes('recordDailyOpen()'),'Each visit records one date even without reading');
 assert.ok(js.includes('function migrateCompletionDays171()'),'Visit-based old records are migrated without deletion');
@@ -25,7 +25,7 @@ assert.ok(js.includes("route==='wardi'?'wird'"),'Mis-typed link alias handled');
 assert.ok(js.includes("entriesBeforeGlobalSearch171"),'Morning and evening searchable');
 assert.ok(!js.includes('function undoCompletedDhikr171'),'Extra undo feature removed');
 assert.ok(!js.includes('dhikr-undo171'),'No completed-card undo injected');
-assert.ok(js.includes("data-tasbih-change171"),'Confirm change to another tasbih in-app');
+assert.ok(!js.includes('data-tasbih-change171')&&js.includes('data-tasbih-reset171'));
 assert.ok(js.includes("data-act=\"wremove:"),'Confirm Wird deletion in-app');
 assert.ok(js.includes("function parseLocalBackup171"),'Import validation before writes');
 assert.ok(js.includes("function applyLocalBackup171"),'Restore with rollback');
@@ -36,8 +36,8 @@ assert.ok(js.includes('data-hijri-date'), 'Keyboard and screen reader accessible
 assert.ok(js.includes('hijriOccasion171'), 'Eids, Arafah, Ramadan, Ashura, white days');
 assert.ok(js.includes("العدد '+ar(x.n)+' هنا هدف تحفيزي"),'Pre-existing voluntary count notes remain unchanged');
 assert.ok(js.includes('فوائد الأذكار'),'Benefits section exists in settings');
-assert.ok(js.includes('benefits-evidence172'),'Proof belongs only under source review');
-assert.ok(js.includes('صحيح مسلم، رقم ٢١٣٧'),'Specific sourced examples appear in review');
+assert.ok(js.includes('sourceLink175')&&!js.includes('virtueSources174'));
+assert.ok(js.includes('b6313 m2710a'));
 assert.ok(!js.includes('يُحتسب اليوم عند إتمام أذكار الصباح أو المساء'),'Old completion-based description removed');
 assert.ok(js.includes("مختارات من أذكار النوم"),'Corrected selected-sleep heading');
 assert.ok(js.includes('هذه مختارات من الأذكار'),'Lists are selections');

@@ -93,14 +93,30 @@ async function main(){
     await evalJs("document.getElementById('bg').click()");
     assert.equal(await evalJs('TZ.n'),1,'Tasbih count is incremented');
     const newWord=await evalJs("(()=>{const i=ZL.findIndex(x=>x!==TZ.l);document.querySelector('[data-z=\"l:'+i+'\"]').click();return ZL[i]})()");
-    assert.ok(await evalJs("!!document.querySelector('[data-tasbih-change171]')"),'Changing tasbih with count requires in-app confirmation');
-    await evalJs("document.querySelector('[data-tasbih-change171]').click()");
+    assert.ok(await evalJs("!document.querySelector('[data-tasbih-change171]')"));
+
     assert.equal(await evalJs('TZ.l'),newWord);
     assert.equal(await evalJs('TZ.n'),0);
     await evalJs("(()=>{tab='s';render()})()");
     assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !document.querySelector('.dhikr-benefits172')"));
-    assert.ok(await evalJs("document.querySelector('#virtueSources174').textContent.includes('صحيح البخاري ٦٣٠٦')"));
+    assert.ok(await evalJs("!document.querySelector('#virtueSources174')"));
     assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('موقنًا')&&!el.textContent.includes('البخاري'))})()"));
+    assert.ok(await evalJs(`(()=>{
+      const cards=[...document.querySelectorAll('.c[data-k]')];
+      const salat=cards.find(c=>c.textContent.includes('الصلاة على النبي'));
+      if(!salat||salat.dataset.n!=='1'||cards.length!==cntT('m')[1]||cards.length!==goalRequiredEntries('m').length)return false;
+      if(!cards.every(c=>c.querySelector('a.source175')))return false;
+      const link=cards[0].querySelector('a.source175'),before=JSON.stringify(st.c);
+      link.addEventListener('click',e=>e.preventDefault(),{once:true});link.click();
+      if(before!==JSON.stringify(st.c))return false;
+      const reset=document.getElementById('rst');reset.click();reset.click();
+      if(reset.textContent!=='إعادة العدّ')return false;
+      tab='e';render();
+      if(document.querySelectorAll('.c[data-k]').length!==cntT('e')[1])return false;
+      tab='o';OC=11;render();
+      if(!document.querySelector('a[href$="muslim:2710a"]'))return false;
+      tab='f';render();return !!document.querySelector('#nv [data-t=f].on');
+    })()`),'Card references, totals, reset, sleep conditions and favorites');
     assert.ok(await evalJs("(()=>{tab='t';render();return document.querySelectorAll('.zgroup .ch').length===14&&!document.querySelector('[data-z^=g]')})()"));
     await evalJs("(()=>{tab='s';render();document.querySelector('[data-s^=showVirtues]').click()})()");
     assert.ok(await evalJs("!S.showVirtues"));

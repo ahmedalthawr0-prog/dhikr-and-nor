@@ -31,6 +31,6 @@ assert.equal(vm.runInNewContext('streak()',ctx),3);
 assert.equal(nextMs(vm.runInNewContext('streak()',ctx)),7);
 assert.equal(stored.length,3);
 assert.ok(script.includes('const renderBeforeVisit172=render;'),'A regular app render also checks the calendar day');
-assert.ok(script.includes('recordDailyOpen();\nrender();'),'Visit recorded without completing adhkar');
+assert.ok(script.includes('if(!document.hidden)recordDailyOpen();')&&script.includes('if(fresh)showVisit175();'),'Visit recorded without completing adhkar');
 assert.ok(!script.includes('function undoCompletedDhikr171'),'Extra undo control is removed');
 console.log('PASS: visit streak, calendar-day deduplication, separate reading counters and automatic goals.');

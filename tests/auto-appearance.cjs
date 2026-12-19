@@ -36,8 +36,8 @@ function check(hour,mode,systemDark){
 }
 assert.equal(check(5,'auto',false).theme,'dark');
 assert.equal(check(6,'auto',true).theme,'light');
-assert.equal(check(17,'auto',true).theme,'light');
-assert.equal(check(18,'auto',false).theme,'dark');
+assert.equal(check(16,'auto',true).theme,'light');
+assert.equal(check(17,'auto',false).theme,'dark');
 assert.equal(check(21,'system',false).theme,'light');
 assert.equal(check(9,'system',true).theme,'dark');
 assert.equal(check(9,'dark',false).theme,'dark');
