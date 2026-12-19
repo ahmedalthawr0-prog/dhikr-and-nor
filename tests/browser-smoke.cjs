@@ -100,7 +100,7 @@ async function main(){
     await evalJs("(()=>{tab='s';render()})()");
     assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !document.querySelector('.dhikr-benefits172')"));
     assert.ok(await evalJs("!document.querySelector('#virtueSources174')"));
-    assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('موقنًا')&&!el.textContent.includes('البخاري'))})()"));
+    assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('موقنًا')&&el.querySelector('a.source175')?.href==='https://sunnah.com/bukhari:6306')})()"));
     assert.ok(await evalJs(`(()=>{
       const cards=[...document.querySelectorAll('.c[data-k]')];
       const salat=cards.find(c=>c.textContent.includes('الصلاة على النبي'));
