@@ -1,4 +1,4 @@
-/* 1.7.7 — native opening on every launch, artwork in preview. */
+/* 1.7.8 — native opening on every launch, artwork in preview. */
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const splash=fs.readFileSync('splash.js','utf8');
@@ -13,9 +13,9 @@ for(const [file,size] of [['icons/icon-192.png',192],['icons/icon-512.png',512],
   assert.equal(bytes.readUInt32BE(20),size,'Height '+file);
 }
 assert.equal(manifest.icons[0].src,'icons/icon-192.png');
-assert.ok(index.includes('splash.js?v=1.7.7'));
-assert.ok(index.includes('style.css?v=1.7.7'));
-assert.ok(sw.includes('dhikr-wa-nur-v1.7.7'));
+assert.ok(index.includes('splash.js?v=1.7.8'));
+assert.ok(index.includes('style.css?v=1.7.8'));
+assert.ok(sw.includes('dhikr-wa-nur-v1.7.8'));
 assert.ok(sw.includes('assets/launch-dawn-hq.webp'),'Full-res artwork cached offline');
 assert.ok(css.includes('#zn-intro .zn-intro-ready'),'Native ready screen');
 assert.ok(css.includes('.zn-ready-track span'),'Animated loading indicator');
@@ -61,7 +61,9 @@ first.timers.find(x=>x.ms===0).fn();
 assert.equal(first.intro.dataset.phase,'ready');
 first.now(4200);first.intervals[0]();
 assert.ok(first.timers.some(x=>x.ms===200),'Fade out is short');
-first.clicked();
+assert.equal(first.clicked,null,'Opening screen has no manual skip action');
+assert.ok(!first.intro.innerHTML.includes('<button'),'Normal opening has no skip button');
+assert.ok(!renderPreview('?intro=1').intro.innerHTML.includes('<button'),'Preview also has no skip button');
 assert.equal(renderPreview('').inserted.dataset.phase,'ready','Routine reload shows native loading bar');
 assert.ok(renderPreview('?intro=1').inserted,'Explicit preview must still show all phases');
 console.log('PASS: icon dimensions, image cache, native animated screen, first-open behavior and preview.');

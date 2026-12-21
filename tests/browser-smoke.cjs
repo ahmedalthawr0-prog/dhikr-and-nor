@@ -51,9 +51,11 @@ async function main(){
       if(phase==='ready')break;
     }
     assert.equal(phase,'ready','Preview reaches real animated second stage');
+    assert.ok(await evalJs("!document.querySelector('#zn-intro button')"),'No skip button on preview');
     await sleep(2600);
     const ready=await evalJs("({tab,ui:!!document.querySelector('#nv button'),day:DY.includes(fd(new Date())),intro:!!document.querySelector('#zn-intro'),portable:!!document.querySelector('#portableData17')})");
     assert.ok(ready.ui&&ready.day&&!ready.intro,'Opening alone counts a daily visit');
+    assert.ok(await evalJs(`(()=>{const days=[...document.querySelectorAll('.wkr [data-date]')];return days.length===7&&new Date(days[0].dataset.date+'T12:00:00').getDay()===6&&new Date(days[6].dataset.date+'T12:00:00').getDay()===5&&days.find(d=>d.classList.contains('td'))?.dataset.date===fd(new Date())&&getComputedStyle(days[0].parentNode).direction==='rtl'})()`),'Home displays Saturday to Friday, with today highlighted');
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
     assert.equal(originalDays,1,'Day is counted only once');
     await evalJs("document.querySelector('[data-t=\"m\"]').click()");
@@ -188,6 +190,7 @@ async function main(){
     console.log('RELOAD STATE',JSON.stringify(state));
     assert.ok(state.href.endsWith('/#home')&&state.origin!==beforeOrigin,'Real browser reload reached a new document');
     assert.ok(state.intro&&state.bar,'Normal reload has the native loading bar');
+    assert.ok(await evalJs("!document.querySelector('#zn-intro button')"),'Normal opening has no skip button');
     await sleep(2200);
     assert.ok(await evalJs("!document.getElementById('zn-intro')&&!!document.querySelector('.visit175')"));
     await evalJs("document.querySelector('.visit175').click()");

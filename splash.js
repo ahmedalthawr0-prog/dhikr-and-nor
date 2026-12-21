@@ -17,8 +17,7 @@
         '<p>جارٍ التحضير…</p>',
         '<div class="zn-ready-track" role="progressbar" aria-label="فتح التطبيق"><span></span></div>',
       '</div>',
-    '</section>',
-    '<button class="zn-intro-skip" type="button" aria-label="تخطي المقدمة">تخطي</button>'
+    '</section>'
   ].join('');
   document.body.prepend(intro);
   const started=performance.now(),ids=[];
@@ -31,7 +30,6 @@
     intro.classList.add('zn-intro-exit');
     setTimeout(()=>intro.remove(),reduce?50:200);
   }
-  intro.querySelector('.zn-intro-skip')?.addEventListener('click',remove);
   ids.push(setTimeout(()=>{if(!finished)intro.dataset.phase='ready'},times.swap));
   const appReady=()=>!!(document.querySelector('#nv button')&&document.querySelector('#ls')?.children.length);
   const watch=setInterval(()=>{
