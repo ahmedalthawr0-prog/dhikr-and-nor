@@ -234,7 +234,7 @@ async function main(){
     assert.ok(await evalJs("document.querySelector('#ls .c .t').dir==='rtl'&&document.querySelector('#ls .c .t').lang==='ar'&&document.querySelector('#ls .c .f').textContent==='Ayat al-Kursi'&&document.querySelector('#ls .c [data-cp]').textContent==='Copy'"),'English titles and controls with Arabic RTL recitation');
     assert.ok(await evalJs("Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('Paradise')&&el.querySelector('a.source175'))"),'English virtue and original source link visible');
     await evalJs("document.querySelector('#nv [data-t=o]').click()");
-    assert.ok(await evalJs("G.every(g=>DhikrLocale.english(g.g)!==g.g)"),'Every existing category has an English title');
+    assert.deepEqual(await evalJs("G.filter(g=>DhikrLocale.english(g.g)===g.g).map(g=>g.g)"),[],'Every existing category has an English title');
     await evalJs("(()=>{let q=document.getElementById('qs');q.value='Ayyub';q.dispatchEvent(new Event('input',{bubbles:true}))})()");
     assert.ok(await evalJs("Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')"),'English search returns the corrected card');
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-ui-language=ar]').click()");

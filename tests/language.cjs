@@ -5,6 +5,7 @@ const ctx={localStorage:{getItem:k=>'en',setItem(){}},document:{documentElement:
 const locale=vm.runInNewContext(src+'\nDhikrLocale',ctx);
 assert.equal(locale.lang,'en');
 assert.equal(locale.t('الإعدادات'),'Settings');
+assert.equal(locale.t(' · كنز من كنوز الجنة.'),'· A treasure from the treasures of Paradise.');
 assert.equal(locale.t('المصحف 21:83 ↗'),'Quran 21:83 ↗');
 assert.equal(locale.t('مسلم 2716a ↗'),'Muslim 2716a ↗');
 assert.equal(locale.t('١ من ٣'),'1 of 3');

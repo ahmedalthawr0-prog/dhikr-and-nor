@@ -16,6 +16,8 @@ const DhikrLocale=(()=>{
     const raw=String(value??''),s=normal(raw),n=digits(s);
     if(!s)return raw;
     if(words.has(s))return words.get(s);
+    // Virtue labels and the explanation are separate text nodes, joined by a bullet.
+    if(raw.trim().startsWith('· ')){const rest=raw.trim().slice(2),translated=english(rest);if(translated!==rest)return '· '+translated;}
     let m;
     if((m=n.match(/^(مسلم|البخاري|الترمذي|أبو داود|ابن ماجه|حصن المسلم|الأدب المفرد|المصحف) (\S+)(\s*↗)?$/)))return books[m[1]]+' '+m[2]+(m[3]?' ↗':'');
     if((m=n.match(/^(\d+) (?:ذكر|ذكران|أذكار|ذكرا)$/)))return m[1]+(m[1]==='1'?' dhikr':' adhkar');
