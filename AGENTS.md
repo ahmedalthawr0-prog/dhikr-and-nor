@@ -37,6 +37,6 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current working release: 1.2.0 (background, PWA, reminder and privacy adjustments).
+Current public release: 1.0.0 (first official release, retaining all features from previous development builds). Asset/cache revision: 1.0.0-official.
 - Morning/evening list: at most 30 famous adhkar per tab (current: 30 morning, 29 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.

@@ -1,4 +1,4 @@
-/* 1.7.8: local-account UX and branded home banner regression checks. */
+/* 1.0.0: local-account UX and branded home banner regression checks. */
 'use strict';
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
@@ -24,12 +24,12 @@ assert.ok(app.includes('DhikrStore.login(profile.id,!!document.getElementById(')
 assert.ok(profiles.includes("sessionStorage.getItem(ACTIVE)||rawGet(ACTIVE)"),'Persistent login is restored');
 assert.ok(profiles.includes("if(remember)rawSet(ACTIVE,id);else rawRemove(ACTIVE)"),'Remember-me is persisted safely');
 assert.ok(profiles.includes("rawRemove(ACTIVE)}"),'Logout clears the persistent session');
-assert.ok(app.includes('الإصدار ١.٧.٨'),'Product version label matches this release');
+assert.ok(app.includes('الإصدار ١.٠.٠'),'Product version label matches this release');
 assert.ok(!app.includes('versionNotice14'),'Old version-update pill no longer crowds home');
 assert.ok(app.includes('assets/home-banner.svg'),'Home uses the dedicated banner file');
 assert.ok(banner.includes('data:image/jpeg;base64,'),'Banner includes original logo directly');
 assert.ok(banner.includes('وردٌ من الذكر، ونورٌ للقلب'),'Banner has the chosen brand tagline');
-assert.ok(index.includes('style.css?v=1.7.8'),'Site busts stylesheet cache');
+assert.ok(index.includes('style.css?v=1.0.0-official'),'Site busts stylesheet cache');
 assert.ok(worker.includes('assets/home-banner.svg'),'Home banner is available offline');
 
 /* Behavioral regression: live password errors and correct state changes. */
