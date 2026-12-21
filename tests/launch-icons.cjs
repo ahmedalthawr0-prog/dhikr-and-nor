@@ -1,4 +1,4 @@
-/* 1.0.0 — native opening on every launch, artwork in preview. */
+/* 1.0.1 — native opening on every launch, artwork in preview. */
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const splash=fs.readFileSync('splash.js','utf8');
@@ -13,9 +13,9 @@ for(const [file,size] of [['icons/icon-192.png',192],['icons/icon-512.png',512],
   assert.equal(bytes.readUInt32BE(20),size,'Height '+file);
 }
 assert.equal(manifest.icons[0].src,'icons/icon-192.png');
-assert.ok(index.includes('splash.js?v=1.0.0-official'));
-assert.ok(index.includes('style.css?v=1.0.0-official'));
-assert.ok(sw.includes('dhikr-wa-nur-v1.0.0-official'));
+assert.ok(index.includes('splash.js?v=1.0.1-official'));
+assert.ok(index.includes('style.css?v=1.0.1-official'));
+assert.ok(sw.includes('dhikr-wa-nur-v1.0.1-official'));
 assert.ok(sw.includes('assets/launch-dawn-hq.webp'),'Full-res artwork cached offline');
 assert.ok(css.includes('#zn-intro .zn-intro-ready'),'Native ready screen');
 assert.ok(css.includes('.zn-ready-track span'),'Animated loading indicator');

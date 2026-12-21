@@ -56,6 +56,7 @@ async function main(){
     const ready=await evalJs("({tab,ui:!!document.querySelector('#nv button'),day:DY.includes(fd(new Date())),intro:!!document.querySelector('#zn-intro'),portable:!!document.querySelector('#portableData17')})");
     assert.ok(ready.ui&&ready.day&&!ready.intro,'Opening alone counts a daily visit');
     assert.ok(await evalJs(`(()=>{const days=[...document.querySelectorAll('.wkr [data-date]')];return days.length===7&&new Date(days[0].dataset.date+'T12:00:00').getDay()===6&&new Date(days[6].dataset.date+'T12:00:00').getDay()===5&&days.find(d=>d.classList.contains('td'))?.dataset.date===fd(new Date())&&getComputedStyle(days[0].parentNode).direction==='rtl'})()`),'Home displays Saturday to Friday, with today highlighted');
+    assert.ok(await evalJs("S.showVirtues===true"),'Virtues and references are visible by default');
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
     assert.equal(originalDays,1,'Day is counted only once');
     await evalJs("document.querySelector('[data-t=\"m\"]').click()");
@@ -102,7 +103,7 @@ async function main(){
     await evalJs("(()=>{tab='s';render()})()");
     assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !document.querySelector('.dhikr-benefits172')"));
     assert.ok(await evalJs("!document.querySelector('#virtueSources174') && !!document.querySelector('#virtueHelp176')"));
-    assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('موقنًا')&&el.querySelector('a.source175')?.href==='https://sunnah.com/bukhari:6306')})()"));
+    assert.ok(await evalJs("(()=>{tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('موقنًا')&&el.querySelector('a.source175')?.href==='https://sunnah.com/bukhari:6306')})()"));
     assert.ok(await evalJs(`(()=>{
       const cards=[...document.querySelectorAll('.c[data-k]')];
       const ten=()=>[...document.querySelectorAll('.c[data-n="10"]')].some(c=>c.querySelector('.virtue174')?.textContent.includes('مائة حسنة')&&c.querySelector('a[href$="#L463-L468"]'));
@@ -209,6 +210,36 @@ async function main(){
       }
       return total===59;
     })()`),'Contrast, 59 sourced additions and count notes');
+    const audit=await evalJs(`(()=>{
+      const fixes=[['الاستعاذة من شرّ الأعمال','https://sunnah.com/muslim:2716a'],['التوكّل والاستعاذة من الضلال','https://sunnah.com/muslim:2717'],['دعاء أيوب','https://quran.com/21/83']];
+      return {sections:G.length, cards:G.reduce((sum,g)=>sum+g.i.length,0), ok:fixes.every(([title,url])=>{
+        const gi=G.findIndex(g=>g.i.some(x=>x.f===title));if(gi<0)return false;tab='o';OC=gi;render();
+        const card=[...document.querySelectorAll('#ls .c')].find(c=>c.querySelector('.f').textContent===title);
+        return card?.querySelector('a.source175')?.href===url&&(title!=='دعاء أيوب'||(!card.querySelector('.t').textContent.includes('وَأَيُّوبَ')&&card.querySelector('.t').textContent.startsWith('أَنِّى')));
+      })};
+    })()`);
+    console.log('AUDITED COLLECTION',JSON.stringify(audit));
+    assert.ok(audit.ok,'Two corrected hadith references and direct supplication of Ayyub');
+    assert.equal(audit.sections,23,'Category count preserved');
+    assert.equal(audit.cards,142,'Card count preserved');
+    const arText=await evalJs("(()=>{tab='m';render();return document.querySelector('#ls .c .t').textContent})()");
+    const oldData=await evalJs("DhikrStore.getItem('adhkar-v1')");
+    await evalJs("(()=>{S.showVirtues=true;sv();tab='s';pushAppRoute17();render();document.querySelector('[data-ui-language=en]').click()})()");
+    await sleep(2350);
+    assert.ok(await evalJs("document.documentElement.lang==='en'&&document.documentElement.dir==='ltr'&&document.querySelector('#nv [data-t=s]').textContent.trim()==='Settings'"),'English interface is saved and LTR after reload');
+    assert.ok(await evalJs("document.querySelector('#languageSettings101 h2')===null&&document.querySelector('[data-ui-language=en]').getAttribute('aria-pressed')==='true'&&document.querySelector('[data-s=\\\"showVirtues:t\\\"]').textContent.includes('Show dhikr virtues')"),'English settings and default benefits toggle');
+    assert.equal(await evalJs("DhikrStore.getItem('adhkar-v1')"),oldData,'Language switch preserves progress');
+    await evalJs("document.querySelector('#nv [data-t=m]').click()");
+    assert.equal(await evalJs("document.querySelector('#ls .c .t').textContent"),arText,'Arabic recitation unchanged in English');
+    assert.ok(await evalJs("document.querySelector('#ls .c .t').dir==='rtl'&&document.querySelector('#ls .c .t').lang==='ar'&&document.querySelector('#ls .c .f').textContent==='Ayat al-Kursi'&&document.querySelector('#ls .c [data-cp]').textContent==='Copy'"),'English titles and controls with Arabic RTL recitation');
+    assert.ok(await evalJs("Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('Paradise')&&el.querySelector('a.source175'))"),'English virtue and original source link visible');
+    await evalJs("document.querySelector('#nv [data-t=o]').click()");
+    assert.ok(await evalJs("G.every(g=>DhikrLocale.english(g.g)!==g.g)"),'Every existing category has an English title');
+    await evalJs("(()=>{let q=document.getElementById('qs');q.value='Ayyub';q.dispatchEvent(new Event('input',{bubbles:true}))})()");
+    assert.ok(await evalJs("Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')"),'English search returns the corrected card');
+    await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-ui-language=ar]').click()");
+    await sleep(2300);
+    assert.ok(await evalJs("document.documentElement.lang==='ar'&&document.documentElement.dir==='rtl'&&document.querySelector('#nv [data-t=s]').textContent.trim()==='الإعدادات'"),'Can return to Arabic without changing content');
     ws.close();
     console.log('PASS: daily visits, tap/keyboard-only card counting, separated benefits and references, backups and app navigation.');
   }finally{child.kill('SIGTERM');server.close()}

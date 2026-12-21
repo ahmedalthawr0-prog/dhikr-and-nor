@@ -9,12 +9,13 @@ Instructions for any AI tool or developer (Claude, ChatGPT/Codex, Copilot, Curso
 - Always pull the latest `main` before editing. Keep commits small (one concern each).
 
 ## What this is
-A static Arabic (RTL) adhkar app. Plain HTML + CSS + JS. No framework, no build step, no dependencies, no backend, no analytics/cookies. Only external request: Google Fonts (Amiri, Noto Naskh Arabic).
+A static bilingual (Arabic RTL / English LTR) adhkar app. Plain HTML + CSS + JS. No framework, no build step, no dependencies, no backend, no analytics/cookies. Only external request: Google Fonts (Amiri, Noto Naskh Arabic).
 
 ## Files
 - `index.html` – page skeleton (header, main, nav) and script/style tags.
 - `style.css` – all styles (glass design, themes, splash, home, stats). Image variables `--hday --hnight --hui --hlogo` point to `assets/`. The only selectable photo backgrounds are `assets/interface-valley.jpg` (day) and `assets/evening-desert.jpg` (night); auto mode switches using the device local clock (06:00–17:59 day, 18:00–05:59 night).
 - `app.js` – all app logic and data (see `docs/ARCHITECTURE.md`).
+- `language.js` – local interface translations, bilingual search labels, language preference, and RTL protection for Arabic recitations.
 - `splash.js` – animated logo intro (logo only, mandatory, no settings). Must load first.
 - `sw.js` + `pwa.js` + `manifest.webmanifest` + `icons/` – offline/installable PWA. Bump `CACHE` in `sw.js` on every release; add any new file to `CORE` in `sw.js` and to the `cp` line in `.github/workflows/pages.yml`.
 - `privacy.html`, `terms.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.json`, `tools/set-domain.py` – official-site files. Change the public address only with `python3 tools/set-domain.py <https-url>`. Placeholders `[ضع بريد التواصل هنا]` must be filled by the owner.
@@ -25,7 +26,7 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 
 ## Content rules (owner decisions — do not undo)
 - Arabic text with full tashkeel. Quran verses must match the Uthmani text exactly.
-- NO English translation, NO "benefits/فوائد" notes, NO source/narrator names on cards, NO "check with the Mushaf" notes.
+- The interface may be English or Arabic; Quran and dhikr recitations always remain Arabic. Established benefits and direct source links are enabled by default, with a user-controlled visibility setting.
 - Do not add or delete adhkar unless asked. Morning-only / evening-only items use `only:'m'|'e'`. Tasbih (100) and istighfar (100) stay last in the morning/evening list.
 - Do not add tracking, ads, accounts, or network calls.
 
@@ -37,6 +38,6 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current public release: 1.0.0 (first official release, retaining all features from previous development builds). Asset/cache revision: 1.0.0-official.
+Current public release: 1.0.1 (first official release, audit corrections and English UI). Asset/cache revision: 1.0.1-official.
 - Morning/evening list: at most 30 famous adhkar per tab (current: 30 morning, 29 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.

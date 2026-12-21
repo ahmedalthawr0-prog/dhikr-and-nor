@@ -734,3 +734,16 @@ body[data-active-tab=f] #nv button{padding-inline:1px;font-size:clamp(10px,2.9vw
 @keyframes welcome177{0%,100%{opacity:0;transform:translateY(25px) scale(.93)}10%{opacity:1;transform:translateY(-4px) scale(1.02)}16%,88%{opacity:1;transform:none}}
 @keyframes spark177{50%{transform:rotate(90deg) scale(1.1);box-shadow:0 0 0 7px #ffdf9330,0 0 18px #ffdf9350}}
 @media(prefers-reduced-motion:reduce){.visit175,.star177,#zn-intro .zn-ready-track span{animation:none!important}}
+
+/* English UI; the recitation keeps its selected Arabic font and RTL direction. */
+html[lang="en"] body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+html[lang="en"] :is(.t,[data-dhikr-text],[data-z^="l:"]){direction:rtl;font-family:var(--dhikr-font,"Amiri","Noto Naskh Arabic",serif)!important;unicode-bidi:isolate}
+html[lang="en"] #nv button{font-size:clamp(10px,2.7vw,13px)}
+html[lang="en"] .virtue174{line-height:1.55;text-align:start}
+html[lang="en"] .sources175{flex-wrap:wrap}
+html[lang="en"] .wkr span{font-size:11px}
+html[lang="en"] .goal-stage-track{gap:4px}
+#languageSettings101 .ch{min-height:44px;min-width:100px}
+
+.header-meta101{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%}
+#quickLocale101{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;min-height:40px;padding:5px 10px;background:var(--card);border:1px solid var(--bd);color:var(--ink);font:500 13px/1.4 system-ui,sans-serif;border-radius:20px;}
