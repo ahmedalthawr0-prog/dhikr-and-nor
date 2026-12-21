@@ -719,3 +719,25 @@ body[data-active-tab=f] #nv button{padding-inline:1px;font-size:clamp(10px,2.9vw
 .visit175{position:fixed;z-index:1400;bottom:calc(94px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;max-width:92vw;width:max-content;padding:12px 19px;border-radius:28px;border:1px solid #e3c183;background:#075641;color:white;font:700 16px/1.6 system-ui;box-shadow:0 8px 26px #00292238;animation:visit175 3.8s both}
 @keyframes visit175{0%,100%{opacity:0;transform:translateY(12px)}10%,88%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.visit175{animation:none}}
+
+/* Notes inherit the card palette even when the page theme is light. */
+#ls .c .dhikr-source-note{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-size:1rem;line-height:2}
+:root[data-card-style="royal"] #ls .c .dhikr-source-note{color:#fff7df;background:#063c35;border-inline-start-color:#f7d891}
+:root[data-card-style="royal"] #ls .c .fav-action{color:#ffe59f;background:#073f38;border-color:#e4c47f}
+:root[data-card-style="royal"] #ls .c .fav-action[aria-pressed=true],:root[data-card-style="royal"] #ls .c.done .b{color:#073931;background:#ffe4a3}
+:root[data-card-style="royal"] #qs{background:#0b453e;color:#fff8e4;border:1px solid #d5b571}
+:root[data-card-style="royal"] #qs::placeholder{color:#e2eee6;opacity:1}
+#portableData17{padding:14px;text-align:center}
+#portableData17 h3{margin:0 0 12px}
+#portableData17 .chs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#portableData17 .ch{flex:1;min-height:48px}
+#portableData17 p:empty{display:none}
+#zn-intro .zn-ready-track{direction:ltr}
+#zn-intro .zn-ready-track span{width:100%;transform-origin:right;animation:goldFill177 1.48s cubic-bezier(.27,.65,.31,.99) both}
+@keyframes goldFill177{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+.visit175{display:flex;gap:17px;align-items:center;text-align:start;padding:13px 20px;background:linear-gradient(115deg,#073f38,#086b57);border-radius:22px;box-shadow:0 7px 28px #032f2960;animation:welcome177 3.8s both}
+.visit175 small{display:block;color:#ffedc5;font-size:14px}
+.star177{display:grid;place-items:center;border:1px solid #ffde93;border-radius:50%;width:43px;height:43px;background:#ffedc51a;color:#ffe098;font-size:26px;animation:spark177 1.55s ease-in-out 2}
+@keyframes welcome177{0%,100%{opacity:0;transform:translateY(25px) scale(.93)}10%{opacity:1;transform:translateY(-4px) scale(1.02)}16%,88%{opacity:1;transform:none}}
+@keyframes spark177{50%{transform:rotate(90deg) scale(1.1);box-shadow:0 0 0 7px #ffdf9330,0 0 18px #ffdf9350}}
+@media(prefers-reduced-motion:reduce){.visit175,.star177,#zn-intro .zn-ready-track span{animation:none!important}}

@@ -1,17 +1,11 @@
-/* ذكر ونور — افتتاح اختياري مرة واحدة، دون مضاعفة شريط الهاتف أو التأخير المتكرر. */
+/* Show the native progress screen on each open. Keep the artwork preview explicit. */
 (function(){
   'use strict';
   const force=new URLSearchParams(location.search).has('intro');
-  const flag='dhikr-intro-shown-1.7';
-  try{
-    if(!force&&localStorage.getItem(flag)==='1')return;
-    // Explicit previews count as having seen the intro too; the next normal visit is instant.
-    localStorage.setItem(flag,'1');
-  }catch(_){}
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
-  const times=reduce?{swap:130,end:390}:{swap:2150,end:4000};
+  const times=reduce?{swap:130,end:390}:force?{swap:2150,end:4000}:{swap:0,end:1550};
   const intro=document.createElement('div');
-  intro.id='zn-intro';intro.dataset.phase='brand';
+  intro.id='zn-intro';intro.dataset.phase=force?'brand':'ready';
   intro.setAttribute('aria-label','افتتاح تطبيق ذكر ونور');
   intro.innerHTML=[
     '<section class="zn-intro-panel zn-intro-brand" aria-label="ذكر ونور عند الفجر">',
@@ -20,7 +14,7 @@
     '<section class="zn-intro-panel zn-intro-ready" aria-label="جاري فتح التطبيق">',
       '<div class="zn-ready-native">',
         '<img src="icons/icon-512.png?v=1.7.2" alt="شعار ذكر ونور" class="zn-ready-logo">',
-        '<p>جاري التحضير...</p>',
+        '<p>جارٍ التحضير…</p>',
         '<div class="zn-ready-track" role="progressbar" aria-label="فتح التطبيق"><span></span></div>',
       '</div>',
     '</section>',

@@ -135,6 +135,7 @@ async function main(){
     assert.equal(await evalJs('hijriCalendarOffset'),0,'Today returns to current month');
     await evalJs("document.querySelector('[data-t=\"s\"]').click()");
     assert.equal(await evalJs("!!document.querySelector('#portableData17')"),true,'Local backup transfer visible in settings');
+    assert.ok(await evalJs("document.querySelector('#portableData17').parentElement.querySelectorAll('button').length===2"));
     const transfer=await evalJs("({size:makeTransferFile17().size,name:makeTransferFile17().name})");
     assert.ok(transfer.size>30&&transfer.name.endsWith('.json'),'Real backup file can be generated');
     const integrity=await evalJs("(async()=>{const text=await makeTransferFile17().text();const obj=parseLocalBackup171(text);let corrupt=false;try{parseLocalBackup171('{broken-json')}catch(_){corrupt=true}const a=DhikrStore.getItem('adhkar-v1');applyLocalBackup171(obj);return {corrupt,unchanged:a===DhikrStore.getItem('adhkar-v1'),size:text.length}})()");
@@ -186,7 +187,25 @@ async function main(){
     }
     console.log('RELOAD STATE',JSON.stringify(state));
     assert.ok(state.href.endsWith('/#home')&&state.origin!==beforeOrigin,'Real browser reload reached a new document');
-    assert.equal(state.intro,false,'Normal reload skips introductory delay');
+    assert.ok(state.intro&&state.markup.includes('zn-ready-track'),'Normal reload has the native loading bar');
+    await sleep(2200);
+    assert.ok(await evalJs("!document.getElementById('zn-intro')&&!!document.querySelector('.visit175')"));
+    await evalJs("document.querySelector('.visit175').click()");
+    assert.ok(await evalJs("!document.querySelector('.visit175')"));
+    assert.ok(await evalJs(`(()=>{
+      S.cardStyle='royal';S.showVirtues=true;ap();tab='o';OC=1;render();
+      if(document.querySelector('#ls').textContent.includes('ثلاث وثلاثون مرة لهذا الذكر'))return false;
+      const note=document.querySelector('.dhikr-source-note');
+      if(!note || getComputedStyle(note).backgroundColor!=='rgb(6, 60, 53)')return false;
+      let total=0;
+      for(let i=15;i<G.length;i++){
+        OC=i;render();
+        const cards=[...document.querySelectorAll('#ls .c[data-k]')];
+        if(cards.length!==G[i].i.length||!cards.every(c=>c.querySelector('a.source175')&&!c.textContent.includes('�')))return false;
+        total+=cards.length;
+      }
+      return total===59;
+    })()`),'Contrast, 59 sourced additions and count notes');
     ws.close();
     console.log('PASS: daily visits, tap/keyboard-only card counting, separated benefits and references, backups and app navigation.');
   }finally{child.kill('SIGTERM');server.close()}
