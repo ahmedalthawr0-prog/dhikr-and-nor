@@ -182,12 +182,12 @@ async function main(){
     let state=null;
     for(let i=0;i<35;i++){
       await sleep(240);
-      state=await evalJs("({href:location.href,ready:document.readyState,intro:!!document.getElementById('zn-intro'),markup:document.getElementById('zn-intro')?.innerHTML.slice(0,90),flag:localStorage.getItem('dhikr-intro-shown-1.7'),origin:performance.timeOrigin,kind:performance.getEntriesByType('navigation')[0]?.type,search:location.search})");
+      state=await evalJs("({href:location.href,ready:document.readyState,intro:!!document.getElementById('zn-intro'),bar:!!document.querySelector('#zn-intro[data-phase=ready] .zn-ready-track span'),markup:document.getElementById('zn-intro')?.innerHTML.slice(0,90),flag:localStorage.getItem('dhikr-intro-shown-1.7'),origin:performance.timeOrigin,kind:performance.getEntriesByType('navigation')[0]?.type,search:location.search})");
       if(state.href.endsWith('/#home')&&state.ready==='complete'&&state.origin!==beforeOrigin)break;
     }
     console.log('RELOAD STATE',JSON.stringify(state));
     assert.ok(state.href.endsWith('/#home')&&state.origin!==beforeOrigin,'Real browser reload reached a new document');
-    assert.ok(state.intro&&state.markup.includes('zn-ready-track'),'Normal reload has the native loading bar');
+    assert.ok(state.intro&&state.bar,'Normal reload has the native loading bar');
     await sleep(2200);
     assert.ok(await evalJs("!document.getElementById('zn-intro')&&!!document.querySelector('.visit175')"));
     await evalJs("document.querySelector('.visit175').click()");
