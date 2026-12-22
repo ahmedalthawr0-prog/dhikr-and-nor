@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const text=fs.readFileSync('meanings.js','utf8'), app=fs.readFileSync('app.js','utf8');
+const dict=vm.runInNewContext(text+'\nDhikrMeanings');
+assert.ok(dict.size>=167,'Exact Arabic variants are covered');
+assert.equal(dict.get('سبحان الله'),'Glory be to Allah.');
+assert.equal(dict.get('أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ'),'Indeed, hardship has touched me, and You are the Most Merciful of those who show mercy.');
+assert.equal(dict.get('اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ'),'O Allah, I seek refuge in You from the evil of what I have done and the evil of what I have not done.');
+assert.equal(dict.get('Unknown custom text'),'','Unknown personal dhikr is not given a guessed translation');
+assert.ok(app.includes("code==='m2716a'?'2716':number"),'First audited reference displays 2716 while preserving exact link');
+assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'),'Corrected direct links are preserved');
+assert.ok(app.includes("meanings:'auto'")&&app.includes('meaningOptions102'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.2-official'));
+assert.ok(fs.readFileSync('sw.js','utf8').includes("'meanings.js'"));
+console.log('PASS: exact-text English meanings, separate visibility, corrected references and offline assets.');

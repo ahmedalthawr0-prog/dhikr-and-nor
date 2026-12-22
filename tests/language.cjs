@@ -15,6 +15,6 @@ assert.ok(app.includes('showVirtues:true'));
 assert.ok(app.includes('if(!S.virtueDefault101){S.virtueDefault101=true;S.showVirtues=true;sv()}'));
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'));
 assert.ok(app.includes('["دعاء أيوب","أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ","q21:83"]'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.1-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.2-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'language.js'"));
 console.log('PASS: English UI labels, corrected citations, first-run virtues and offline language assets.');

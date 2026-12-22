@@ -215,13 +215,21 @@ async function main(){
       return {sections:G.length, cards:G.reduce((sum,g)=>sum+g.i.length,0), ok:fixes.every(([title,url])=>{
         const gi=G.findIndex(g=>g.i.some(x=>x.f===title));if(gi<0)return false;tab='o';OC=gi;render();
         const card=[...document.querySelectorAll('#ls .c')].find(c=>c.querySelector('.f').textContent===title);
-        return card?.querySelector('a.source175')?.href===url&&(title!=='دعاء أيوب'||(!card.querySelector('.t').textContent.includes('وَأَيُّوبَ')&&card.querySelector('.t').textContent.startsWith('أَنِّى')));
+        const link=card?.querySelector('a.source175');const label=link?.textContent.trim();return link?.href===url&&(title!=='الاستعاذة من شرّ الأعمال'||label==='مسلم 2716 ↗')&&(title!=='التوكّل والاستعاذة من الضلال'||label==='مسلم 2717 ↗')&&(title!=='دعاء أيوب'||(!card.querySelector('.t').textContent.includes('وَأَيُّوبَ')&&card.querySelector('.t').textContent.startsWith('أَنِّى')));
       })};
     })()`);
     console.log('AUDITED COLLECTION',JSON.stringify(audit));
     assert.ok(audit.ok,'Two corrected hadith references and direct supplication of Ayyub');
     assert.equal(audit.sections,23,'Category count preserved');
     assert.equal(audit.cards,142,'Card count preserved');
+    const coverage=await evalJs(`(()=>{
+      const all=[...['m','e'].flatMap(p=>C.filter(x=>!x.only||x.only===p).map(x=>x[p]||x.t)),...G.flatMap(g=>g.i.map(x=>x.t)),...ZL];
+      return {total:all.length, missing:all.filter(t=>!DhikrMeanings.get(t)),unique:DhikrMeanings.size};
+    })()`);
+    console.log('ENGLISH MEANINGS COVERAGE',JSON.stringify({total:coverage.total,unique:coverage.unique,missing:coverage.missing.length}));
+    assert.equal(coverage.total,210,'All 196 cards and 14 tasbih choices covered');
+    assert.deepEqual(coverage.missing,[],'Every recitation has a matching English meaning');
+    assert.equal(await evalJs("(()=>{tab='m';render();return !!document.querySelector('.dhikr-meaning')})()"),false,'Automatic mode avoids crowding Arabic cards');
     const arText=await evalJs("(()=>{tab='m';render();return document.querySelector('#ls .c .t').textContent})()");
     const oldData=await evalJs("DhikrStore.getItem('adhkar-v1')");
     await evalJs("(()=>{S.showVirtues=true;sv();tab='s';pushAppRoute17();render();document.querySelector('[data-ui-language=en]').click()})()");
@@ -233,13 +241,21 @@ async function main(){
     assert.equal(await evalJs("document.querySelector('#ls .c .t').textContent"),arText,'Arabic recitation unchanged in English');
     assert.ok(await evalJs("document.querySelector('#ls .c .t').dir==='rtl'&&document.querySelector('#ls .c .t').lang==='ar'&&document.querySelector('#ls .c .f').textContent==='Ayat al-Kursi'&&document.querySelector('#ls .c [data-cp]').textContent==='Copy'"),'English titles and controls with Arabic RTL recitation');
     assert.ok(await evalJs("Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('Paradise')&&el.querySelector('a.source175'))"),'English virtue and original source link visible');
+    assert.ok(await evalJs("(()=>{const card=document.querySelector('#ls .c');return card.querySelector('.dhikr-meaning')?.lang==='en'&&card.querySelector('.dhikr-meaning')?.dir==='ltr'&&card.querySelector('.dhikr-meaning p').textContent===DhikrMeanings.get(card.querySelector('.t').textContent)})()"),'English meaning is separate and matches original Arabic');
+    assert.ok(await evalJs("(()=>{tab='e';render();return Array.from(document.querySelectorAll('#ls .c')).every(c=>c.querySelector('.dhikr-meaning p')?.textContent===DhikrMeanings.get(c.querySelector('.t').textContent))})()"),'All evening cards show exact corresponding meaning');
+    assert.ok(await evalJs("(()=>{tab='t';render();return document.querySelector('.tz .dhikr-meaning p')?.textContent===DhikrMeanings.get(TZ.l)})()"),'Tasbih has a meaning for the selected recitation');
     await evalJs("document.querySelector('#nv [data-t=o]').click()");
     assert.deepEqual(await evalJs("G.filter(g=>DhikrLocale.english(g.g)===g.g).map(g=>g.g)"),[],'Every existing category has an English title');
     await evalJs("(()=>{let q=document.getElementById('qs');q.value='Ayyub';q.dispatchEvent(new Event('input',{bubbles:true}))})()");
     assert.ok(await evalJs("Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')"),'English search returns the corrected card');
+    assert.ok(await evalJs("(()=>{let q=document.getElementById('qs');q.value='hardship has touched me';q.dispatchEvent(new Event('input',{bubbles:true}));return Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')})()"),'English search can match the meaning, not only the title');
+    await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-s=\\\"meanings:off\\\"]').click();document.querySelector('#nv [data-t=m]').click()");
+    assert.ok(await evalJs("!document.querySelector('.dhikr-meaning')&&!!document.querySelector('.virtue174')"),'Meanings can be disabled independently from source links');
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-ui-language=ar]').click()");
     await sleep(2300);
     assert.ok(await evalJs("document.documentElement.lang==='ar'&&document.documentElement.dir==='rtl'&&document.querySelector('#nv [data-t=s]').textContent.trim()==='الإعدادات'"),'Can return to Arabic without changing content');
+    await evalJs("document.querySelector('[data-s=\\\"meanings:on\\\"]').click();document.querySelector('#nv [data-t=m]').click()");
+    assert.ok(await evalJs("document.querySelector('.dhikr-meaning')?.lang==='en'&&document.querySelector('.c .t').lang==='ar'"),'Arabic interface can display English meanings on request');
     ws.close();
     console.log('PASS: daily visits, tap/keyboard-only card counting, separated benefits and references, backups and app navigation.');
   }finally{child.kill('SIGTERM');server.close()}

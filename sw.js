@@ -1,6 +1,6 @@
-/* ذكر ونور — PWA 1.0.1: تحديث موثوق دون حذف بيانات localStorage. */
-const CACHE='dhikr-wa-nur-v1.0.1-official';
-const CORE=['./','index.html','style.css','app.js','language.js','profile-store.js','splash.js','pwa.js','manifest.webmanifest','privacy.html','terms.html','assets/logo.jpg','assets/home-banner.svg','assets/launch-dawn-hq.webp','assets/launch-ready-hq.webp','assets/favicon.jpg','assets/interface-valley.jpg','assets/evening-desert.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/maskable-512.png'];
+/* ذكر ونور — PWA 1.0.2: تحديث موثوق دون حذف بيانات localStorage. */
+const CACHE='dhikr-wa-nur-v1.0.2-official';
+const CORE=['./','index.html','style.css','app.js','language.js','meanings.js','profile-store.js','splash.js','pwa.js','manifest.webmanifest','privacy.html','terms.html','assets/logo.jpg','assets/home-banner.svg','assets/launch-dawn-hq.webp','assets/launch-ready-hq.webp','assets/favicon.jpg','assets/interface-valley.jpg','assets/evening-desert.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/maskable-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
@@ -11,7 +11,7 @@ self.addEventListener('install',event=>{
         if(response.ok)await cache.put(request,response.clone());
       }catch(_){/* Individual optional file failures do not block an update. */}
     }));
-    const required=await Promise.all(['index.html','app.js','language.js','profile-store.js','style.css'].map(p=>cache.match(new URL(p,self.registration.scope))));
+    const required=await Promise.all(['index.html','app.js','language.js','meanings.js','profile-store.js','style.css'].map(p=>cache.match(new URL(p,self.registration.scope))));
     if(required.some(r=>!r))throw Error('Required app files were not cached');
     await self.skipWaiting();
   })());
@@ -28,7 +28,7 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET'||new URL(request.url).origin!==location.origin)return;
   event.respondWith((async()=>{
     try{
-      const response=await fetch(request);
+      const response=await fetch(request,request.mode==='navigate'?{cache:'no-store'}:undefined);
       if(response.ok){
         const copy=response.clone();
         event.waitUntil(caches.open(CACHE).then(c=>c.put(request,copy)).catch(()=>{}));
