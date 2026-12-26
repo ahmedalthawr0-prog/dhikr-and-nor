@@ -108,6 +108,32 @@ async function main(){
     await evalJs("window.counter103=document.getElementById('bg');document.getElementById('bg').click()");
     assert.ok(await evalJs("document.getElementById('bg')===window.counter103&&!document.querySelector('.z-picker103').open"),'Counting keeps the large button in place and the picker collapsed');
     assert.equal(await evalJs('TZ.n'),1,'Tasbih count is incremented');
+    assert.ok(await evalJs("(()=>{const b=document.getElementById('bg');return !b.textContent.includes('اضغط للتسبيح')&&!b.querySelector('.z-tap103')&&b.getAttribute('aria-label')==='عداد المسبحة'&&getComputedStyle(b,'::before').backdropFilter==='none'})()"),'Simple visible counter, accessible name, no expensive blur inside the tap target');
+    const fast=await evalJs(`(()=>{
+      const b=document.getElementById('bg'),count=b.querySelector('b'),status=b.querySelector('small'),label=status.firstChild,sty=b.getAttribute('style'),before=SG.t;
+      for(let i=0;i<60;i++)b.click();
+      const saved=JSON.parse(DhikrStore.getItem('adhkar-tz')),stats=JSON.parse(DhikrStore.getItem('adhkar-stats'));
+      return {n:TZ.n,stable:document.getElementById('bg')===b&&b.querySelector('b')===count&&status.firstChild===label&&b.getAttribute('style')===sty,stats:SG.t-before,saved:saved.n===TZ.n&&stats.t===SG.t};
+    })()`);
+    assert.deepEqual(fast,{n:61,stable:true,stats:60,saved:true},'Rapid taps count exactly once, stay in place and save progress immediately');
+    const touch=await evalJs("(()=>{const b=document.getElementById('bg');b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,action:getComputedStyle(b).touchAction}})()");
+    assert.equal(touch.action,'manipulation','Tap target disables double-tap zoom without preventing scrolling');
+    await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+    for(let i=0;i<8;i++){
+      await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:touch.x,y:touch.y}]});
+      await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    }
+    await sleep(200);
+    assert.equal(await evalJs('TZ.n'),69,'Eight real touch taps are counted without double counting');
+    await send('Emulation.setTouchEmulationEnabled',{enabled:false});
+    const capped=await evalJs(`(()=>{
+      setTasbih(8);TZ.n=0;zv();render();const b=document.getElementById('bg');
+      for(let i=0;i<40;i++)b.click();
+      const result={n:TZ.n,complete:b.classList.contains('z-complete103'),saved:JSON.parse(DhikrStore.getItem('adhkar-tz')).n};
+      TZ.n=0;zv();setTasbih(0);render();
+      return result;
+    })()`);
+    assert.deepEqual(capped,{n:33,complete:true,saved:33},'Prescribed limits remain unchanged under rapid tapping');
     const newWord=await evalJs("(()=>{document.querySelector('.z-picker103').open=true;const i=ZL.findIndex(x=>x!==TZ.l);document.querySelector('[data-z=\"l:'+i+'\"]').click();return ZL[i]})()");
     assert.ok(await evalJs("!document.querySelector('[data-tasbih-change171]')"));
 

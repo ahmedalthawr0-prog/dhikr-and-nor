@@ -115,7 +115,11 @@ const DhikrLocale=(()=>{
   }
   document.addEventListener('DOMContentLoaded',()=>{
     localize();
-    new MutationObserver(refresh).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
+    new MutationObserver(records=>{
+      // The counter is already localized when it is rendered. Do not scan the whole page on every tap.
+      if(records.every(r=>(r.target.nodeType===1?r.target:r.target.parentElement)?.closest('[data-counter-live="true"]')))return;
+      refresh();
+    }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
   },{once:true});
   return {lang,english,t,localize,setLanguage,get needsLanguageChoice(){return needsLanguageChoice},locale:(ar,en)=>lang==='en'?en:ar};
 })();

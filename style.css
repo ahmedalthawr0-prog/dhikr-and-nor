@@ -756,7 +756,7 @@ html[data-card-style="royal"] #ls .c .dhikr-meaning :is(strong,p){color:#fff4d8}
 .tz>.dhikr-meaning{max-width:100%;margin:0}
 #meaningOptions102>.ch{min-height:44px}
 
-/* 1.0.3 — first-opening language choice, all-section completion and simpler counter. */
+/* 1.0.4 — first-opening language choice, all-section completion and simpler counter. */
 #languageChoice103{box-sizing:border-box;width:min(92vw,400px);max-height:88dvh;overflow:auto;text-align:center;padding:24px 20px;border:1px solid #d5b474;border-radius:26px;background:#0b433b;color:#fff4db;box-shadow:0 24px 80px #001c1bd9;font-family:system-ui,sans-serif}
 #languageChoice103::backdrop{background:#052b29d9;backdrop-filter:blur(8px)}
 #languageChoice103 img{border-radius:18px}
@@ -784,7 +784,20 @@ html[data-card-style="royal"] #ls .c .dhikr-meaning :is(strong,p){color:#fff4d8}
 body[data-active-tab="t"] #ls .z-simple103 #bg{width:min(72vw,280px);height:auto;aspect-ratio:1;margin:7px auto;flex-shrink:0;-webkit-tap-highlight-color:transparent;cursor:pointer}
 #ls .z-simple103 #bg b{line-height:1.1!important}
 #ls .z-simple103 #bg small{font-size:16px;line-height:1.4;margin-top:8px}
-#ls .z-tap103{font:600 14px/1.5 system-ui,sans-serif;margin-top:8px}
-#ls .z-complete103 .z-tap103{color:var(--acc)}
 #ls .z-actions103{justify-content:center;gap:10px}
 #ls .z-actions103 .ch{min-height:44px;padding-inline:20px}
+
+/* 1.0.4 — stationary, lightweight tasbih tap target. */
+body[data-active-tab="t"] #ls .z-simple103 #bg{
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  transition:none;transform:none;isolation:isolate;
+}
+body[data-active-tab="t"] #ls .z-simple103 #bg::before{
+  background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 0 0 1px var(--bd);pointer-events:none;
+}
+body[data-active-tab="t"] #ls .z-simple103 #bg:active{transform:none}
+body[data-active-tab="t"] #ls .z-simple103 #bg:active::before{background:color-mix(in srgb,var(--card) 90%,var(--acc))}
+body[data-active-tab="t"] #ls .z-simple103 #bg>*{pointer-events:none}
+#ls .z-simple103 #bg b{font-variant-numeric:tabular-nums;white-space:nowrap;max-width:90%;font-size:clamp(48px,12vw,80px)!important}
+#ls .z-simple103 #bg:focus-visible{outline:3px solid var(--ok);outline-offset:7px}
