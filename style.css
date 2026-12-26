@@ -746,7 +746,6 @@ html[lang="en"] .goal-stage-track{gap:4px}
 #languageSettings101 .ch{min-height:44px;min-width:100px}
 
 .header-meta101{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%}
-#quickLocale101{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;min-height:40px;padding:5px 10px;background:var(--card);border:1px solid var(--bd);color:var(--ink);font:500 13px/1.4 system-ui,sans-serif;border-radius:20px;}
 
 /* A readable, separately labeled English meaning. Recitation stays in its original RTL font. */
 .dhikr-meaning{box-sizing:border-box;width:100%;margin:12px 0;padding:12px 14px;border:1px solid var(--bd);border-inline-start:3px solid var(--ok);border-radius:12px;background:var(--card);color:var(--ink);font:500 clamp(14px,3.8vw,17px)/1.62 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;overflow-wrap:break-word}
@@ -756,3 +755,36 @@ html[data-card-style="royal"] #ls .c .dhikr-meaning{background:#063c35;color:#ff
 html[data-card-style="royal"] #ls .c .dhikr-meaning :is(strong,p){color:#fff4d8}
 .tz>.dhikr-meaning{max-width:100%;margin:0}
 #meaningOptions102>.ch{min-height:44px}
+
+/* 1.0.3 — first-opening language choice, all-section completion and simpler counter. */
+#languageChoice103{box-sizing:border-box;width:min(92vw,400px);max-height:88dvh;overflow:auto;text-align:center;padding:24px 20px;border:1px solid #d5b474;border-radius:26px;background:#0b433b;color:#fff4db;box-shadow:0 24px 80px #001c1bd9;font-family:system-ui,sans-serif}
+#languageChoice103::backdrop{background:#052b29d9;backdrop-filter:blur(8px)}
+#languageChoice103 img{border-radius:18px}
+#languageChoice103 h2{color:#fff4db;font-family:Amiri,serif;font-size:26px;margin:12px 0}
+#languageChoice103 p{margin:8px 0;font-size:15px;line-height:1.55}
+#languageChoice103 .language-choices103{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+#languageChoice103 button{min-height:60px;border:1px solid #e8ca85;border-radius:14px;background:#fff0d0;color:#153b32;font:700 20px/1.3 system-ui,sans-serif;cursor:pointer}
+#languageChoice103 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#languageChoice103 .language-hint103{font-size:12px;color:#e4e6d9}
+#languageChoice103 .language-hint103 span{display:block}
+#ls .dhikr-step-notice{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px;padding:8px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--ink);font-size:14px}
+#ls .dhikr-step-notice .ch{min-height:42px}
+#ls .white-days-note103{padding:12px;margin:12px 0;border:1px solid var(--bd);border-inline-start:4px solid var(--ok);border-radius:12px;background:var(--card);color:var(--ink);line-height:1.7}
+#ls .white-days-note103 p{margin:6px 0}
+#ls .white-days-note103 a{color:var(--acc);text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ls .hijri-grid .white-day103{box-shadow:inset 0 0 0 2px var(--ok)}
+#ls .z-simple103{gap:14px;padding-top:4px}
+#ls .z-picker103{padding:0 14px;max-width:100%;margin:0}
+#ls .z-picker103>summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;color:var(--ink);font-weight:700;cursor:pointer;list-style:none}
+#ls .z-picker103>summary::-webkit-details-marker{display:none}
+#ls .z-picker103[open]>summary{border-bottom:1px solid var(--bd)}
+#ls .z-current103{width:100%;text-align:center;padding:4px 8px;box-sizing:border-box;color:var(--ink)}
+#ls .z-current103 strong{display:block;color:var(--mut);font-size:15px;margin-bottom:4px}
+#ls .z-current103 .t{font-size:clamp(22px,6.2vw,32px);line-height:1.7;margin:4px 0}
+body[data-active-tab="t"] #ls .z-simple103 #bg{width:min(72vw,280px);height:auto;aspect-ratio:1;margin:7px auto;flex-shrink:0;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#ls .z-simple103 #bg b{line-height:1.1!important}
+#ls .z-simple103 #bg small{font-size:16px;line-height:1.4;margin-top:8px}
+#ls .z-tap103{font:600 14px/1.5 system-ui,sans-serif;margin-top:8px}
+#ls .z-complete103 .z-tap103{color:var(--acc)}
+#ls .z-actions103{justify-content:center;gap:10px}
+#ls .z-actions103 .ch{min-height:44px;padding-inline:20px}

@@ -15,6 +15,20 @@ assert.ok(app.includes('showVirtues:true'));
 assert.ok(app.includes('if(!S.virtueDefault101){S.virtueDefault101=true;S.showVirtues=true;sv()}'));
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'));
 assert.ok(app.includes('["دعاء أيوب","أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ","q21:83"]'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.2-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.3-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'language.js'"));
 console.log('PASS: English UI labels, corrected citations, first-run virtues and offline language assets.');
+
+function boot(records){
+  const mem=new Map(Object.entries(records));
+  const context={localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)},document:{documentElement:{},addEventListener(){}},Map,String};
+  return {locale:vm.runInNewContext(src+'\nDhikrLocale',context),mem};
+}
+const fresh=boot({});assert.equal(fresh.locale.needsLanguageChoice,true);
+assert.equal(fresh.mem.get('dhikr-language-onboarding-pending'),'1');
+const interrupted=boot({'dhikr-language-onboarding-pending':'1','dhikr-local-scope-migrated-v2':'1'});assert.equal(interrupted.locale.needsLanguageChoice,true);
+fresh.locale.setLanguage('ar');assert.equal(fresh.mem.get('dhikr-ui-language'),'ar');assert.equal(fresh.locale.needsLanguageChoice,false);
+const old=boot({'dhikr-local-scope-migrated-v2':'1'});assert.equal(old.locale.needsLanguageChoice,false);
+const freshEnglish=boot({});assert.equal(freshEnglish.locale.setLanguage('en'),true);assert.equal(freshEnglish.mem.get('dhikr-ui-language'),'en');
+assert.equal(boot({'dhikr-ui-language':'en'}).locale.needsLanguageChoice,false);
+assert.equal(locale.t('تُقرأ أذكار المساء بعد العصر، ويجزئ بقدر الاستطاعة.'),'Read the evening adhkar after Asr, as much as you are able.');

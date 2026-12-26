@@ -13,7 +13,7 @@ assert.ok(js.includes('recordDailyOpen()'),'Each visit records one date even wit
 assert.ok(js.includes('function migrateCompletionDays171()'),'Visit-based old records are migrated without deletion');
 assert.ok(js.includes("adhkar-visit-days-legacy"),'Previous dates saved');
 assert.ok(profile.includes("'adhkar-completion-migrated-171'"),'Per-account migration flags');
-assert.ok(js.includes("S.stepVisibilityDefault17"),'Keep completed cards visible by default');
+assert.ok(js.includes("S.stepHideAll103")&&js.includes("stepMode:true"),'Hide completed cards by default across all sections');
 assert.ok(js.includes("card.classList.add('dhikr-card-hiding')"),'Optional hide animates');
 assert.ok(css.includes('#ls .c[hidden]{display:none!important}'));
 assert.ok(!js.includes("button.textContent='تسجيل الذكر +١'"),'Extra +1 button not added to cards');

@@ -55,6 +55,9 @@ async function main(){
     await sleep(2600);
     const ready=await evalJs("({tab,ui:!!document.querySelector('#nv button'),day:DY.includes(fd(new Date())),intro:!!document.querySelector('#zn-intro'),portable:!!document.querySelector('#portableData17')})");
     assert.ok(ready.ui&&ready.day&&!ready.intro,'Opening alone counts a daily visit');
+    assert.ok(await evalJs("document.querySelector('#languageChoice103')?.open&&document.querySelectorAll('[data-first-language]').length===2&&!document.querySelector('header [data-ui-language]')"),'First opening offers two languages, no header language button');
+    await evalJs("document.querySelector('[data-first-language=ar]').click()");
+    assert.ok(await evalJs("!document.querySelector('#languageChoice103')&&localStorage.getItem('dhikr-ui-language')==='ar'"),'First choice persists even for Arabic');
     assert.ok(await evalJs(`(()=>{const days=[...document.querySelectorAll('.wkr [data-date]')];return days.length===7&&new Date(days[0].dataset.date+'T12:00:00').getDay()===6&&new Date(days[6].dataset.date+'T12:00:00').getDay()===5&&days.find(d=>d.classList.contains('td'))?.dataset.date===fd(new Date())&&getComputedStyle(days[0].parentNode).direction==='rtl'})()`),'Home displays Saturday to Friday, with today highlighted');
     assert.ok(await evalJs("S.showVirtues===true"),'Virtues and references are visible by default');
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
@@ -62,6 +65,7 @@ async function main(){
     await evalJs("document.querySelector('[data-t=\"m\"]').click()");
     await sleep(250);
     assert.equal(await evalJs("location.hash"),'#morning');
+    assert.ok(await evalJs("S.stepMode&&document.querySelector('#ls').textContent.includes('تُقرأ أذكار الصباح بعد الفجر')&&!document.querySelector('#ls').textContent.includes('تُقرأ أذكار المساء بعد العصر')"),'Separate morning timing and enabled completion hiding');
     const before=await evalJs("({count:+st.c[document.querySelector('#ls .c[data-k]').dataset.k]||0,extra:!!document.querySelector('#ls .c .dhikr-count-action'),undo:!!document.querySelector('#ls .c .dhikr-undo171')})");
     assert.ok(!before.extra&&!before.undo,'Neither unwanted +1 nor Undo button exists');
     await evalJs("document.querySelector('#ls .c[data-k]').click()");
@@ -77,6 +81,11 @@ async function main(){
     await evalJs("document.querySelector('[data-t=\"o\"]').click()");
     await sleep(180);
     assert.equal(await evalJs("document.querySelector('header .pg').hidden"),true,'No fake other-adhkar progress');
+    assert.ok(await evalJs(`(()=>{OC=0;render();const card=document.querySelector('#ls .c[data-k]');st.c[card.dataset.k]=+card.dataset.n-1;card.click();return card.classList.contains('done')})()`),'Other-adhkar completion is recorded');
+    await sleep(480);
+    assert.ok(await evalJs("document.querySelector('#ls .c[data-k]').hidden"),'Completed category card hides');
+    assert.ok(await evalJs("(()=>{document.querySelector('[data-completed103]').click();return !document.querySelector('#ls .c[data-k]').hidden})()"),'Show completed reveals the card again');
+    await evalJs("(()=>{delete st.c[document.querySelector('#ls .c[data-k]').dataset.k];save();OC=null;render()})()");
     assert.equal(await evalJs("location.hash"),'#adhkar');
     await evalJs("history.back()");
     await sleep(300);
@@ -86,6 +95,9 @@ async function main(){
     await evalJs("(()=>{const q=document.getElementById('qs');q.value='عافني';q.dispatchEvent(new Event('input',{bubbles:true}))})()");
     assert.ok(await evalJs("!!document.querySelector('#ls .c[data-k^=\"m\"]')"),'Search includes morning adhkar');
     await evalJs("(()=>{QS='';W.push({f:'اختبار الحذف',t:'سُبْحَانَ الله',n:1});sw();tab='w';render()})()");
+    assert.ok(await evalJs("(()=>{const card=[...document.querySelectorAll('#ls .c[data-k]')].at(-1);card.click();return card.classList.contains('done')})()"),'Wird completion is recorded');
+    await sleep(480);
+    assert.ok(await evalJs("[...document.querySelectorAll('#ls .c[data-k]')].at(-1).hidden"),'Wird hides completed cards');
     const oldW=await evalJs('W.length');
     await evalJs("document.querySelector('[data-act=\"wedit\"]').click()");
     await evalJs("document.querySelector('[data-act^=\"wx:\"]').click()");
@@ -93,9 +105,10 @@ async function main(){
     await evalJs("document.querySelector('[data-act^=\"wremove:\"]').click()");
     assert.equal(await evalJs('W.length'),oldW-1,'Wird deletion actually commits');
     await evalJs("(()=>{tab='t';TZ.n=0;render()})()");
-    await evalJs("document.getElementById('bg').click()");
+    await evalJs("window.counter103=document.getElementById('bg');document.getElementById('bg').click()");
+    assert.ok(await evalJs("document.getElementById('bg')===window.counter103&&!document.querySelector('.z-picker103').open"),'Counting keeps the large button in place and the picker collapsed');
     assert.equal(await evalJs('TZ.n'),1,'Tasbih count is incremented');
-    const newWord=await evalJs("(()=>{const i=ZL.findIndex(x=>x!==TZ.l);document.querySelector('[data-z=\"l:'+i+'\"]').click();return ZL[i]})()");
+    const newWord=await evalJs("(()=>{document.querySelector('.z-picker103').open=true;const i=ZL.findIndex(x=>x!==TZ.l);document.querySelector('[data-z=\"l:'+i+'\"]').click();return ZL[i]})()");
     assert.ok(await evalJs("!document.querySelector('[data-tasbih-change171]')"));
 
     assert.equal(await evalJs('TZ.l'),newWord);
@@ -117,6 +130,7 @@ async function main(){
       const reset=document.getElementById('rst');reset.click();reset.click();
       if(reset.textContent!=='إعادة العدّ')return false;
       tab='e';render();
+      if(!document.querySelector('#ls').textContent.includes('تُقرأ أذكار المساء بعد العصر')||document.querySelector('#ls').textContent.includes('تُقرأ أذكار الصباح بعد الفجر'))return false;
       if(document.querySelectorAll('.c[data-k]').length!==cntT('e')[1])return false;
       if(!ten())return false;
       tab='o';OC=13;render();
@@ -130,6 +144,12 @@ async function main(){
     assert.ok(await evalJs("!S.showVirtues"));
     assert.ok(await evalJs("!!document.getElementById('hijriYear171')"),'Hijri year selector exists');
     assert.ok(await evalJs("document.querySelectorAll('button[data-hijri-date]').length>=29"),'Hijri day buttons are present');
+    assert.ok(await evalJs(`(()=>{for(let i=0;i<12;i++){
+      const box=document.createElement('div');box.innerHTML=hijriCalendarMarkup(i);
+      if(!box.querySelector('.white-days-note103 a[href="https://sunnah.com/tirmidhi:761"]'))return false;
+      const ex=!!box.querySelector('a[href="https://sunnah.com/bukhari:1997,1998"]');
+      if(box.querySelectorAll('.white-day103').length!==(ex?2:3))return false;
+    }return true})()`),'White days highlighted and sourced across every Hijri month, with Tashriq exception');
     await evalJs("document.querySelector('button[data-hijri-date]').click()");
     assert.ok(await evalJs("document.querySelector('#hijriSelected171').textContent.includes('ميلادي')"),'Hijri day details updated');
     await evalJs("document.querySelector('[data-hijri-step=\"1\"]').click()");
@@ -193,7 +213,7 @@ async function main(){
     assert.ok(state.intro&&state.bar,'Normal reload has the native loading bar');
     assert.ok(await evalJs("!document.querySelector('#zn-intro button')"),'Normal opening has no skip button');
     await sleep(2200);
-    assert.ok(await evalJs("!document.getElementById('zn-intro')&&!!document.querySelector('.visit175')"));
+    assert.ok(await evalJs("!document.getElementById('zn-intro')&&!!document.querySelector('.visit175')&&!document.querySelector('#languageChoice103')"),'Repeat opening keeps the language and welcome');
     await evalJs("document.querySelector('.visit175').click()");
     assert.ok(await evalJs("!document.querySelector('.visit175')"));
     assert.ok(await evalJs(`(()=>{
