@@ -105,15 +105,18 @@ async function main(){
     await evalJs("document.querySelector('[data-act^=\"wremove:\"]').click()");
     assert.equal(await evalJs('W.length'),oldW-1,'Wird deletion actually commits');
     await evalJs("(()=>{tab='t';TZ.n=0;render()})()");
+    const ringBefore=await evalJs("getComputedStyle(document.getElementById('bg'),'::after').transform");
     await evalJs("window.counter103=document.getElementById('bg');document.getElementById('bg').click()");
+    await sleep(220);
+    assert.ok(await evalJs("(()=>{const b=document.getElementById('bg'),ring=getComputedStyle(b,'::after');return b.dataset.counterMode==='open'&&b.style.getPropertyValue('--spin105')==='18deg'&&ring.transitionProperty==='transform'&&ring.transform!==" + JSON.stringify(ringBefore) + "})()"),'The translucent open counter ring rotates smoothly per tap without introducing a target');
     assert.ok(await evalJs("document.getElementById('bg')===window.counter103&&!document.querySelector('.z-picker103').open"),'Counting keeps the large button in place and the picker collapsed');
     assert.equal(await evalJs('TZ.n'),1,'Tasbih count is incremented');
-    assert.ok(await evalJs("(()=>{const b=document.getElementById('bg');return !b.textContent.includes('اضغط للتسبيح')&&!b.querySelector('.z-tap103')&&b.getAttribute('aria-label')==='عداد المسبحة'&&getComputedStyle(b,'::before').backdropFilter==='none'})()"),'Simple visible counter, accessible name, no expensive blur inside the tap target');
+    assert.ok(await evalJs("(()=>{const b=document.getElementById('bg');return !b.textContent.includes('اضغط للتسبيح')&&!b.querySelector('.z-tap103')&&b.getAttribute('aria-label')==='عداد المسبحة'&&getComputedStyle(b,'::before').backdropFilter==='none'&&getComputedStyle(b,'::before').backgroundColor.includes(' / 0.6')})()"),'Translucent glass, accessible name, no expensive live blur or visible tap instruction');
     const fast=await evalJs(`(()=>{
-      const b=document.getElementById('bg'),count=b.querySelector('b'),status=b.querySelector('small'),label=status.firstChild,sty=b.getAttribute('style'),before=SG.t;
+      const b=document.getElementById('bg'),count=b.querySelector('b'),status=b.querySelector('small'),label=status.firstChild,progress=b.style.getPropertyValue('--p'),before=SG.t;
       for(let i=0;i<60;i++)b.click();
       const saved=JSON.parse(DhikrStore.getItem('adhkar-tz')),stats=JSON.parse(DhikrStore.getItem('adhkar-stats'));
-      return {n:TZ.n,stable:document.getElementById('bg')===b&&b.querySelector('b')===count&&status.firstChild===label&&b.getAttribute('style')===sty,stats:SG.t-before,saved:saved.n===TZ.n&&stats.t===SG.t};
+      return {n:TZ.n,stable:document.getElementById('bg')===b&&b.querySelector('b')===count&&status.firstChild===label&&b.style.getPropertyValue('--p')===progress&&b.style.getPropertyValue('--spin105')==='1098deg',stats:SG.t-before,saved:saved.n===TZ.n&&stats.t===SG.t};
     })()`);
     assert.deepEqual(fast,{n:61,stable:true,stats:60,saved:true},'Rapid taps count exactly once, stay in place and save progress immediately');
     const touch=await evalJs("(()=>{const b=document.getElementById('bg');b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,action:getComputedStyle(b).touchAction}})()");
@@ -129,11 +132,11 @@ async function main(){
     const capped=await evalJs(`(()=>{
       setTasbih(8);TZ.n=0;zv();render();const b=document.getElementById('bg');
       for(let i=0;i<40;i++)b.click();
-      const result={n:TZ.n,complete:b.classList.contains('z-complete103'),saved:JSON.parse(DhikrStore.getItem('adhkar-tz')).n};
+      const result={n:TZ.n,complete:b.classList.contains('z-complete103'),saved:JSON.parse(DhikrStore.getItem('adhkar-tz')).n,ring:b.style.getPropertyValue('--p')==='100%'&&b.dataset.counterMode==='fixed'&&getComputedStyle(b,'::after').transitionProperty==='--tasbih-fill105'};
       TZ.n=0;zv();setTasbih(0);render();
       return result;
     })()`);
-    assert.deepEqual(capped,{n:33,complete:true,saved:33},'Prescribed limits remain unchanged under rapid tapping');
+    assert.deepEqual(capped,{n:33,complete:true,saved:33,ring:true},'Prescribed limits remain unchanged and the ring reaches completion under rapid tapping');
     const newWord=await evalJs("(()=>{document.querySelector('.z-picker103').open=true;const i=ZL.findIndex(x=>x!==TZ.l);document.querySelector('[data-z=\"l:'+i+'\"]').click();return ZL[i]})()");
     assert.ok(await evalJs("!document.querySelector('[data-tasbih-change171]')"));
 

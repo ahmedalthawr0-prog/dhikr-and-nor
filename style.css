@@ -756,7 +756,7 @@ html[data-card-style="royal"] #ls .c .dhikr-meaning :is(strong,p){color:#fff4d8}
 .tz>.dhikr-meaning{max-width:100%;margin:0}
 #meaningOptions102>.ch{min-height:44px}
 
-/* 1.0.4 — first-opening language choice, all-section completion and simpler counter. */
+/* 1.0.5 — first-opening language choice, all-section completion and simpler counter. */
 #languageChoice103{box-sizing:border-box;width:min(92vw,400px);max-height:88dvh;overflow:auto;text-align:center;padding:24px 20px;border:1px solid #d5b474;border-radius:26px;background:#0b433b;color:#fff4db;box-shadow:0 24px 80px #001c1bd9;font-family:system-ui,sans-serif}
 #languageChoice103::backdrop{background:#052b29d9;backdrop-filter:blur(8px)}
 #languageChoice103 img{border-radius:18px}
@@ -787,17 +787,43 @@ body[data-active-tab="t"] #ls .z-simple103 #bg{width:min(72vw,280px);height:auto
 #ls .z-actions103{justify-content:center;gap:10px}
 #ls .z-actions103 .ch{min-height:44px;padding-inline:20px}
 
-/* 1.0.4 — stationary, lightweight tasbih tap target. */
+/* 1.0.5 — restore the translucent glass and animated ring; keep the tap target still. */
+@property --tasbih-fill105 {
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:0%;
+}
 body[data-active-tab="t"] #ls .z-simple103 #bg{
   touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
-  transition:none;transform:none;isolation:isolate;
+  transition:none;transform:none;isolation:isolate;background:transparent;
 }
 body[data-active-tab="t"] #ls .z-simple103 #bg::before{
-  background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;
-  box-shadow:inset 0 0 0 1px var(--bd);pointer-events:none;
+  background-color:color-mix(in srgb,var(--card) 60%,transparent);
+  background-image:linear-gradient(145deg,#ffffff22,transparent 58%,#ffffff08);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid color-mix(in srgb,var(--ok) 40%,var(--bd));
+  box-shadow:inset 0 1px 0 #ffffff66,inset 0 -12px 26px #002b2420;
+  pointer-events:none;z-index:0;
+}
+body[data-active-tab="t"] #ls .z-simple103 #bg::after{
+  content:"";position:absolute;inset:1px;border-radius:50%;pointer-events:none;z-index:0;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
+  --tasbih-fill105:var(--p,0%);
+  background:conic-gradient(var(--acc) var(--tasbih-fill105),color-mix(in srgb,var(--acc) 17%,transparent) 0);
+  transition:--tasbih-fill105 160ms ease-out;
+}
+body[data-active-tab="t"] #ls .z-simple103 #bg[data-counter-mode="open"]::after{
+  background:conic-gradient(from 0deg,var(--ok) 0deg,color-mix(in srgb,var(--acc) 75%,transparent) 45deg,color-mix(in srgb,var(--acc) 17%,transparent) 100deg 350deg,var(--ok) 360deg);
+  transform:rotate(var(--spin105,0deg));transition:transform 155ms ease-out;
 }
 body[data-active-tab="t"] #ls .z-simple103 #bg:active{transform:none}
-body[data-active-tab="t"] #ls .z-simple103 #bg:active::before{background:color-mix(in srgb,var(--card) 90%,var(--acc))}
+body[data-active-tab="t"] #ls .z-simple103 #bg:active::before{background-color:color-mix(in srgb,var(--card) 65%,var(--acc) 15%)}
+body[data-active-tab="t"] #ls .z-simple103 #bg>*{z-index:1}
+@media(prefers-reduced-motion:reduce){
+  body[data-active-tab="t"] #ls .z-simple103 #bg::after{transition:none!important}
+  body[data-active-tab="t"] #ls .z-simple103 #bg[data-counter-mode="open"]::after{transform:none}
+}
 body[data-active-tab="t"] #ls .z-simple103 #bg>*{pointer-events:none}
 #ls .z-simple103 #bg b{font-variant-numeric:tabular-nums;white-space:nowrap;max-width:90%;font-size:clamp(48px,12vw,80px)!important}
 #ls .z-simple103 #bg:focus-visible{outline:3px solid var(--ok);outline-offset:7px}

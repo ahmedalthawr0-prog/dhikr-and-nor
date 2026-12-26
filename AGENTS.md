@@ -39,6 +39,6 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current public release: 1.0.4 (responsive tasbih counter; language onboarding, monthly white days, completion hiding, audited references and bilingual meanings preserved). Asset/cache revision: 1.0.4-official.
+Current public release: 1.0.5 (translucent animated tasbih ring and responsive counter; language onboarding, monthly white days, completion hiding, audited references and bilingual meanings preserved). Asset/cache revision: 1.0.5-official.
 - Morning/evening list: at most 30 famous adhkar per tab (current: 30 morning, 29 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.

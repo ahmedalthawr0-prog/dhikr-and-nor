@@ -1,6 +1,6 @@
-/* 1.0.4 — Offline support, unobtrusive updates, no forced reload or repeated splash. */
+/* 1.0.5 — Offline support, unobtrusive updates, no forced reload or repeated splash. */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-  const VERSION='1.0.4';
+  const VERSION='1.0.5';
   const hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(!hadController||document.getElementById('dhikr-update17'))return;
