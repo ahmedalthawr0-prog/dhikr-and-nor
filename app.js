@@ -991,7 +991,7 @@ function hijriCalendarMarkup(offset=0){
       const part=hijriPartsFor(d);
       if(part.year!==p.year||part.month!==p.month)break;
       const isToday=d.getFullYear()===date.getFullYear()&&d.getMonth()===date.getMonth()&&d.getDate()===date.getDate();
-      cells+='<div class="hijri-day'+(white?' white-day103':'')+(isToday?' is-today':'')+'"'+(isToday?' aria-current="date"':'')+'><b>'+ar(part.day)+'</b><small>'+ar(d.getDate())+'م</small></div>';
+      cells+='<div class="hijri-day'+(isToday?' is-today':'')+'"'+(isToday?' aria-current="date"':'')+'><b>'+ar(part.day)+'</b><small>'+ar(d.getDate())+'م</small></div>';
       d=addCalendarDays(d,1);
     }
     return '<div class="hijri-nav"><button type="button" class="ch" data-hijri-step="-1" aria-label="الشهر الهجري السابق">السابق</button><strong>'+title+'</strong><button type="button" class="ch" data-hijri-step="1" aria-label="الشهر الهجري التالي">التالي</button></div>'+
@@ -1072,7 +1072,7 @@ render=function(){
 document.addEventListener('click',e=>{
   const step=e.target.closest('[data-step-mode]');
   if(step){
-    S.stepMode=step.dataset.stepMode==='hide';sv();render();return;
+    S.stepMode=step.dataset.stepMode==='hide';S.stepHideAll103=true;sv();render();return;
   }
   const month=e.target.closest('[data-hijri-step]');
   if(month){
@@ -1395,7 +1395,7 @@ const hijriOccasion171=(m,d)=>{
 function whiteDaysNote103(month){
   return '<aside class="white-days-note103"><strong>الأيام البيض — كل شهر هجري</strong><p>يُستحب صيام أيام ١٣ و١٤ و١٥ من كل شهر هجري، وليس شهرًا معينًا.</p>'+
     '<a href="https://sunnah.com/tirmidhi:761" target="_blank" rel="noopener noreferrer">الترمذي ٧٦١ · حسن ↗</a>'+
-    (month===12?'<p>تنبيه: ١٣ ذو الحجة من أيام التشريق، فلا يُصام إلا لمن لم يجد الهدي من الحجاج.</p><a href="https://sunnah.com/bukhari:1997,1998" target="_blank" rel="noopener noreferrer">البخاري ١٩٩٧–١٩٩٨ ↗</a>':'')+'</aside>';
+    (month===9?'<p>في رمضان يكون صيام هذه الأيام ضمن صيام رمضان الواجب.</p>':'')+(month===12?'<p>تنبيه: ١٣ ذو الحجة من أيام التشريق، فلا يُصام إلا لمن لم يجد الهدي من الحجاج.</p><a href="https://sunnah.com/bukhari:1997,1998" target="_blank" rel="noopener noreferrer">البخاري ١٩٩٧–١٩٩٨ ↗</a>':'')+'</aside>';
 }
 function calendarDay171(ymd){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(ymd))throw Error('invalid-date');
@@ -1445,7 +1445,7 @@ hijriCalendarMarkup=function(offset=0){
       const events=hijriOccasion171(part.month,part.day);
       const white=events.includes('الأيام البيض');
       const label=ar(part.day)+' '+name+' '+ar(p.year)+(events.length?'، '+events.join('، '):'');
-      cells+='<button type="button" class="hijri-day'+(isToday?' is-today':'')+(active?' is-selected':'')+'" data-hijri-date="'+fd(d)+'" aria-label="'+label+'" aria-pressed="'+(active?'true':'false')+'"'+(isToday?' aria-current="date"':'')+'><b>'+ar(part.day)+'</b><small>'+ar(d.getDate())+'م</small>'+(events.length?'<i aria-hidden="true">✦</i>':'')+'</button>';
+      cells+='<button type="button" class="hijri-day'+(white?' white-day103':'')+(isToday?' is-today':'')+(active?' is-selected':'')+'" data-hijri-date="'+fd(d)+'" aria-label="'+label+'" aria-pressed="'+(active?'true':'false')+'"'+(isToday?' aria-current="date"':'')+'><b>'+ar(part.day)+'</b><small>'+ar(d.getDate())+'م</small>'+(events.length?'<i aria-hidden="true">✦</i>':'')+'</button>';
       d=addCalendarDays(d,1);
     }
     const selected=effectiveSelection;
