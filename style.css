@@ -756,7 +756,7 @@ html[data-card-style="royal"] #ls .c .dhikr-meaning :is(strong,p){color:#fff4d8}
 .tz>.dhikr-meaning{max-width:100%;margin:0}
 #meaningOptions102>.ch{min-height:44px}
 
-/* 1.0.5 — first-opening language choice, all-section completion and simpler counter. */
+/* 1.0.6 — first-opening language choice, all-section completion and simpler counter. */
 #languageChoice103{box-sizing:border-box;width:min(92vw,400px);max-height:88dvh;overflow:auto;text-align:center;padding:24px 20px;border:1px solid #d5b474;border-radius:26px;background:#0b433b;color:#fff4db;box-shadow:0 24px 80px #001c1bd9;font-family:system-ui,sans-serif}
 #languageChoice103::backdrop{background:#052b29d9;backdrop-filter:blur(8px)}
 #languageChoice103 img{border-radius:18px}
@@ -787,7 +787,7 @@ body[data-active-tab="t"] #ls .z-simple103 #bg{width:min(72vw,280px);height:auto
 #ls .z-actions103{justify-content:center;gap:10px}
 #ls .z-actions103 .ch{min-height:44px;padding-inline:20px}
 
-/* 1.0.5 — restore the translucent glass and animated ring; keep the tap target still. */
+/* 1.0.6 — restore the translucent glass and animated ring; keep the tap target still. */
 @property --tasbih-fill105 {
   syntax:"<percentage>";
   inherits:false;
@@ -827,3 +827,37 @@ body[data-active-tab="t"] #ls .z-simple103 #bg>*{z-index:1}
 body[data-active-tab="t"] #ls .z-simple103 #bg>*{pointer-events:none}
 #ls .z-simple103 #bg b{font-variant-numeric:tabular-nums;white-space:nowrap;max-width:90%;font-size:clamp(48px,12vw,80px)!important}
 #ls .z-simple103 #bg:focus-visible{outline:3px solid var(--ok);outline-offset:7px}
+
+/* 1.0.6 — compact category search and a native, bilingual share sheet. */
+#ls .search-caption106{margin:8px 0 10px;color:var(--mut);font-weight:600;text-align:start}
+#ls .search-category106{margin-top:0}
+#ls .search-category106 .tile{font-family:inherit;color:var(--ink);cursor:pointer;min-width:0;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+#ls .search-category106 .tile:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+#ls .search-empty106{padding:26px 8px}
+#shareApp106{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid #e6ca8b;border-radius:20px;background:#07584be6;color:#fff4db;box-shadow:0 3px 12px #002a242b;font:700 13px/1.35 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#shareApp106[hidden]{display:none!important}
+#shareApp106 svg{width:18px;height:18px;flex-shrink:0}
+#appShareSheet106{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);box-sizing:border-box;max-width:100%;max-height:88dvh;overflow:auto;padding:12px 20px max(22px,env(safe-area-inset-bottom));border:1px solid #d5b77b;border-radius:26px 26px 0 0;background:var(--card);color:var(--ink);box-shadow:0 -16px 70px #001c2270;text-align:start}
+#appShareSheet106::backdrop{background:#02282199;backdrop-filter:blur(4px)}
+#appShareSheet106[open]{animation:share-sheet106 .18s ease-out}
+@keyframes share-sheet106{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.share-handle106{height:4px;width:42px;border-radius:10px;background:var(--bd);margin:0 auto 18px}
+.share-head106{display:flex;align-items:center;gap:13px}
+.share-head106 img{border-radius:16px;flex-shrink:0}
+.share-head106 h2{margin:0 0 4px;color:var(--ink);font-size:clamp(20px,5vw,25px)}
+.share-head106 strong{font-size:15px;color:var(--mut)}
+.share-close106{margin-inline-start:auto;border:1px solid var(--bd);border-radius:50%;width:44px;height:44px;color:var(--ink);background:var(--card);font:500 27px/1 system-ui,sans-serif;cursor:pointer;flex:none}
+.share-description106{font-size:16px;line-height:1.75;color:var(--mut);margin:15px 0}
+.share-link106{display:flex;gap:6px;align-items:center;padding:6px;border:1px solid var(--bd);border-radius:13px;background:var(--bg)}
+.share-link106 input{min-width:0;flex:1;background:transparent;color:var(--ink);border:0;padding:8px 5px;font:13px/1.35 system-ui,sans-serif;text-overflow:ellipsis}
+.share-link106 .ch{min-height:44px;white-space:nowrap;flex-shrink:0}
+.share-options106{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.share-native106,.share-social106{display:flex;align-items:center;justify-content:center;gap:8px;min-height:49px;box-sizing:border-box;border:1px solid var(--bd);border-radius:13px;background:var(--bg);color:var(--ink);font:600 14px/1.4 system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.share-native106{grid-column:1/-1;background:#07584b;color:#fff;border-color:#0b6f5c}
+.share-native106 span{font-size:20px}
+.share-social-icon106{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;color:#fff;font-size:13px;font-weight:800}
+.wa106{background:#087c54}.tg106{background:#1675a6}
+.share-status106{min-height:1.4em;font-size:14px;color:var(--acc);margin:10px 0 0;text-align:center}
+#appShareSheet106 :is(button,a,input):focus-visible,#shareApp106:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+@media(min-width:650px){#appShareSheet106{inset:0;margin:auto;border-radius:24px;padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){#appShareSheet106[open]{animation:none}}

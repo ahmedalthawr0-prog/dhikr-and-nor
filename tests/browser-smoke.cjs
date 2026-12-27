@@ -62,9 +62,21 @@ async function main(){
     assert.ok(await evalJs("S.showVirtues===true"),'Virtues and references are visible by default');
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
     assert.equal(originalDays,1,'Day is counted only once');
+    assert.ok(await evalJs("!document.getElementById('shareApp106').hidden"),'App sharing is accessible from Home');
+    await evalJs("(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharedApp106=data}});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedApp106=text}}});document.getElementById('shareApp106').click()})()");
+    assert.ok(await evalJs("(()=>{const d=document.getElementById('appShareSheet106'),url=document.querySelector('link[rel=canonical]').href;return d.open&&d.querySelector('input').value===url&&d.querySelector('a[href^=\\\"https://wa.me/\\\"]').href.includes(encodeURIComponent(url))&&d.querySelector('a[href^=\\\"https://t.me/\\\"]').href.includes(encodeURIComponent(url))})()"),'Share sheet uses only the official URL and creates valid messaging links');
+    await evalJs("document.querySelector('[data-share-app-action=copy]').click()");
+    await sleep(120);
+    assert.ok(await evalJs("window.copiedApp106===appShareUrl106()&&document.querySelector('.share-status106').textContent.includes('تم نسخ')"),'Copy app link succeeds and reports status');
+    await evalJs("document.querySelector('[data-share-app-action=native]').click()");
+    await sleep(160);
+    assert.ok(await evalJs("window.sharedApp106.url===appShareUrl106()&&!document.getElementById('appShareSheet106')&&DY.filter(d=>d===fd(new Date())).length===1"),'Native sharing sends the app URL and does not change progress');
+    await evalJs("delete navigator.share;delete navigator.clipboard");
+    assert.ok(await evalJs("(()=>{history.replaceState({},'','#%ZZ');routeFromHash17();return tab==='h'&&location.hash==='#home'})()"),'Malformed direct links recover safely');
     await evalJs("document.querySelector('[data-t=\"m\"]').click()");
     await sleep(250);
     assert.equal(await evalJs("location.hash"),'#morning');
+    assert.ok(await evalJs("document.getElementById('shareApp106').hidden&&!!document.getElementById('shareSection17')"),'App share stays on Home while section share is preserved');
     assert.ok(await evalJs("S.stepMode&&document.querySelector('#ls').textContent.includes('تُقرأ أذكار الصباح بعد الفجر')&&!document.querySelector('#ls').textContent.includes('تُقرأ أذكار المساء بعد العصر')"),'Separate morning timing and enabled completion hiding');
     const before=await evalJs("({count:+st.c[document.querySelector('#ls .c[data-k]').dataset.k]||0,extra:!!document.querySelector('#ls .c .dhikr-count-action'),undo:!!document.querySelector('#ls .c .dhikr-undo171')})");
     assert.ok(!before.extra&&!before.undo,'Neither unwanted +1 nor Undo button exists');
@@ -93,7 +105,15 @@ async function main(){
     assert.equal(await evalJs("tab"),'m','Browser back restores section screen');
     await evalJs("document.querySelector('[data-t=\"o\"]').click()");
     await evalJs("(()=>{const q=document.getElementById('qs');q.value='عافني';q.dispatchEvent(new Event('input',{bubbles:true}))})()");
-    assert.ok(await evalJs("!!document.querySelector('#ls .c[data-k^=\"m\"]')"),'Search includes morning adhkar');
+    assert.ok(await evalJs("!!document.querySelector('#ls [data-search-category106][data-go=m]')&&!document.querySelector('#ls .c[data-k]')"),'Search returns a morning category tile, never individual cards');
+    await evalJs("document.querySelector('#ls [data-search-category106][data-go=m]').click()");
+    assert.ok(await evalJs("tab==='m'&&QS===''&&document.getElementById('qs').value===''&&!!document.querySelector('#ls .c[data-k]')"),'Opening a result clears search and shows its actual cards');
+    await evalJs("(()=>{document.querySelector('[data-t=o]').click();const q=document.getElementById('qs');q.value=G[0].g;q.dispatchEvent(new Event('input',{bubbles:true}))})()");
+    assert.ok(await evalJs("!!document.querySelector('#ls [data-act=\\\"oc:0\\\"]')&&!document.querySelector('#ls .c[data-k]')"),'Category name returns category tile only');
+    await evalJs("document.querySelector('#ls [data-act=\\\"oc:0\\\"]').click()");
+    assert.ok(await evalJs("OC===0&&QS===''&&document.querySelectorAll('#ls .c[data-k]').length===G[0].i.length"),'Category opens only when its tile is pressed');
+    await evalJs("(()=>{const q=document.getElementById('qs');q.value='zz-no-matching-dhikr-zz';q.dispatchEvent(new Event('input',{bubbles:true}))})()");
+    assert.ok(await evalJs("OC===null&&!!document.querySelector('.search-empty106')&&!document.querySelector('#ls .c[data-k]')"),'Invalid search from an open category returns a clear empty state');
     await evalJs("(()=>{QS='';W.push({f:'اختبار الحذف',t:'سُبْحَانَ الله',n:1});sw();tab='w';render()})()");
     assert.ok(await evalJs("(()=>{const card=[...document.querySelectorAll('#ls .c[data-k]')].at(-1);card.click();return card.classList.contains('done')})()"),'Wird completion is recorded');
     await sleep(480);
@@ -271,6 +291,21 @@ async function main(){
     assert.ok(audit.ok,'Two corrected hadith references and direct supplication of Ayyub');
     assert.equal(audit.sections,23,'Category count preserved');
     assert.equal(audit.cards,142,'Card count preserved');
+    const fullSourceCheck=await evalJs(`(()=>{
+      const missing=[],invalid=[];
+      for(let g=0;g<G.length;g++){
+        tab='o';OC=g;QS='';render();
+        for(const card of document.querySelectorAll('#ls .c[data-k]')){
+          const links=[...card.querySelectorAll('a.source175')];
+          if(!links.length)missing.push({key:card.dataset.k,title:card.querySelector('.f').textContent});
+          if(links.some(link=>new URL(link.href).protocol!=='https:'||link.href.includes('undefined')))invalid.push(card.dataset.k);
+        }
+      }
+      return {missing,invalid};
+    })()`);
+    console.log('CATEGORY SOURCE LINK COVERAGE',JSON.stringify(fullSourceCheck));
+    assert.deepEqual(fullSourceCheck,{missing:[],invalid:[]},'All other-adhkar cards carry a valid-format direct source link');
+    assert.ok(await evalJs("(()=>{tab='s';render();return document.querySelector('#translationProvenance106')?.textContent.includes('ليست نقلًا حرفيًا')})()"),'Translation provenance is transparently documented');
     const coverage=await evalJs(`(()=>{
       const all=[...['m','e'].flatMap(p=>C.filter(x=>!x.only||x.only===p).map(x=>x[p]||x.t)),...G.flatMap(g=>g.i.map(x=>x.t)),...ZL];
       return {total:all.length, missing:all.filter(t=>!DhikrMeanings.get(t)),unique:DhikrMeanings.size};
@@ -296,8 +331,8 @@ async function main(){
     await evalJs("document.querySelector('#nv [data-t=o]').click()");
     assert.deepEqual(await evalJs("G.filter(g=>DhikrLocale.english(g.g)===g.g).map(g=>g.g)"),[],'Every existing category has an English title');
     await evalJs("(()=>{let q=document.getElementById('qs');q.value='Ayyub';q.dispatchEvent(new Event('input',{bubbles:true}))})()");
-    assert.ok(await evalJs("Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')"),'English search returns the corrected card');
-    assert.ok(await evalJs("(()=>{let q=document.getElementById('qs');q.value='hardship has touched me';q.dispatchEvent(new Event('input',{bubbles:true}));return Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')})()"),'English search can match the meaning, not only the title');
+    assert.ok(await evalJs("(()=>{const i=G.findIndex(g=>g.i.some(x=>x.f==='دعاء أيوب'));return !!document.querySelector('#ls [data-act=\\\"oc:'+i+'\\\"]')&&!document.querySelector('#ls .c[data-k]')})()"),'English title search returns the matching category tile');
+    assert.ok(await evalJs("(()=>{let q=document.getElementById('qs');q.value='hardship has touched me';q.dispatchEvent(new Event('input',{bubbles:true}));const i=G.findIndex(g=>g.i.some(x=>x.f==='دعاء أيوب'));const tile=document.querySelector('#ls [data-act=\\\"oc:'+i+'\\\"]');if(!tile||document.querySelector('#ls .c[data-k]'))return false;tile.click();return QS===''&&Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')})()"),'English meaning search returns the category; opening it reveals the correct dhikr');
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-s=\\\"meanings:off\\\"]').click();document.querySelector('#nv [data-t=m]').click()");
     assert.ok(await evalJs("!document.querySelector('.dhikr-meaning')&&!!document.querySelector('.virtue174')"),'Meanings can be disabled independently from source links');
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-ui-language=ar]').click()");

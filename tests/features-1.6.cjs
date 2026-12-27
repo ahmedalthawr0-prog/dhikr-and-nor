@@ -22,7 +22,7 @@ assert.ok(js.includes("NAV_SVG17"));
 assert.ok(js.includes("pushAppRoute17()"));
 assert.ok(js.includes("window.addEventListener('popstate',routeFromHash17)"));
 assert.ok(js.includes("route==='wardi'?'wird'"),'Mis-typed link alias handled');
-assert.ok(js.includes("entriesBeforeGlobalSearch171"),'Morning and evening searchable');
+assert.ok(js.includes("function searchCategories106")&&js.includes("function searchCategoryMarkup106"),'Morning and evening searchable as category tiles');
 assert.ok(!js.includes('function undoCompletedDhikr171'),'Extra undo feature removed');
 assert.ok(!js.includes('dhikr-undo171'),'No completed-card undo injected');
 assert.ok(!js.includes('data-tasbih-change171')&&js.includes('data-tasbih-reset171'));

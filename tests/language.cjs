@@ -15,7 +15,7 @@ assert.ok(app.includes('showVirtues:true'));
 assert.ok(app.includes('if(!S.virtueDefault101){S.virtueDefault101=true;S.showVirtues=true;sv()}'));
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'));
 assert.ok(app.includes('["دعاء أيوب","أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ","q21:83"]'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.5-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.6-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'language.js'"));
 console.log('PASS: English UI labels, corrected citations, first-run virtues and offline language assets.');
 
@@ -32,3 +32,7 @@ const old=boot({'dhikr-local-scope-migrated-v2':'1'});assert.equal(old.locale.ne
 const freshEnglish=boot({});assert.equal(freshEnglish.locale.setLanguage('en'),true);assert.equal(freshEnglish.mem.get('dhikr-ui-language'),'en');
 assert.equal(boot({'dhikr-ui-language':'en'}).locale.needsLanguageChoice,false);
 assert.equal(locale.t('تُقرأ أذكار المساء بعد العصر، ويجزئ بقدر الاستطاعة.'),'Read the evening adhkar after Asr, as much as you are able.');
+
+assert.equal(locale.t('وردي'),'My Wird');
+assert.equal(locale.t('مشاركة التطبيق'),'Share the app');
+assert.equal(locale.t('لا توجد أقسام مطابقة'),'No matching sections');
