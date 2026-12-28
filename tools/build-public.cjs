@@ -7,7 +7,7 @@ const { minify } = require('terser');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'dist');
 
-const pages = ['index.html', '404.html', 'style.css', 'manifest.webmanifest',
+const pages = ['index.html', 'read.html', '404.html', 'style.css', 'manifest.webmanifest',
   'privacy.html', 'terms.html', 'robots.txt', 'sitemap.xml'];
 const scripts = ['app.js', 'language.js', 'meanings.js', 'profile-store.js',
   'splash.js', 'pwa.js', 'sw.js'];

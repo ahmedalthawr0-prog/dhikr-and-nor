@@ -62,7 +62,7 @@ jobs:
       - name: Prepare public site
         run: |
           mkdir -p _site
-          cp index.html 404.html style.css app.js language.js meanings.js profile-store.js splash.js pwa.js sw.js manifest.webmanifest privacy.html terms.html robots.txt sitemap.xml _site/
+          cp index.html read.html 404.html style.css app.js language.js meanings.js profile-store.js splash.js pwa.js sw.js manifest.webmanifest privacy.html terms.html robots.txt sitemap.xml _site/
           cp -R assets icons _site/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

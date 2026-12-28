@@ -589,7 +589,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.7';
+const LOCAL_LOGIN_VERSION='1.0.8';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -1262,7 +1262,7 @@ function openAppShare106(){
     '<div class="share-options106">'+
     (typeof navigator.share==='function'?'<button type="button" class="share-native106" data-share-app-action="native"><span aria-hidden="true">↗</span>'+L('مشاركة عبر تطبيقات الهاتف','Share via your apps')+'</button>':'')+
     '<a class="share-social106" href="https://wa.me/?text='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 wa106" aria-hidden="true">W</span>WhatsApp</a>'+
-    '<a class="share-social106" href="https://t.me/share/url?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 tg106" aria-hidden="true">➤</span>Telegram</a><a class="share-direct107" href="'+escapeUserText(url)+'" target="_blank" rel="noopener noreferrer">'+L('فتح الرابط','Open link')+'</a></div>'+
+    '<a class="share-social106" href="https://t.me/share/url?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 tg106" aria-hidden="true">➤</span>Telegram</a><a class="share-direct107" href="'+escapeUserText(url)+'" target="_blank" rel="noopener noreferrer">'+L('فتح الرابط','Open link')+'</a><a class="share-direct107 share-reader108" href="'+escapeUserText(new URL('read.html',url).href)+'" target="_blank" rel="noopener noreferrer">'+L('فتح رابط القراءة الخفيفة','Open lightweight reader')+'</a></div>'+
     '<p class="share-status106" role="status" aria-live="polite"></p>';
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   dialog.addEventListener('click',async event=>{

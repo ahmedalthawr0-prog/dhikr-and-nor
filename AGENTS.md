@@ -18,6 +18,7 @@ A static bilingual (Arabic RTL / English LTR) adhkar app. Plain HTML + CSS + JS.
 
 ## Files
 - `index.html` – page skeleton (header, main, nav) and script/style tags.
+- `read.html` – self-contained read-only fallback for slow connections. Keep its exact Arabic texts, displayed counts, notes, and sources in sync with the rendered morning/evening cards; no external runtime dependencies.
 - `style.css` – all styles (glass design, themes, splash, home, stats). Image variables `--hday --hnight --hui --hlogo` point to `assets/`. The only selectable photo backgrounds are `assets/interface-valley.jpg` (day) and `assets/evening-desert.jpg` (night); auto mode switches using the device local clock (06:00–17:59 day, 18:00–05:59 night).
 - `app.js` – all app logic and data (see `docs/ARCHITECTURE.md`).
 - `language.js` – local interface translations, bilingual search labels, language preference, and RTL protection for Arabic recitations.
@@ -44,6 +45,6 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current public release: 1.0.7 (clean shared links, legacy-dialog fallbacks, automatic lightweight mode, non-blocking font loading and faster cached startup; all religious content and user data unchanged). Asset/cache revision: 1.0.7-official.
-- Morning/evening list: at most 30 famous adhkar per tab (current: 30 morning, 29 evening). Do not exceed 30.
+Current public release: 1.0.8 (non-blocking first paint, independent read-only morning/evening fallback). Asset/cache revision: 1.0.8-official.
+- Morning/evening list: at most 30 famous adhkar per tab (current rendered cards: 28 morning, 26 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.

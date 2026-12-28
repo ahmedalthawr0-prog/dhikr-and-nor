@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {spawn}=require('node:child_process'),assert=require('node:assert/strict');
 const root=path.resolve(process.env.DHIKR_TEST_ROOT || path.resolve(__dirname,'..')),port=9137,debugPort=9138;
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
+let delayStyles108=false;
 const server=http.createServer((req,res)=>{
   let key=decodeURI(new URL(req.url,'http://127.0.0.1').pathname);
   if(key==='/')key='/index.html';
@@ -11,7 +12,8 @@ const server=http.createServer((req,res)=>{
   if(!file.startsWith(root+path.sep))return res.writeHead(403).end();
   fs.readFile(file,(err,b)=>{
     if(err)return res.writeHead(404).end();
-    res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(b);
+    const deliver=()=>{if(res.destroyed)return;res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(b)};
+    if(delayStyles108&&key==='/style.css')setTimeout(deliver,5500);else deliver();
   });
 });
 const sleep=n=>new Promise(r=>setTimeout(r,n));
@@ -44,6 +46,22 @@ async function main(){
       return o.result.value;
     }
     await send('Page.enable');await send('Runtime.enable');
+    // Slow or unavailable CSS cannot hide the immediate HTML recovery screen.
+    delayStyles108=true;
+    await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/?slow=1'});
+    let painted108=false;
+    for(let i=0;i<20;i++){
+      await sleep(100);
+      painted108=await evalJs(`(()=>{const e=document.getElementById('bootStatus107');return !!e&&e.getBoundingClientRect().height>0&&getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).backgroundColor==='rgb(255, 253, 246)'&&document.documentElement.hasAttribute('data-startup108')&&!document.documentElement.hasAttribute('data-style108')&&e.querySelector('a').getAttribute('href')==='read.html'})()`);
+      if(painted108)break;
+    }
+    assert.ok(painted108,'Initial recovery screen is actually painted while stylesheet is blocked');
+    await send('Emulation.setScriptExecutionDisabled',{value:true});
+    await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/read.html'});
+    await sleep(250);
+    assert.ok(await evalJs("document.querySelectorAll('article').length>0&&!document.querySelector('script,link[rel=stylesheet],img')&&getComputedStyle(document.querySelector('.recitation')).fontSize==='23px'"),'Static reader displays Arabic text with no JavaScript or external rendering dependencies');
+    await send('Emulation.setScriptExecutionDisabled',{value:false});
+    delayStyles108=false;
     await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/?intro=1'});
     let phase=null;
     for(let i=0;i<24;i++){
@@ -62,6 +80,8 @@ async function main(){
     assert.ok(await evalJs("!document.querySelector('#languageChoice103')&&localStorage.getItem('dhikr-ui-language')==='ar'"),'First choice persists even for Arabic');
     assert.ok(await evalJs(`(()=>{const days=[...document.querySelectorAll('.wkr [data-date]')];return days.length===7&&new Date(days[0].dataset.date+'T12:00:00').getDay()===6&&new Date(days[6].dataset.date+'T12:00:00').getDay()===5&&days.find(d=>d.classList.contains('td'))?.dataset.date===fd(new Date())&&getComputedStyle(days[0].parentNode).direction==='rtl'})()`),'Home displays Saturday to Friday, with today highlighted');
     assert.ok(await evalJs("S.showVirtues===true"),'Virtues and references are visible by default');
+    const matches108=await evalJs(`(async()=>{const doc=new DOMParser().parseFromString(await (await fetch('read.html')).text(),'text/html');for(const [period,anchor] of [['m','morning'],['e','evening']]){tab=period;render();const live=[...document.querySelectorAll('#ls .c[data-k]')],stored=[...doc.querySelectorAll('#'+anchor+' article')];if(live.length!==stored.length)return false;for(let i=0;i<live.length;i++){const c=live[i],a=stored[i];if(c.querySelector('.t').textContent!==a.querySelector('.recitation').textContent||c.dataset.n!==a.dataset.count||(c.querySelector('.f').textContent||'')!==(a.querySelector('h3')?.textContent||'')||(c.querySelector('.dhikr-source-note')?.textContent||'')!==(a.querySelector('.note')?.textContent||'')||(c.querySelector('.virtue174')?.innerHTML||'')!==(a.querySelector('.info')?.innerHTML||''))return false;}}tab='h';render();return true})()`);
+    assert.ok(matches108,'All fallback texts, counts, notes and sources match the existing app exactly');
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
     assert.equal(originalDays,1,'Day is counted only once');
     assert.ok(await evalJs("!document.getElementById('shareApp106').hidden"),'App sharing is accessible from Home');
@@ -367,7 +387,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.7-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.8-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

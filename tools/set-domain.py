@@ -9,7 +9,7 @@ root=pathlib.Path(__file__).resolve().parent.parent
 if len(sys.argv)!=2 or not sys.argv[1].startswith('https://'):sys.exit(__doc__)
 new=sys.argv[1].rstrip('/');cfg=root/'site.json';old=json.loads(cfg.read_text())['url']
 n=0
-for f in ('index.html','robots.txt','sitemap.xml','privacy.html','terms.html'):
+for f in ('index.html','read.html','robots.txt','sitemap.xml','privacy.html','terms.html'):
     p=root/f;t=p.read_text(encoding='utf-8')
     if old in t:p.write_text(t.replace(old,new),encoding='utf-8');n+=1
 cfg.write_text(json.dumps({'url':new},indent=2)+'\n')

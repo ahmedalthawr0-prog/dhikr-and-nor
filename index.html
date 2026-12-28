@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-startup108>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.0.7-official"><title>ذكر ونور | Dhikr &amp; Nur</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.0.8-official"><title>ذكر ونور | Dhikr &amp; Nur</title>
 <meta name="description" content="ذكر ونور: أذكار الصباح والمساء والنوم، مسبحة، وردي الخاص، وإحصاءات الالتزام. يعمل على الجوال وبدون إنترنت.">
 <meta name="theme-color" content="#0a2a26">
 <link rel="canonical" href="https://ahmedalthawr0-prog.github.io/dhikr-and-nor/">
@@ -21,6 +21,19 @@
 <meta property="og:image:alt" content="ذكر ونور | Dhikr &amp; Nur">
 <meta name="twitter:card" content="summary_large_image">
 
+<style>
+/* Paint a useful screen from HTML alone; external styles may be delayed or fail. */
+html[data-startup108]{background:#f5f2e9;color:#123e34;font:18px/1.65 Tahoma,Arial,sans-serif}
+html[data-startup108] body{margin:0;background:#f5f2e9;color:#123e34}
+html[data-startup108] body:before,html[data-startup108] body:after{display:none!important}
+html[data-startup108] body > :not(#bootStatus107):not(script){visibility:hidden!important}
+#bootStatus107{position:fixed;z-index:2147483647;top:10%;left:5%;right:5%;margin:0 auto;max-width:440px;padding:22px;box-sizing:border-box;border:1px solid #d5cea9;border-radius:20px;background:#fffdf6!important;color:#123e34!important;text-align:center;line-height:1.75;box-shadow:none}
+#bootStatus107 h2{color:#123e34;font-size:26px;margin:0 0 12px}
+#bootStatus107 a{display:block;color:#fff!important;background:#116350;border-radius:10px;padding:12px;margin:12px 0;text-decoration:none;font-weight:bold}
+#bootStatus107 a[hidden],#bootStatus107 p[hidden]{display:none!important}
+#bootStatus107 a:focus{outline:3px solid #b8892b}
+#bootStatus107 small{display:block;color:#344d45}
+</style>
 <script>
 /* Small ES5-compatible bootstrap: first paint does not depend on remote fonts. */
 (function(){
@@ -50,33 +63,46 @@
   document.addEventListener('DOMContentLoaded',function(){setTimeout(loadFonts,0);});
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=1.0.7-official">
-<script defer src="splash.js?v=1.0.7-official"></script>
-<script defer src="language.js?v=1.0.7-official"></script>
-<script defer src="meanings.js?v=1.0.7-official"></script>
-<script defer src="profile-store.js?v=1.0.7-official"></script>
-<script defer src="app.js?v=1.0.7-official"></script>
-<script defer src="pwa.js?v=1.0.7-official"></script>
+<link rel="stylesheet" href="style.css?v=1.0.8-official" media="print" onload="this.media='all';document.documentElement.setAttribute('data-style108','ready')">
+<script defer src="splash.js?v=1.0.8-official"></script>
+<script defer src="language.js?v=1.0.8-official"></script>
+<script defer src="meanings.js?v=1.0.8-official"></script>
+<script defer src="profile-store.js?v=1.0.8-official"></script>
+<script defer src="app.js?v=1.0.8-official"></script>
+<script defer src="pwa.js?v=1.0.8-official"></script>
 </head>
 <body>
 <header><div class="header-meta101"><div class="d" id="dt"></div><button type="button" id="shareApp106" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>مشاركة التطبيق</span></button></div><h1 id="gr"></h1><div class="pg"><div><i id="pb"></i></div><span id="pt"></span></div></header>
-<main id="ls"><div id="bootStatus107" class="g" style="margin:24px 12px;padding:20px;text-align:center">
+<main id="ls"></main>
+<section id="bootStatus107" aria-label="فتح ذكر ونور">
 <h2>ذكر ونور</h2><p id="bootMessage107" role="status">جارٍ فتح التطبيق… / Loading…</p>
-<p id="bootHelp107" hidden>إذا لم يفتح التطبيق من داخل واتساب أو أي تطبيق آخر، افتح الرابط في متصفح Chrome أو Safari محدث. بياناتك محفوظة على جهازك.<br><span lang="en" dir="ltr">If the app does not open, try an updated Chrome or Safari browser.</span></p>
-<a id="bootRetry107" class="ch on" href="./" hidden>إعادة المحاولة / Try again</a>
-<noscript><p>يلزم تفعيل JavaScript في المتصفح لتشغيل التطبيق. / JavaScript is required.</p></noscript>
-</div></main>
+<a href="read.html">قراءة الأذكار الآن (نسخة خفيفة)</a>
+<small lang="en" dir="ltr">Lightweight Arabic reading — no scripts required.</small>
+<p id="bootHelp107" hidden>لم يكتمل تحميل بعض الملفات. يمكنك قراءة أذكار الصباح والمساء من الرابط أعلاه، أو إعادة المحاولة. بياناتك السابقة لا تتغير.</p>
+<a id="bootRetry107" href="./" hidden>إعادة المحاولة / Try again</a>
+<noscript><p>يمكنك قراءة الأذكار من الرابط أعلاه دون JavaScript.</p></noscript>
+</section>
 <nav id="nv"></nav>
 <script>
-/* A readable recovery screen even when an older embedded browser cannot parse the app. */
-setTimeout(function(){
-  var boot=document.getElementById('bootStatus107');
-  if(!boot)return;
-  var intro=document.getElementById('zn-intro');if(intro&&intro.parentNode)intro.parentNode.removeChild(intro);
-  document.getElementById('bootMessage107').textContent='لم يكتمل تحميل التطبيق / Loading did not finish';
-  document.getElementById('bootHelp107').removeAttribute('hidden');
-  document.getElementById('bootRetry107').removeAttribute('hidden');
-},9000);
+/* Keep the independently rendered recovery UI until both app and styles are ready. */
+(function(){
+  var root=document.documentElement;
+  var timer=setInterval(function(){
+    var boot=document.getElementById('bootStatus107');
+    if(!boot){clearInterval(timer);return;}
+    if(root.getAttribute('data-style108')==='ready'&&document.querySelector('#nv button')&&document.querySelector('#ls').children.length){
+      root.removeAttribute('data-startup108');
+      boot.parentNode.removeChild(boot);
+      clearInterval(timer);
+    }
+  },50);
+  setTimeout(function(){
+    if(!document.getElementById('bootStatus107'))return;
+    document.getElementById('bootMessage107').textContent='لم يكتمل تحميل التطبيق / Loading did not finish';
+    document.getElementById('bootHelp107').removeAttribute('hidden');
+    document.getElementById('bootRetry107').removeAttribute('hidden');
+  },6500);
+})();
 </script>
 </body>
 </html>
