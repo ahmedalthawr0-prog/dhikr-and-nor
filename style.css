@@ -893,3 +893,13 @@ html[data-perf="light"] body[data-active-tab="t"] #ls .z-simple103 #bg::after{tr
 @supports not (background:conic-gradient(red,blue)){
   html[data-perf="light"] body[data-active-tab="t"] #ls .z-simple103 #bg::after{background:none;border:5px solid var(--ok);mask:none;-webkit-mask:none}
 }
+
+/* Published source excerpts, separate from recitation and counting. */
+.dhikr-meaning .published-text109{white-space:pre-wrap;overflow-wrap:anywhere}
+.dhikr-meaning .official-ar109{direction:rtl;text-align:right;font-family:inherit;font-size:1.04em;margin:.5em 0;white-space:pre-wrap}
+.dhikr-meaning details,.dhikr-meaning .official-verse109+.official-verse109{margin-top:.7em}
+.dhikr-meaning summary{cursor:pointer;font-weight:600}
+.dhikr-meaning .official-credit109{font-size:.76em;line-height:1.5;margin-top:.7em;overflow-wrap:anywhere}
+.dhikr-meaning a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.dhikr-meaning small{font-size:.8em}
+.dhikr-meaning.meaning-unavailable109{font-size:.82rem}

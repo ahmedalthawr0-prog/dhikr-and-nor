@@ -327,14 +327,14 @@ async function main(){
     })()`);
     console.log('CATEGORY SOURCE LINK COVERAGE',JSON.stringify(fullSourceCheck));
     assert.deepEqual(fullSourceCheck,{missing:[],invalid:[]},'All other-adhkar cards carry a valid-format direct source link');
-    assert.ok(await evalJs("(()=>{tab='s';render();return document.querySelector('#translationProvenance106')?.textContent.includes('ليست نقلًا حرفيًا')})()"),'Translation provenance is transparently documented');
+    assert.ok(await evalJs("(()=>{tab='s';render();return document.querySelector('#translationProvenance106')?.textContent.includes('QuranEnc.com')})()"),'Translation provenance is transparently documented');
     const coverage=await evalJs(`(()=>{
       const all=[...['m','e'].flatMap(p=>C.filter(x=>!x.only||x.only===p).map(x=>x[p]||x.t)),...G.flatMap(g=>g.i.map(x=>x.t)),...ZL];
-      return {total:all.length, missing:all.filter(t=>!DhikrMeanings.get(t)),unique:DhikrMeanings.size};
+      return {total:all.length, en:all.filter(t=>DhikrMeanings.record(t,'en')).length,nl:all.filter(t=>DhikrMeanings.record(t,'nl')).length,unique:DhikrMeanings.size};
     })()`);
-    console.log('ENGLISH MEANINGS COVERAGE',JSON.stringify({total:coverage.total,unique:coverage.unique,missing:coverage.missing.length}));
+    console.log('ENGLISH MEANINGS COVERAGE',JSON.stringify({total:coverage.total,unique:coverage.unique,en:coverage.en,nl:coverage.nl}));
     assert.equal(coverage.total,210,'All 196 cards and 14 tasbih choices covered');
-    assert.deepEqual(coverage.missing,[],'Every recitation has a matching English meaning');
+    assert.ok(coverage.en>=135&&coverage.nl>=125,'Published source record coverage; unverified cards remain untranslated');
     assert.equal(await evalJs("(()=>{tab='m';render();return !!document.querySelector('.dhikr-meaning')})()"),false,'Automatic mode avoids crowding Arabic cards');
     const arText=await evalJs("(()=>{tab='m';render();return document.querySelector('#ls .c .t').textContent})()");
     const oldData=await evalJs("DhikrStore.getItem('adhkar-v1')");
@@ -347,14 +347,14 @@ async function main(){
     assert.equal(await evalJs("document.querySelector('#ls .c .t').textContent"),arText,'Arabic recitation unchanged in English');
     assert.ok(await evalJs("document.querySelector('#ls .c .t').dir==='rtl'&&document.querySelector('#ls .c .t').lang==='ar'&&document.querySelector('#ls .c .f').textContent==='Ayat al-Kursi'&&document.querySelector('#ls .c [data-cp]').textContent==='Copy'"),'English titles and controls with Arabic RTL recitation');
     assert.ok(await evalJs("Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('Paradise')&&el.querySelector('a.source175'))"),'English virtue and original source link visible');
-    assert.ok(await evalJs("(()=>{const card=document.querySelector('#ls .c');return card.querySelector('.dhikr-meaning')?.lang==='en'&&card.querySelector('.dhikr-meaning')?.dir==='ltr'&&card.querySelector('.dhikr-meaning p').textContent===DhikrMeanings.get(card.querySelector('.t').textContent)})()"),'English meaning is separate and matches original Arabic');
-    assert.ok(await evalJs("(()=>{tab='e';render();return Array.from(document.querySelectorAll('#ls .c')).every(c=>c.querySelector('.dhikr-meaning p')?.textContent===DhikrMeanings.get(c.querySelector('.t').textContent))})()"),'All evening cards show exact corresponding meaning');
+    assert.ok(await evalJs("(()=>{const card=document.querySelector('#ls .c');return card.querySelector('.dhikr-meaning')?.lang==='en'&&card.querySelector('.dhikr-meaning')?.dir==='ltr'&&card.querySelector('.published-text109').textContent===DhikrMeanings.get(card.querySelector('.t').textContent)&&card.querySelector('.official-credit109').textContent.includes('Source: QuranEnc.com')})()"),'English meaning is separate and matches original Arabic');
+    assert.ok(await evalJs("(()=>{tab='e';render();return Array.from(document.querySelectorAll('#ls .c')).every(c=>DhikrMeanings.record(c.querySelector('.t').textContent)?!!c.querySelector('.official-credit109 a'):!!c.querySelector('.meaning-unavailable109'))})()"),'All evening cards show exact corresponding meaning');
     assert.ok(await evalJs("(()=>{tab='t';render();return document.querySelector('.tz .dhikr-meaning p')?.textContent===DhikrMeanings.get(TZ.l)})()"),'Tasbih has a meaning for the selected recitation');
     await evalJs("document.querySelector('#nv [data-t=o]').click()");
     assert.deepEqual(await evalJs("G.filter(g=>DhikrLocale.english(g.g)===g.g).map(g=>g.g)"),[],'Every existing category has an English title');
     await evalJs("(()=>{let q=document.getElementById('qs');q.value='Ayyub';q.dispatchEvent(new Event('input',{bubbles:true}))})()");
     assert.ok(await evalJs("(()=>{const i=G.findIndex(g=>g.i.some(x=>x.f==='دعاء أيوب'));return !!document.querySelector('#ls [data-act=\\\"oc:'+i+'\\\"]')&&!document.querySelector('#ls .c[data-k]')})()"),'English title search returns the matching category tile');
-    assert.ok(await evalJs("(()=>{let q=document.getElementById('qs');q.value='hardship has touched me';q.dispatchEvent(new Event('input',{bubbles:true}));const i=G.findIndex(g=>g.i.some(x=>x.f==='دعاء أيوب'));const tile=document.querySelector('#ls [data-act=\\\"oc:'+i+'\\\"]');if(!tile||document.querySelector('#ls .c[data-k]'))return false;tile.click();return QS===''&&Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')})()"),'English meaning search returns the category; opening it reveals the correct dhikr');
+    assert.ok(await evalJs("(()=>{let q=document.getElementById('qs');q.value='struck by adversity';q.dispatchEvent(new Event('input',{bubbles:true}));const i=G.findIndex(g=>g.i.some(x=>x.f==='دعاء أيوب'));const tile=document.querySelector('#ls [data-act=\\\"oc:'+i+'\\\"]');if(!tile||document.querySelector('#ls .c[data-k]'))return false;tile.click();return QS===''&&Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')})()"),'English meaning search returns the category; opening it reveals the correct dhikr');
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-s=\\\"meanings:off\\\"]').click();document.querySelector('#nv [data-t=m]').click()");
     assert.ok(await evalJs("!document.querySelector('.dhikr-meaning')&&!!document.querySelector('.virtue174')"),'Meanings can be disabled independently from source links');
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-ui-language=ar]').click()");
@@ -362,6 +362,10 @@ async function main(){
     assert.ok(await evalJs("document.documentElement.lang==='ar'&&document.documentElement.dir==='rtl'&&document.querySelector('#nv [data-t=s]').textContent.trim()==='الإعدادات'"),'Can return to Arabic without changing content');
     await evalJs("document.querySelector('[data-s=\\\"meanings:on\\\"]').click();document.querySelector('#nv [data-t=m]').click()");
     assert.ok(await evalJs("document.querySelector('.dhikr-meaning')?.lang==='en'&&document.querySelector('.c .t').lang==='ar'"),'Arabic interface can display English meanings on request');
+    await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-s=\"meaningLanguage109:nl\"]').click();document.querySelector('#nv [data-t=m]').click()");
+    assert.ok(await evalJs("(()=>{const card=document.querySelector('#ls .c');return S.meaningLanguage109==='nl'&&card.querySelector('.dhikr-meaning').lang==='nl'&&card.querySelector('.published-text109').textContent===DhikrMeanings.get(card.querySelector('.t').textContent,'nl')&&card.querySelector('.official-credit109').textContent.includes('2.0.10')})()"),'Dutch source selection and edition are accurate');
+    assert.ok(await evalJs("(()=>{const c=document.querySelector('#ls .c'),k=c.dataset.k,before=st.c[k]||0;const section=c.querySelector('.dhikr-meaning');section.querySelector('summary')?.click();section.querySelector('strong').click();return (st.c[k]||0)===before})()"),'Published translation controls do not increment the recitation');
+    await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-s=\"meaningLanguage109:en\"]').click();document.querySelector('#nv [data-t=m]').click()");
     // Real output in light mode, including a webview without native dialog support.
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-performance107=light]').click()");
     assert.ok(await evalJs("document.documentElement.dataset.perf==='light'&&getComputedStyle(document.getElementById('bgi')).display==='none'&&localStorage.getItem('dhikr-performance-mode')==='light'"),'Light mode persists and suppresses photographic background');
@@ -387,7 +391,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.8-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.9-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

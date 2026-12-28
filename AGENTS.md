@@ -22,7 +22,7 @@ A static bilingual (Arabic RTL / English LTR) adhkar app. Plain HTML + CSS + JS.
 - `style.css` – all styles (glass design, themes, splash, home, stats). Image variables `--hday --hnight --hui --hlogo` point to `assets/`. The only selectable photo backgrounds are `assets/interface-valley.jpg` (day) and `assets/evening-desert.jpg` (night); auto mode switches using the device local clock (06:00–17:59 day, 18:00–05:59 night).
 - `app.js` – all app logic and data (see `docs/ARCHITECTURE.md`).
 - `language.js` – local interface translations, bilingual search labels, language preference, and RTL protection for Arabic recitations.
-- `meanings.js` – English renderings of the exact displayed Arabic texts; separate from recitation, matched by text instead of list positions; explanatory renderings, not verbatim quotations from named published translations.
+- `meanings.js` – Published QuranEnc, HadeethEnc and IslamHouse records only, matched to existing Arabic texts; distinguish full source context from direct translations, never guess missing translations. Verify before every release using tools/check-published-content.py.
 - `splash.js` – animated logo intro (logo only, mandatory, no settings). Must load first.
 - `sw.js` + `pwa.js` + `manifest.webmanifest` + `icons/` – offline/installable PWA. Bump `CACHE` in `sw.js` on every release; add any new file to `CORE` in `sw.js` and to the `cp` line in `.github/workflows/pages.yml`.
 - `privacy.html`, `terms.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.json`, `tools/set-domain.py` – official-site files. Change the public address only with `python3 tools/set-domain.py <https-url>`. Placeholders `[ضع بريد التواصل هنا]` must be filled by the owner.
@@ -33,7 +33,7 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 
 ## Content rules (owner decisions — do not undo)
 - Arabic text with full tashkeel. Quran verses must match the Uthmani text exactly.
-- The interface may be English or Arabic; Quran and dhikr recitations always remain Arabic. English renderings of the meanings may be displayed separately according to the reader’s settings; do not present them as an authoritative replacement for the Arabic. Established benefits and direct source links are enabled by default, with a user-controlled visibility setting.
+- The interface may be English or Arabic; Quran and dhikr recitations always remain Arabic. Published English or Dutch translations may be displayed separately according to the reader’s settings; do not present them as an authoritative replacement for the Arabic. Established benefits and direct source links are enabled by default, with a user-controlled visibility setting.
 - Do not add or delete adhkar unless asked. Morning-only / evening-only items use `only:'m'|'e'`. Tasbih (100) and istighfar (100) stay last in the morning/evening list.
 - Do not add tracking, ads, accounts, or network calls.
 
@@ -45,6 +45,6 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current public release: 1.0.8 (non-blocking first paint, independent read-only morning/evening fallback). Asset/cache revision: 1.0.8-official.
+Current public release: 1.0.9 (first phase of independently sourced published translations and non-blocking Arabic fallback). Asset/cache revision: 1.0.9-official.
 - Morning/evening list: at most 30 famous adhkar per tab (current rendered cards: 28 morning, 26 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.

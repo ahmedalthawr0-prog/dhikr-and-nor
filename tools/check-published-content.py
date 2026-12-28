@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Verify the bundled source snapshot; fail closed if a publisher changes the files."""
+import argparse,csv,hashlib,json,re,subprocess,tempfile,urllib.request
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+arg=argparse.ArgumentParser()
+arg.add_argument('--local-sources',type=Path,help='Use previously downloaded official source files for offline verification')
+args=arg.parse_args()
+raw=(root/'meanings.js').read_text(encoding='utf-8')
+data=json.loads(raw.split('const data=',1)[1].split(';\n  const key=',1)[0])
+md=data['metadata']
+def check(ok,message):
+ if not ok: raise SystemExit('FAIL: '+message)
+def fetch(url,dest):
+ req=urllib.request.Request(url,headers={'User-Agent':'DhikrAndNur-content-check/1.0'})
+ with urllib.request.urlopen(req,timeout=60) as res, dest.open('wb') as out:
+  while chunk:=res.read(2**20):out.write(chunk)
+def csvrows(p):
+ with p.open(encoding='utf-8-sig',newline='') as f:
+  r=csv.reader(f);meta=next(r)[0];header=next(r)
+  return meta,{x[0]:dict(zip(header,x)) for x in r if len(x)==len(header) and x[0].isdigit()}
+with tempfile.TemporaryDirectory() as tmp:
+ path=args.local_sources or Path(tmp)
+ urls={f'hisn-{l}.'+('docx' if l=='ar' else 'pdf'):v['download'] for l,v in md['hisn'].items()}
+ urls.update({v['key']+'.csv':v['download'] for v in md['quran'].values()})
+ urls.update({f'hadeeth-{l}.csv':f'https://hadeethenc.com/en/browse/download/{l}/csv' for l in ['ar','en','nl']})
+ urls['quran-versions.json']='https://quranenc.com/api/v1/translations/list'
+ if not args.local_sources:
+  for name,url in urls.items():fetch(url,path/name)
+ for name,expected in md['sha256'].items():
+  check(hashlib.sha256((path/name).read_bytes()).hexdigest()==expected,'Publisher file changed: '+name)
+ versions={x['key']:x['version'] for x in json.loads((path/'quran-versions.json').read_text())['translations']}
+ q={};h={};book={}
+ for l,m in md['quran'].items():
+  check(versions[m['key']]==m['version'],'New Quran translation version '+l)
+  meta,items=csvrows(path/(m['key']+'.csv'))
+  q[l]={(int(x['sura']),int(x['aya'])):x for x in items.values()}
+ for l,m in md['hadith'].items():
+  meta,h[l]=csvrows(path/f'hadeeth-{l}.csv')
+  check('(v'+m['version']+')' in meta,'New hadith version '+l)
+  book[l]=subprocess.check_output(['pdftotext','-layout',str(path/f'hisn-{l}.pdf'),'-']).decode('utf-8').split('\f')
+ seen=set()
+ for key,entries in data['entries']:
+  for lang,i in entries:
+   if (lang,i) in seen:continue
+   seen.add((lang,i));r=data['records'][i];kind=r['kind']
+   if kind=='quran':
+    for v in r['verses']:
+     x=q[lang][r['sura'],v[0]]
+     check(v[2]==x['translation'] and v[3]==x['footnotes'],f'Quran {lang} {r["sura"]}:{v[0]}')
+   elif kind=='hadith':
+    x=h[lang][r['id']]
+    for k,j in [('title','title'),('arabicTitle','title_ar'),('arabic','hadith_text_ar'),('text','hadith_text'),('grade','grade'),('gradeAr','grade_ar'),('ref','takhrij'),('refAr','takhrij_ar'),('link','link')]:
+     check(r[k]==x[j],f'Hadith {lang} {r["id"]} {k}')
+   elif kind=='hisn':
+    lines=[]
+    for p,a,b in r['spans']:
+     for line in book[lang][p-1].splitlines()[a:b+1]:
+      line=line.strip()
+      if not line or re.fullmatch(r'\d+',line):continue
+      line=re.sub(r'^\d+\s{2,}(?=\D)','',line)
+      line=re.sub(r'\s{2,}\d+$','',line)
+      lines.append(line)
+    check(' '.join(' '.join(lines).split())==r['text'],f'Hisn {lang} {r["entry"]}')
+   else:check(False,'Unknown record kind')
+ print(f'PASS: {len(seen)} language/source records reproduce the published source texts, metadata and source-file fingerprints.')
