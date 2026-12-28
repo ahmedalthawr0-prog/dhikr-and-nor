@@ -1,18 +1,24 @@
-/* ذكر ونور — PWA 1.0.6: تحديث موثوق دون حذف بيانات localStorage. */
-const CACHE='dhikr-wa-nur-v1.0.6-official-privacy';
+/* ذكر ونور — PWA 1.0.7: fast cached startup, scoped offline fallback, no data deletion. */
+const VERSION='1.0.7-official';
+const CACHE='dhikr-wa-nur-v1.0.7-official';
 const CORE=['./','index.html','style.css','app.js','language.js','meanings.js','profile-store.js','splash.js','pwa.js','manifest.webmanifest','privacy.html','terms.html','assets/logo.jpg','assets/home-banner.svg','assets/launch-dawn-hq.webp','assets/launch-ready-hq.webp','assets/favicon.jpg','assets/interface-valley.jpg','assets/evening-desert.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/maskable-512.png'];
+const REQUIRED=['index.html','style.css','app.js','language.js','meanings.js','profile-store.js','splash.js','pwa.js'];
+const SCOPE=new URL(self.registration.scope);
+const asURL=p=>new URL(p,SCOPE).href;
+const READY=new Set(CORE.map(asURL));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
-    await Promise.all(CORE.map(async path=>{
-      try{
-        const request=new Request(new URL(path,self.registration.scope),{cache:'reload'});
-        const response=await fetch(request);
-        if(response.ok)await cache.put(request,response.clone());
-      }catch(_){/* Individual optional file failures do not block an update. */}
-    }));
-    const required=await Promise.all(['index.html','app.js','language.js','meanings.js','profile-store.js','style.css'].map(p=>cache.match(new URL(p,self.registration.scope))));
-    if(required.some(r=>!r))throw Error('Required app files were not cached');
+    async function add(path){
+      const request=new Request(asURL(path),{cache:'reload'});
+      const response=await fetch(request);
+      if(!response.ok)throw Error('Failed to cache '+path);
+      await cache.put(request,response.clone());
+    }
+    // Cache the small shell first, then optional graphics in small batches.
+    for(let i=0;i<REQUIRED.length;i+=3)await Promise.all(REQUIRED.slice(i,i+3).map(add));
+    const optional=CORE.filter(p=>!REQUIRED.includes(p));
+    for(let i=0;i<optional.length;i+=3)await Promise.all(optional.slice(i,i+3).map(p=>add(p).catch(()=>{})));
     await self.skipWaiting();
   })());
 });
@@ -24,25 +30,29 @@ self.addEventListener('activate',event=>{
   })());
 });
 self.addEventListener('fetch',event=>{
-  const request=event.request;
-  if(request.method!=='GET'||new URL(request.url).origin!==location.origin)return;
+  const request=event.request,url=new URL(request.url);
+  if(request.method!=='GET'||url.origin!==SCOPE.origin||!url.pathname.startsWith(SCOPE.pathname))return;
+  const isHome=url.pathname===SCOPE.pathname||url.pathname===new URL('index.html',SCOPE).pathname;
+  const clean=new URL(url.href);clean.search='';clean.hash='';
+  const versioned=url.searchParams.get('v')===VERSION;
+  const known=READY.has(clean.href);
+  const image=/\.(png|jpg|webp|svg)$/.test(url.pathname);
   event.respondWith((async()=>{
+    let cache;try{cache=await caches.open(CACHE)}catch(_){return fetch(request)}
+    const cacheKey=request.mode==='navigate'&&isHome?asURL('index.html'):(known&&(versioned||!url.search||image)?clean.href:request);
+    const cached=await cache.match(cacheKey).catch(()=>null);
+    // Versioned runtime files and images need no network round trip after install.
+    if(cached&&request.mode!=='navigate'&&known&&(versioned||!url.search||image))return cached;
+    // Keep an already-installed copy usable on slow connections or temporary 5xx errors.
+    const controller=typeof AbortController==='function'&&cached?new AbortController():null;
+    const timeout=controller?setTimeout(()=>controller.abort(),3000):null;
     try{
-      const response=await fetch(request,request.mode==='navigate'?{cache:'no-store'}:undefined);
-      if(response.ok){
-        const copy=response.clone();
-        event.waitUntil(caches.open(CACHE).then(c=>c.put(request,copy)).catch(()=>{}));
-      }
+      const response=await fetch(request,{cache:request.mode==='navigate'?'no-cache':'default',...(controller?{signal:controller.signal}:{})});
+      if(response.ok){const copy=response.clone();event.waitUntil(cache.put(cacheKey,copy).catch(()=>{}));return response}
+      if(cached&&response.status>=500)return cached;
       return response;
-    }catch(_){
-      const cached=await caches.match(request,{ignoreSearch:true});
-      if(cached)return cached;
-      if(request.mode==='navigate'){
-        const index=await caches.match(new URL('index.html',self.registration.scope));
-        if(index)return index;
-      }
-      return Response.error();
-    }
+    }catch(_){if(cached)return cached;return Response.error()}
+    finally{if(timeout!==null)clearTimeout(timeout)}
   })());
 });
 self.addEventListener('notificationclick',event=>{

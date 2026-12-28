@@ -19,7 +19,8 @@ async function getTabs(){const r=await fetch('http://127.0.0.1:'+debugPort+'/jso
 async function main(){
   await new Promise(resolve=>server.listen(port,'127.0.0.1',resolve));
   const chrome=process.env.CHROME_BIN||'/usr/bin/google-chrome';
-  const child=spawn(chrome,['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--remote-allow-origins=*','--remote-debugging-port='+debugPort,'--user-data-dir=/tmp/dhikr-smoke-'+process.pid,'--window-size=420,900','about:blank'],{stdio:'ignore'});
+  const profile=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'dhikr-smoke-'));
+  const child=spawn(chrome,['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--remote-allow-origins=*','--remote-debugging-port='+debugPort,'--user-data-dir='+profile,'--window-size=420,900','about:blank'],{stdio:'ignore'});
   try{
     let page;
     for(let i=0;i<80;i++){try{page=(await getTabs()).find(x=>x.type==='page');if(page)break}catch(_){}await sleep(250)}
@@ -55,6 +56,7 @@ async function main(){
     await sleep(2600);
     const ready=await evalJs("({tab,ui:!!document.querySelector('#nv button'),day:DY.includes(fd(new Date())),intro:!!document.querySelector('#zn-intro'),portable:!!document.querySelector('#portableData17')})");
     assert.ok(ready.ui&&ready.day&&!ready.intro,'Opening alone counts a daily visit');
+    for(let i=0;i<20;i++){if(await evalJs("!!document.querySelector('#languageChoice103[open]')"))break;await sleep(100)}
     assert.ok(await evalJs("document.querySelector('#languageChoice103')?.open&&document.querySelectorAll('[data-first-language]').length===2&&!document.querySelector('header [data-ui-language]')"),'First opening offers two languages, no header language button');
     await evalJs("document.querySelector('[data-first-language=ar]').click()");
     assert.ok(await evalJs("!document.querySelector('#languageChoice103')&&localStorage.getItem('dhikr-ui-language')==='ar'"),'First choice persists even for Arabic');
@@ -340,8 +342,45 @@ async function main(){
     assert.ok(await evalJs("document.documentElement.lang==='ar'&&document.documentElement.dir==='rtl'&&document.querySelector('#nv [data-t=s]').textContent.trim()==='الإعدادات'"),'Can return to Arabic without changing content');
     await evalJs("document.querySelector('[data-s=\\\"meanings:on\\\"]').click();document.querySelector('#nv [data-t=m]').click()");
     assert.ok(await evalJs("document.querySelector('.dhikr-meaning')?.lang==='en'&&document.querySelector('.c .t').lang==='ar'"),'Arabic interface can display English meanings on request');
+    // Real output in light mode, including a webview without native dialog support.
+    await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-performance107=light]').click()");
+    assert.ok(await evalJs("document.documentElement.dataset.perf==='light'&&getComputedStyle(document.getElementById('bgi')).display==='none'&&localStorage.getItem('dhikr-performance-mode')==='light'"),'Light mode persists and suppresses photographic background');
+    await evalJs("document.querySelector('#nv [data-t=m]').click()");
+    assert.ok(await evalJs("!!document.querySelector('#ls .c .t')&&getComputedStyle(document.querySelector('#ls .c')).backdropFilter==='none'"),'Readable original adhkar in light mode');
+    await evalJs("tab='t';setTasbih(0);render();const beforeLight107=TZ.n;document.getElementById('bg').click()");
+    assert.equal(await evalJs("TZ.n"),await evalJs("beforeLight107+1"),'Light mode tasbih still counts');
+    await evalJs("tab='h';render();HTMLDialogElement.prototype.showModal=undefined;document.getElementById('shareApp106').click()");
+    assert.ok(await evalJs(`(()=>{const d=document.getElementById('appShareSheet106'),url=appShareUrl106();return d.classList.contains('dialog-fallback107')&&d.hasAttribute('open')&&d.querySelector('.share-direct107').href===url&&new URL(d.querySelector('a[href^="https://wa.me/"]').href).searchParams.get('text')===url&&new URL(d.querySelector('a[href^="https://t.me/"]').href).searchParams.get('url')===url})()`),'Legacy webview sharing sends the exact clean URL only');
+    await evalJs("document.querySelector('[data-share-app-action=close]').click()");
+    assert.ok(await evalJs("!document.getElementById('appShareSheet106')&&!document.querySelector('.dialog-shade107')"),'Fallback share dialog and shade close fully');
+    await evalJs("Object.hasOwn=undefined;history.replaceState({},'','#evening');routeFromHash17()");
+    assert.equal(await evalJs("tab"),'e','Deep links work without Object.hasOwn');
+    const init=await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:2});HTMLDialogElement.prototype.showModal=undefined;Object.hasOwn=undefined;window.queueMicrotask=undefined;"});
+    // Test browser only: a new visitor, without touching any real user data.
+    await evalJs("localStorage.clear();sessionStorage.clear()");
+    await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/?fresh=1#morning'});
+    await sleep(2200);
+    assert.ok(await evalJs("document.documentElement.dataset.perf==='light'&&document.querySelector('#languageChoice103.dialog-fallback107[open]')&&tab==='m'"),'Shared deep link opens for a fresh low-memory visitor without native dialogs');
+    await evalJs("document.querySelector('[data-first-language=ar]').click()");
+    assert.ok(await evalJs("!document.querySelector('#languageChoice103')&&!!document.querySelector('#ls .c[data-k]')"),'Fresh visitor can choose language and read adhkar');
+    await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:init.identifier});
+    // Verify the deployed shell works without a connection after initial caching.
+    let cached107=false;
+    for(let i=0;i<36;i++){
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.7-official')).match(new URL('index.html',location.href))))()");
+      if(cached107)break;
+      await sleep(350);
+    }
+    assert.ok(cached107,'Service worker has cached the app shell');
+    await send('Network.enable');
+    await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+    await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/?offline=1#morning'});
+    await sleep(2300);
+    assert.ok(await evalJs("tab==='m'&&!!document.querySelector('#ls .c[data-k]')&&!document.querySelector('#bootStatus107')"),'Previously loaded shared deep link opens offline');
+    await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
     ws.close();
-    console.log('PASS: daily visits, tap/keyboard-only card counting, separated benefits and references, backups and app navigation.');
+    console.log('PASS: daily visits, tap/keyboard-only card counting, separated benefits and references, backups, app navigation and low-resource webview sharing.');
+
   }finally{child.kill('SIGTERM');server.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;server.close()});

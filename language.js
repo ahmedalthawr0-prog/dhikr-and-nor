@@ -111,7 +111,7 @@ const DhikrLocale=(()=>{
   let pending=false;
   function refresh(){
     if(pending)return;
-    pending=true;queueMicrotask(()=>{pending=false;localize()});
+    pending=true;Promise.resolve().then(()=>{pending=false;localize()});
   }
   document.addEventListener('DOMContentLoaded',()=>{
     localize();

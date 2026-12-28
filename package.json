@@ -1,6 +1,6 @@
 {
   "name": "dhikr-and-nor",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "private": true,
   "scripts": {
     "build:pages": "node tools/build-public.cjs"

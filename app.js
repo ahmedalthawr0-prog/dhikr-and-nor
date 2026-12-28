@@ -33,7 +33,7 @@ const G=[
 {g:"الطهارة والمسجد",i:[{f:"دخول الخلاء",n:1,s:"البخاري ومسلم",t:"بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ"},{f:"الخروج من الخلاء",n:1,s:"أبو داود والترمذي",t:"غُفْرَانَكَ"},{f:"بعد الوضوء",n:1,s:"صحيح مسلم",t:"أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"},{f:"دخول المسجد",n:1,s:"صحيح مسلم",t:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ"},{f:"الخروج من المسجد",n:1,s:"صحيح مسلم",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ"},{f:"بعد الأذان",n:1,s:"صحيح البخاري",t:"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ"}]},{g:"أذكار الصلاة",i:[{f:"الركوع",n:3,s:"صحيح مسلم",t:"سُبْحَانَ رَبِّيَ الْعَظِيمِ"},{f:"الرفع من الركوع",n:1,s:"صحيح البخاري",t:"سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ"},{f:"السجود",n:3,s:"صحيح مسلم",t:"سُبْحَانَ رَبِّيَ الْأَعْلَى"},{f:"بين السجدتين",n:1,s:"أبو داود والنسائي",t:"رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي"},{f:"الصلاة الإبراهيمية",n:1,s:"متفق عليه (بألفاظ متقاربة)",t:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ"}]},{g:"الطعام والسفر",i:[{f:"قبل الطعام",n:1,s:"أبو داود والترمذي",t:"بِسْمِ اللَّهِ"},{f:"بعد الطعام",n:1,s:"أبو داود والترمذي · حسّنه الألباني",t:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ"},{f:"عند الإفطار",n:1,s:"أبو داود · حسّنه الألباني",t:"ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ"},{f:"دعاء الركوب والسفر",n:1,s:"صحيح مسلم",t:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ. اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى"}]},{g:"الهمّ والمصيبة والغضب والمرض",i:[{f:"دعاء الهمّ والحزن والدَّيْن",n:1,s:"صحيح البخاري",t:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ"},{f:"دعاء ذي النون",n:1,s:"الأنبياء ٨٧ · "+Q,t:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ"},{f:"عند المصيبة",n:1,s:"صحيح مسلم",t:"إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا"},{f:"عند الغضب",n:1,s:"البخاري ومسلم",t:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ"},{f:"رقية المريض (ضع يدك على موضع الألم)",n:7,s:"صحيح مسلم",t:"أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ"}]},{g:"أدعية قرآنية جامعة",i:[{n:1,s:"البقرة ٢٠١ · "+Q,t:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"},{n:1,s:"الأعراف ٢٣ · "+Q,t:"رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ"},{n:1,s:"طه ٢٥–٢٦ · "+Q,t:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي"},{n:1,s:"طه ١١٤ · "+Q,t:"رَبِّ زِدْنِي عِلْمًا"},{n:1,s:"الإسراء ٢٤ · "+Q,t:"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"},{n:1,s:"الفرقان ٧٤ · "+Q,t:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا"},{n:1,s:"نوح ٢٨ · "+Q,t:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ"}]},{g:"أدعية نبوية جامعة",i:[{n:1,s:"الترمذي · صحّحه الألباني",t:"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"},{n:1,s:"صحيح مسلم",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى"},{n:1,s:"صحيح مسلم",t:"اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ"},{n:1,s:"أبو داود والنسائي · صحّحه الألباني",t:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ"},{f:"دعاء ليلة القدر",n:1,s:"الترمذي · صحّحه الألباني",t:"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"}]},{g:"أحبّ الذكر وأثقله",i:[{f:"الباقيات الصالحات",n:10,s:"صحيح مسلم (أحب الكلام إلى الله)",t:"سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ"},{f:"كلمتان خفيفتان على اللسان",n:10,s:"البخاري ومسلم",t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ"},{f:"الاستغفار",n:3,s:"أبو داود والترمذي · صحّحه الألباني",t:"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ"}]},{g:"ذكر مطلق (العدد اختياري)",i:[{f:"كنز من كنوز الجنة",n:100,s:"متفق عليه",t:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"}]}
 ];
 const TABS=[["m","☀️ الصباح"],["e","🌙 المساء"],["o","✨ أخرى"]];
-const ar=n=>Number(n).toLocaleString('ar-EG');TABS.length=0;TABS.push(['m','الصباح'],['e','المساء'],['o','أذكار'],['t','المسبحة'],['s','الإعدادات']);const TH={z:{n:'زمردي',l:['#0f6b57','#d9efe8','#f6f3ec','#fffdf8'],d:['#4fc3a3','#1f3a32','#0f1714','#17221e']},b:{n:'أزرق',l:['#1f5fa8','#dce9f7','#f2f5f9','#ffffff'],d:['#6fb1ee','#1d3248','#0e141b','#16202b']},p:{n:'بنفسجي',l:['#6d3fa0','#ece1f6','#f6f2f9','#ffffff'],d:['#b995e3','#2e2340','#130f1a','#1c1626']},g:{n:'عنبري',l:['#a8680f','#f5e6c8','#faf5ea','#fffcf4'],d:['#e5b04d','#3b2f17','#16120a','#211b0f']},r:{n:'وردي',l:['#b83a64','#f8dde6','#fbf3f6','#ffffff'],d:['#ee86a8','#402030','#180f13','#22161b']},s:{n:'فحمي',l:['#3d4a52','#e3e8eb','#f1f3f4','#ffffff'],d:['#9db2bd','#26323a','#0e1113','#171c20']}};const FN={a:['أميري','Amiri'],n:['نسخ','Noto Naskh Arabic'],y:['النظام','system-ui,-apple-system,sans-serif']};const SD={th:'z',md:'auto',fs:1,fn:'a',vib:true,src:true,cardStyle:'original',stepMode:true,showVirtues:true,meanings:'auto'};let S={...SD};try{Object.assign(S,JSON.parse(DhikrStore.getItem('adhkar-set')||'{}'))}catch(e){}if(S.cardStyle==='classic'||S.cardStyle==='glass')S.cardStyle='original';try{const flag='dhikr-original-card-default-1.3.9';if(DhikrStore.getItem(flag)!=='1'){S.cardStyle='original';DhikrStore.setItem('adhkar-set',JSON.stringify(S));DhikrStore.setItem(flag,'1')}}catch(_){S.cardStyle='original'}const sv=()=>{try{DhikrStore.setItem('adhkar-set',JSON.stringify(S))}catch(e){}};if(!S.virtueDefault101){S.virtueDefault101=true;S.showVirtues=true;sv()}if(!S.stepVisibilityDefault17||!S.stableReading175){S.stableReading175=true;S.stepVisibilityDefault17=true;sv()}if(!S.stepHideAll103){S.stepHideAll103=true;S.stepMode=true;sv()}const autoNightAtTime=()=>{const h=new Date().getHours();return h>=17||h<6};function ap(){document.documentElement.dataset.cardStyle=['original','royal'].includes(S.cardStyle)?S.cardStyle:'original';const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)').matches,dk=S.md==='dark'||S.md==='oled'||(S.md==='auto'&&autoNightAtTime())||(S.md==='system'&&mq),t=TH[S.th]||TH.z,c=dk?t.d:t.l,o=S.md==='oled',v={'--acc':c[0],'--acc2':c[1],'--bg':o?'#000':c[2],'--card':o?'#0b0b0b':c[3],'--ink':dk?'#eae6da':'#1d2b26','--mut':dk?'#c5d4cb':'#53645b','--ok':dk?'#e0b552':'#b8892b','--bd':'color-mix(in srgb,'+c[0]+' 22%,transparent)','--fs':S.fs};for(const k in v)R.style.setProperty(k,v[k]);R.dataset.theme=dk?'dark':'light';R.dataset.appliedMode=S.md;R.style.colorScheme=dk?'dark':'light';R.style.setProperty('--dhikr-font',FN[S.fn][1]+',serif');document.body.style.fontFamily=FN[S.fn][1]+',serif'}ap();try{const colorMQ=matchMedia('(prefers-color-scheme: dark)');if(colorMQ.addEventListener)colorMQ.addEventListener('change',ap);else if(colorMQ.addListener)colorMQ.addListener(ap)}catch(e){}{const h=new Date().getHours();document.getElementById('gr').textContent=h<12?'صباح الخير':h<17?'نهارك سعيد':'مساء الخير'}
+const ar=n=>Number(n).toLocaleString('ar-EG');TABS.length=0;TABS.push(['m','الصباح'],['e','المساء'],['o','أذكار'],['t','المسبحة'],['s','الإعدادات']);const TH={z:{n:'زمردي',l:['#0f6b57','#d9efe8','#f6f3ec','#fffdf8'],d:['#4fc3a3','#1f3a32','#0f1714','#17221e']},b:{n:'أزرق',l:['#1f5fa8','#dce9f7','#f2f5f9','#ffffff'],d:['#6fb1ee','#1d3248','#0e141b','#16202b']},p:{n:'بنفسجي',l:['#6d3fa0','#ece1f6','#f6f2f9','#ffffff'],d:['#b995e3','#2e2340','#130f1a','#1c1626']},g:{n:'عنبري',l:['#a8680f','#f5e6c8','#faf5ea','#fffcf4'],d:['#e5b04d','#3b2f17','#16120a','#211b0f']},r:{n:'وردي',l:['#b83a64','#f8dde6','#fbf3f6','#ffffff'],d:['#ee86a8','#402030','#180f13','#22161b']},s:{n:'فحمي',l:['#3d4a52','#e3e8eb','#f1f3f4','#ffffff'],d:['#9db2bd','#26323a','#0e1113','#171c20']}};const FN={a:['أميري','Amiri'],n:['نسخ','Noto Naskh Arabic'],y:['النظام','system-ui,-apple-system,sans-serif']};const SD={th:'z',md:'auto',fs:1,fn:'a',vib:true,src:true,cardStyle:'original',stepMode:true,showVirtues:true,meanings:'auto'};let S={...SD};try{Object.assign(S,JSON.parse(DhikrStore.getItem('adhkar-set')||'{}'))}catch(e){}if(S.cardStyle==='classic'||S.cardStyle==='glass')S.cardStyle='original';try{const flag='dhikr-original-card-default-1.3.9';if(DhikrStore.getItem(flag)!=='1'){S.cardStyle='original';DhikrStore.setItem('adhkar-set',JSON.stringify(S));DhikrStore.setItem(flag,'1')}}catch(_){S.cardStyle='original'}const sv=()=>{try{DhikrStore.setItem('adhkar-set',JSON.stringify(S))}catch(e){}};if(!S.virtueDefault101){S.virtueDefault101=true;S.showVirtues=true;sv()}if(!S.stepVisibilityDefault17||!S.stableReading175){S.stableReading175=true;S.stepVisibilityDefault17=true;sv()}if(!S.stepHideAll103){S.stepHideAll103=true;S.stepMode=true;sv()}const autoNightAtTime=()=>{const h=new Date().getHours();return h>=17||h<6};function ap(){document.documentElement.dataset.cardStyle=['original','royal'].includes(S.cardStyle)?S.cardStyle:'original';const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)').matches,dk=S.md==='dark'||S.md==='oled'||(S.md==='auto'&&autoNightAtTime())||(S.md==='system'&&mq),t=TH[S.th]||TH.z,c=dk?t.d:t.l,o=S.md==='oled',v={'--acc':c[0],'--acc2':c[1],'--bg':o?'#000':c[2],'--card':o?'#0b0b0b':c[3],'--ink':dk?'#eae6da':'#1d2b26','--mut':dk?'#c5d4cb':'#53645b','--ok':dk?'#e0b552':'#b8892b','--bd':typeof CSS!=='undefined'&&CSS.supports&&CSS.supports('color','color-mix(in srgb, red, blue)')?'color-mix(in srgb,'+c[0]+' 22%,transparent)':dk?'#40534a':'#d9dfd9','--fs':S.fs};for(const k in v)R.style.setProperty(k,v[k]);R.dataset.theme=dk?'dark':'light';R.dataset.appliedMode=S.md;R.style.colorScheme=dk?'dark':'light';R.style.setProperty('--dhikr-font',FN[S.fn][1]+',serif');document.body.style.fontFamily=FN[S.fn][1]+',serif'}ap();try{const colorMQ=matchMedia('(prefers-color-scheme: dark)');if(colorMQ.addEventListener)colorMQ.addEventListener('change',ap);else if(colorMQ.addListener)colorMQ.addListener(ap)}catch(e){}{const h=new Date().getHours();document.getElementById('gr').textContent=h<12?'صباح الخير':h<17?'نهارك سعيد':'مساء الخير'}
 C.splice(7,0,{n:1,s:'أبو داود والترمذي · صحيح',t:'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ'},{only:'m',n:3,s:'صحيح مسلم · وردت ثلاث مرات صباحًا',t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ'},{only:'m',n:1,s:'ابن ماجه · حسّنه الألباني',t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا'});G.find(g=>g.g==='بعد السلام من الصلاة').i.push({...C[0],f:'آية الكرسي دبر كل صلاة',s:'النسائي · صحّحه الألباني'},...[1,2,3].map(i=>({...C[i],n:1,s:'أبو داود والترمذي والنسائي · صحيح'})));G.splice(G.length-1,0,{g:'أذكار النوم كاملة',i:[{...C[0],s:'البخاري · لا يزال عليه حافظ من الله'},...[1,2,3].map(i=>({...C[i],s:'البخاري · يُقرأ بعد النفث في الكفين ويمسح جسده'})),{f:'خواتيم سورة البقرة',n:1,s:'متفق عليه · كفتاه',t:'آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ'},{f:'تسبيح النوم',n:33,s:'متفق عليه',t:'سُبْحَانَ اللَّهِ'},{n:33,s:'متفق عليه',t:'الْحَمْدُ لِلَّهِ'},{n:34,s:'متفق عليه',t:'اللَّهُ أَكْبَرُ'}]},{g:'دعاء الاستخارة',i:[{n:1,s:'صحيح البخاري · وتُسمّي حاجتك عند قوله: هذا الأمر',t:'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ'}]},{g:'مناسبات يومية',i:[{f:'عيادة المريض',n:1,s:'صحيح البخاري',t:'لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ'},{f:'عند العطاس',n:1,s:'صحيح البخاري',t:'الْحَمْدُ لِلَّهِ'},{f:'الرد على العاطس',n:1,s:'صحيح البخاري',t:'يَرْحَمُكَ اللَّهُ ← يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ'},{f:'للمتزوّج',n:1,s:'أبو داود والترمذي · صحيح',t:'بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ'},{f:'عند نزول المطر',n:1,s:'صحيح البخاري',t:'اللَّهُمَّ صَيِّبًا نَافِعًا'},{f:'كفارة المجلس',n:1,s:'أبو داود والترمذي · صحيح',t:'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ'}]});
 const clr=()=>{document.getElementById('pt').textContent='';document.getElementById('pb').style.width='0'};function viewS(){clr();const ch=(g,k,l)=>`<button class='ch ${S[g]===k?'on':''}' data-s='${g}:${k}'>${l}</button>`,tg=(k,l)=>`<div class='tg' data-s='${k}:t'><span>${l}</span><i class='${S[k]?'on':''}'></i></div>`,sw=Object.keys(TH).map(k=>`<button class='sw ${S.th===k?'on':''}' data-s='th:${k}' style='background:${TH[k].l[0]}' aria-label='${TH[k].n}'></button>`).join('');document.getElementById('ls').innerHTML=`<h2>المظهر</h2><div class='g'><div class='row'>الوضع</div><div class='chs'>${ch('md','light','فاتح')+ch('md','dark','ليلي')+ch('md','oled','أسود')+ch('md','auto','تلقائي حسب الوقت')+ch('md','system','حسب الهاتف')}</div><p class='nt2' id='autoModeHint'>${S.md==='auto'?'تلقائي: نهارًا فاتح، وليلًا داكن.':S.md==='system'?'يستخدم الوضع المختار في الهاتف.':'يبقى المظهر الذي تختاره.'}</p><div class='row'>مظهر بطاقات الأذكار</div><div class='chs card-style-options'>${ch('cardStyle','original','أساسي')+ch('cardStyle','royal','زمردي ملكي')}</div><p class='nt'>ينطبق على جميع بطاقات الأذكار.</p><div class='c card-style-preview' aria-label='معاينة مظهر البطاقة'><div class='f'>معاينة التصميم</div><p class='t'>سُبْحَانَ اللَّهِ</p><div class='r'><span class='b'>٠/٣٣</span></div><div class='bar'><i style='width:0%'></i></div></div><div class='row'>اللون</div><div class='sws'>${sw}</div><div class='row'>الخط</div><div class='chs'>${Object.keys(FN).map(k=>ch('fn',k,FN[k][0])).join('')}</div><div class='row'>حجم النص</div><input type='range' id='fs' min='.8' max='1.5' step='.05' value='${S.fs}'><p class='t'>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div><h2>عام</h2><div class='g'>${tg('vib','الاهتزاز عند العدّ')+tg('src','إظهار المصدر ودرجة الحديث')}</div><h2>البيانات</h2><div class='g'><div class='chs' style='margin-top:12px'><button class='ch' data-s='x:day'>إعادة عدّادات أذكار اليوم إلى الصفر</button><button class='ch' data-s='x:all'>استعادة الإعدادات</button></div></div><h2>المصادر والتدقيق</h2><div class='g nt2'><br>الإصدار ١.٠.٦</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const[k,v]=b.dataset.s.split(':');if(k==='x'){if(v==='day'){if(!confirm(DhikrLocale.t('إعادة عدّادات الأذكار الحالية إلى الصفر؟ سيبقى سجل الإنجاز والمسبحة محفوظًا.')))return;st.c={};save()}else {if(!confirm(DhikrLocale.t('استعادة الإعدادات الافتراضية؟')))return;S={...SD}}}else if(v==='t')S[k]=!S[k];else S[k]=v;sv();ap();const y=scrollY;render();scrollTo(0,y)});document.addEventListener('input',e=>{if(e.target.id==='fs'){S.fs=+e.target.value;sv();ap()}});
@@ -586,10 +586,10 @@ let homePeriod175=new Date().getHours()<17;
 setInterval(()=>{const morning=new Date().getHours()<17;if(morning!==homePeriod175){homePeriod175=morning;if(tab==='h')render()}},30000);
 setInterval(rollover13,30000);addEventListener('focus',rollover13);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollover13()});
 document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveName13'){const el=document.getElementById('localName13');const name=(el?.value||'').trim();if(name.length>30){toast('الاسم طويل جدًا');return}try{if(name)DhikrStore.setItem('dhikr-local-name',name);else DhikrStore.removeItem('dhikr-local-name');toast('تم حفظ الاسم على هذا الجهاز')}catch(_){toast('تعذر حفظ الاسم')}return}if(id==='backup13'){try{const data={};for(const k of backupKeys){const v=DhikrStore.getItem(k);if(v!==null)data[k]=JSON.parse(v)}const u=URL.createObjectURL(new Blob([JSON.stringify({version:1,data})],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='dhikr-private-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(_){toast('تعذر تصدير البيانات')}}if(id==='restore13')document.getElementById('file13').click();if(id==='test13'){const status=document.getElementById('status13');if(!('Notification' in window)){status.textContent='الإشعارات غير مدعومة هنا';return}try{if(Notification.permission==='default')await Notification.requestPermission();status.textContent=await showDhikrNotification('هذا إشعار تجريبي','dhikr-test')?'تم إرسال إشعار تجريبي':'تعذر الإرسال. تحقق من إذن المتصفح وإعدادات الهاتف.'}catch(_){status.textContent='تعذر إرسال الإشعار'}}});
-document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.hasOwn(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
+document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.6';
+const LOCAL_LOGIN_VERSION='1.0.7';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -1120,33 +1120,33 @@ document.addEventListener('click',e=>{
   const reveal=e.target.closest('[data-completed103]');
   if(reveal){const list=document.getElementById('ls');list.dataset.showCompleted103=list.dataset.showCompleted103==='1'?'0':'1';applyStepCards();return}
   if(S.stepMode&&['m','e','o','w'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('a,button:not(.dhikr-count-action),[data-fav-toggle]')){
-    queueMicrotask(()=>applyStepCards(true));
+    Promise.resolve().then(()=>applyStepCards(true));
   }
 });
 render();
 
 /* 1.7.0 — accessible keyboard controls and real deep-link history. */
 const ROUTES17={h:'home',m:'morning',e:'evening',o:'adhkar',w:'wird',t:'tasbih',p:'achievements',s:'settings',f:'favorites'};
-const REVERSE_ROUTES17=Object.fromEntries(Object.entries(ROUTES17).map(([k,v])=>[v,k]));
+const REVERSE_ROUTES17=Object.keys(ROUTES17).reduce((out,k)=>(out[ROUTES17[k]]=k,out),Object.create(null));
 function appHash17(){
   return '#'+(tab==='o'&&Number.isInteger(OC)&&OC>=0?'adhkar/'+OC:(ROUTES17[tab]||'home'));
 }
 function pushAppRoute17(){
   const hash=appHash17();
-  if(location.hash!==hash&&history.pushState)history.pushState({dhikr:true},'',hash);
+  try{if(location.hash!==hash&&history.pushState)history.pushState({dhikr:true},'',hash)}catch(_){}
 }
 function routeFromHash17(){
   let raw='';try{raw=decodeURIComponent((location.hash||'#home').slice(1))}catch(_){raw=''}
   const [route,detail]=raw.split('/');
   const renamed=route==='wardi'?'wird':route==='athkar'?'adhkar':route;
-  const key=Object.hasOwn(REVERSE_ROUTES17,renamed)?REVERSE_ROUTES17[renamed]:null;
-  if(!key){tab='h';OC=null;clearQuery175();history.replaceState({dhikr:true},'','#home');render();if(typeof toast==='function')toast('الرابط غير معروف؛ فتحنا الرئيسية بدلًا منه.');return}
-  if(route!==renamed)history.replaceState({dhikr:true},'',location.pathname+location.search+'#'+renamed);
+  const key=Object.prototype.hasOwnProperty.call(REVERSE_ROUTES17,renamed)?REVERSE_ROUTES17[renamed]:null;
+  if(!key){tab='h';OC=null;clearQuery175();try{history.replaceState({dhikr:true},'','#home')}catch(_){}render();if(typeof toast==='function')toast('الرابط غير معروف؛ فتحنا الرئيسية بدلًا منه.');return}
+  if(route!==renamed)try{history.replaceState({dhikr:true},'',location.pathname+location.search+'#'+renamed)}catch(_){}
   tab=key;
   clearQuery175();
   OC=key==='o'&&/^\d+$/.test(detail||'')&&Number(detail)<G.length?Number(detail):null;
   render();
-  scrollTo({top:0,behavior:'instant'});
+  scrollTo(0,0);
 }
 window.addEventListener('popstate',routeFromHash17);
 window.addEventListener('hashchange',routeFromHash17);
@@ -1205,18 +1205,47 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',async e=>{
   if(e.target.closest('#shareSection17')){
-    const url=location.origin+location.pathname+appHash17();
+    const url=appShareUrl106()+appHash17();
     try{
       if(navigator.share){await navigator.share({title:'ذكر ونور',url});return}
-      if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);toast('تم نسخ رابط القسم');return}
+      
     }catch(error){if(error?.name==='AbortError')return}
-    prompt('انسخ رابط القسم',url);
+    if(await copyLink107(url)){toast(DhikrLocale.locale('تم نسخ رابط القسم','Section link copied'));return}
+    prompt(DhikrLocale.locale('انسخ رابط القسم','Copy this section link'),url);
   }
 });
+/* A native dialog where supported; otherwise a small accessible overlay. */
+function openDialog107(dialog,mandatory=false){
+  document.body.append(dialog);
+  if(typeof dialog.showModal==='function')try{dialog.showModal();return}catch(_){}
+  dialog.classList.add('dialog-fallback107');
+  dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('open','');
+  const shade=document.createElement('div');shade.className='dialog-shade107';shade.setAttribute('aria-hidden','true');
+  document.body.insertBefore(shade,dialog);dialog.dhikrShade107=shade;
+  if(!mandatory)shade.addEventListener('click',()=>closeDialog107(dialog));
+  dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(!mandatory)closeDialog107(dialog)}});
+  dialog.querySelector('button')?.focus();
+}
+function closeDialog107(dialog){
+  if(dialog.dhikrShade107){dialog.dhikrShade107.remove();dialog.remove();return}
+  if(typeof dialog.close==='function')try{dialog.close()}catch(_){}
+  dialog.remove();
+}
+async function copyLink107(url,field){
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);return true}}catch(_){}
+  let temporary=false;
+  if(!field){field=document.createElement('textarea');field.value=url;field.setAttribute('readonly','');field.style.cssText='position:fixed;left:8px;top:8px;opacity:0.01';document.body.append(field);temporary=true}
+  field.focus();field.select();
+  try{field.setSelectionRange(0,field.value.length)}catch(_){}
+  let copied=false;try{copied=document.execCommand('copy')}catch(_){}
+  if(temporary)field.remove();
+  return copied;
+}
 /* Share the application itself using its canonical public URL, never user progress. */
 function appShareUrl106(){
-  const url=new URL(document.querySelector('link[rel="canonical"]')?.href||location.origin+location.pathname);
-  url.hash='';url.search='';return url.href;
+  let url;try{url=new URL(document.querySelector('link[rel="canonical"]')?.href||location.href);if(!/^https?:$/.test(url.protocol))throw Error()}catch(_){url=new URL(location.href)}
+  url.hash='';url.search='';url.pathname=url.pathname.replace(/\/index\.html$/i,'/');
+  if(!url.pathname.endsWith('/'))url.pathname+='/';return url.href;
 }
 function openAppShare106(){
   if(document.getElementById('appShareSheet106'))return;
@@ -1232,33 +1261,31 @@ function openAppShare106(){
     '<div class="share-link106"><input id="shareAppLink106" type="url" readonly dir="ltr" aria-label="'+L('رابط التطبيق','App link')+'" value="'+escapeUserText(url)+'"><button type="button" data-share-app-action="copy" class="ch">'+L('نسخ الرابط','Copy link')+'</button></div>'+
     '<div class="share-options106">'+
     (typeof navigator.share==='function'?'<button type="button" class="share-native106" data-share-app-action="native"><span aria-hidden="true">↗</span>'+L('مشاركة عبر تطبيقات الهاتف','Share via your apps')+'</button>':'')+
-    '<a class="share-social106" href="https://wa.me/?text='+encodeURIComponent(message+'\n'+url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 wa106" aria-hidden="true">W</span>WhatsApp</a>'+
-    '<a class="share-social106" href="https://t.me/share/url?url='+encodeURIComponent(url)+'&amp;text='+encodeURIComponent(message)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 tg106" aria-hidden="true">➤</span>Telegram</a></div>'+
+    '<a class="share-social106" href="https://wa.me/?text='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 wa106" aria-hidden="true">W</span>WhatsApp</a>'+
+    '<a class="share-social106" href="https://t.me/share/url?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 tg106" aria-hidden="true">➤</span>Telegram</a><a class="share-direct107" href="'+escapeUserText(url)+'" target="_blank" rel="noopener noreferrer">'+L('فتح الرابط','Open link')+'</a></div>'+
     '<p class="share-status106" role="status" aria-live="polite"></p>';
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   dialog.addEventListener('click',async event=>{
     const action=event.target.closest('[data-share-app-action]')?.dataset.shareAppAction;
-    if(action==='close'){dialog.close();return}
-    if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientY<rect.top||event.clientY>rect.bottom||event.clientX<rect.left||event.clientX>rect.right)dialog.close();return}
+    if(action==='close'){closeDialog107(dialog);return}
+    if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientY<rect.top||event.clientY>rect.bottom||event.clientX<rect.left||event.clientX>rect.right)closeDialog107(dialog);return}
     if(!action)return;
     const status=dialog.querySelector('.share-status106');
     if(action==='native'){
-      try{await navigator.share({title,text:message,url});dialog.close()}
+      try{await navigator.share({title,url});closeDialog107(dialog)}
       catch(error){if(error?.name!=='AbortError')status.textContent=L('المشاركة المباشرة غير متاحة؛ اختر تطبيقًا أو انسخ الرابط.','Direct sharing is unavailable; choose an app or copy the link.')}
     }else if(action==='copy'){
-      let copied=false;
-      try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);copied=true}}catch(_){}
-      if(!copied){const field=dialog.querySelector('input');field.focus();field.select();try{copied=document.execCommand('copy')}catch(_){}}
+      const copied=await copyLink107(url,dialog.querySelector('input'));
       status.textContent=copied?L('تم نسخ رابط التطبيق','App link copied'):L('حدّد الرابط وانسخه يدويًا.','Select the link and copy it manually.');
     }
   });
-  document.body.append(dialog);dialog.showModal();
+  openDialog107(dialog);
 }
 document.addEventListener('click',event=>{if(event.target.closest('#shareApp106'))openAppShare106()});
 const renderBeforeAccessibility17=render;
 render=function(){renderBeforeAccessibility17();enhanceScreen17()};
 if(location.hash&&location.hash!=='#home')routeFromHash17();
-else {if(!location.hash&&history.replaceState)history.replaceState({dhikr:true},'',location.pathname+location.search+'#home');render()}
+else {try{if(!location.hash&&history.replaceState)history.replaceState({dhikr:true},'',location.pathname+location.search+'#home')}catch(_){}render()}
 
 /* Private by default: every device stores its own progress, no signup required. */
 function makeTransferFile17(){
@@ -1628,9 +1655,18 @@ render=function(){
       '<button class="ch '+(DhikrLocale.lang==='en'?'on':'')+'" type="button" lang="en" data-ui-language="en" aria-pressed="'+(DhikrLocale.lang==='en')+'">English</button></div>'+
       '<p class="nt2">'+DhikrLocale.locale('تبقى نصوص القرآن والأذكار بالعربية في كلتا اللغتين.','Quran and dhikr texts remain in Arabic in both languages.')+'</p></div>');
   }
+  if(tab==='s'&&window.DhikrPerformance&&!document.getElementById('performanceSettings107')){
+    const L=DhikrLocale.locale,mode=DhikrPerformance.getMode();
+    const card=document.createElement('div');card.className='g';card.id='performanceSettings107';card.setAttribute('data-no-translate','');
+    card.innerHTML='<h3>'+L('أداء التطبيق','App performance')+'</h3><div class="chs">'+
+      [['auto',L('تلقائي','Auto')],['light',L('خفيف','Light')],['full',L('كامل','Full')]].map(([key,label])=>'<button type="button" class="ch '+(mode===key?'on':'')+'" data-performance107="'+key+'" aria-pressed="'+(mode===key)+'">'+label+'</button>').join('')+
+      '</div><p class="nt2">'+L('الوضع الخفيف يقلل المؤثرات والصور دون تغيير الأذكار أو العدّ.','Light mode reduces graphics and effects without changing adhkar or counters.')+'</p><p class="nt2">'+(DhikrPerformance.isLight()?L('الوضع الحالي: خفيف','Current: Light'):L('الوضع الحالي: كامل','Current: Full'))+'</p>';
+    const language=document.getElementById('languageSettings101');if(language)language.insertAdjacentElement('afterend',card);
+  }
   DhikrLocale.localize();
 };
 document.addEventListener('click',event=>{
+  const perf=event.target.closest('[data-performance107]');if(perf){DhikrPerformance.setMode(perf.dataset.performance107);render();return}
   const button=event.target.closest('[data-ui-language]');
   if(!button)return;
   if(DhikrLocale.setLanguage(button.dataset.uiLanguage))location.reload();
@@ -1649,10 +1685,10 @@ function chooseLanguage103(){
   dialog.addEventListener('click',e=>{
     const button=e.target.closest('[data-first-language]');if(!button)return;
     const next=button.dataset.firstLanguage,changed=DhikrLocale.setLanguage(next);
-    dialog.close();dialog.remove();
+    closeDialog107(dialog);
     if(next!==DhikrLocale.lang&&changed){location.reload();return}
     showVisit175(firstVisit177);
   });
-  document.body.append(dialog);dialog.showModal();
+  openDialog107(dialog,true);
 }
 chooseLanguage103();
