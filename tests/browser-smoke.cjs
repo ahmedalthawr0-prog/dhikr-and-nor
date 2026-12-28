@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {spawn}=require('node:child_process'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),port=9137,debugPort=9138;
+const root=path.resolve(process.env.DHIKR_TEST_ROOT || path.resolve(__dirname,'..')),port=9137,debugPort=9138;
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
 const server=http.createServer((req,res)=>{
   let key=decodeURI(new URL(req.url,'http://127.0.0.1').pathname);

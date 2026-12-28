@@ -1,0 +1,14 @@
+{
+  "name": "dhikr-and-nor",
+  "version": "1.0.6",
+  "private": true,
+  "scripts": {
+    "build:pages": "node tools/build-public.cjs"
+  },
+  "devDependencies": {
+    "terser": "5.43.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

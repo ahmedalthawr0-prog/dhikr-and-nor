@@ -8,8 +8,13 @@ Instructions for any AI tool or developer (Claude, ChatGPT/Codex, Copilot, Curso
 - Never create copies, forks, extra repos, extra sites, or "v2" files. Edit files in place.
 - Always pull the latest `main` before editing. Keep commits small (one concern each).
 
+## Staged private hosting migration
+- The owner requested free public hosting from a private repository. Until a replacement is verified, keep the current GitHub Pages deployment intact. See `docs/PRIVATE-HOSTING-AR.md`.
+- The optional production build is `npm run build:pages` (Terser, pinned lockfile; requires confirmed `PUBLIC_SITE_URL`). It copies only explicitly listed runtime files into `dist/` without source maps. For future files, update the allowlist in `tools/build-public.cjs` too; do not commit generated output or dependencies.
+- Do not change the official site URL or repository visibility until the alternative is live and users have had the chance to export their local data.
+
 ## What this is
-A static bilingual (Arabic RTL / English LTR) adhkar app. Plain HTML + CSS + JS. No framework, no build step, no dependencies, no backend, no analytics/cookies. Only external request: Google Fonts (Amiri, Noto Naskh Arabic).
+A static bilingual (Arabic RTL / English LTR) adhkar app. Plain HTML + CSS + JS. No framework, no runtime dependencies or backend, no analytics/cookies. The optional alternative-hosting build uses a development-only minifier. Only external request: Google Fonts (Amiri, Noto Naskh Arabic).
 
 ## Files
 - `index.html` – page skeleton (header, main, nav) and script/style tags.
@@ -39,6 +44,6 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current public release: 1.0.6 (category-only search, application sharing and transparent translation provenance; language onboarding, monthly white days, completion hiding, audited references and bilingual meanings preserved). Asset/cache revision: 1.0.6-official.
+Current public release: 1.0.6 (category-only search, application sharing and transparent translation provenance; language onboarding, monthly white days, completion hiding, audited references and bilingual meanings preserved). Asset revision: 1.0.6-official; cache revision: 1.0.6-official-privacy.
 - Morning/evening list: at most 30 famous adhkar per tab (current: 30 morning, 29 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.

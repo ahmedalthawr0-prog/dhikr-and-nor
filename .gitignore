@@ -1,0 +1,7 @@
+node_modules/
+dist/
+_site/
+*.map
+.env
+.env.*
+!.env.example
