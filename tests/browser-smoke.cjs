@@ -82,18 +82,27 @@ async function main(){
     assert.ok(await evalJs("S.showVirtues===true"),'Virtues and references are visible by default');
     const matches108=await evalJs(`(async()=>{const doc=new DOMParser().parseFromString(await (await fetch('read.html')).text(),'text/html');for(const [period,anchor] of [['m','morning'],['e','evening']]){tab=period;render();const live=[...document.querySelectorAll('#ls .c[data-k]')],stored=[...doc.querySelectorAll('#'+anchor+' article')];if(live.length!==stored.length)return false;for(let i=0;i<live.length;i++){const c=live[i],a=stored[i];if(c.querySelector('.t').textContent!==a.querySelector('.recitation').textContent||c.dataset.n!==a.dataset.count||(c.querySelector('.f').textContent||'')!==(a.querySelector('h3')?.textContent||'')||(c.querySelector('.dhikr-source-note')?.textContent||'')!==(a.querySelector('.note')?.textContent||'')||(c.querySelector('.virtue174')?.innerHTML||'')!==(a.querySelector('.info')?.innerHTML||''))return false;}}tab='h';render();return true})()`);
     assert.ok(matches108,'All fallback texts, counts, notes and sources match the existing app exactly');
+    const categories110=await evalJs(`(async()=>{const doc=new DOMParser().parseFromString(await (await fetch('read.html')).text(),'text/html');if(doc.querySelectorAll('article').length!==196)return false;tab='o';for(let i=0;i<G.length;i++){OC=i;render();const live=[...document.querySelectorAll('#ls .c[data-k]')],stored=[...doc.getElementById('adhkar/'+i).querySelectorAll('article')];if(live.length!==stored.length)return false;for(let j=0;j<live.length;j++){const c=live[j],a=stored[j];if(c.querySelector('.t').textContent!==a.querySelector('.recitation').textContent||c.dataset.n!==a.dataset.count||c.querySelector('.f').textContent!==a.querySelector('h3').textContent||(c.querySelector('.dhikr-source-note')?.textContent||'')!==(a.querySelector('.note')?.textContent||'')||(c.querySelector('.virtue174')?.innerHTML||'')!==(a.querySelector('.info')?.innerHTML||''))return false}}tab='h';OC=null;render();return true})()`);
+    assert.ok(categories110,'All 23 lightweight categories and 142 cards match current texts/counts/references exactly');
+
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
     assert.equal(originalDays,1,'Day is counted only once');
     assert.ok(await evalJs("!document.getElementById('shareApp106').hidden"),'App sharing is accessible from Home');
     await evalJs("(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharedApp106=data}});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedApp106=text}}});document.getElementById('shareApp106').click()})()");
-    assert.ok(await evalJs("(()=>{const d=document.getElementById('appShareSheet106'),url=document.querySelector('link[rel=canonical]').href;return d.open&&d.querySelector('input').value===url&&d.querySelector('a[href^=\\\"https://wa.me/\\\"]').href.includes(encodeURIComponent(url))&&d.querySelector('a[href^=\\\"https://t.me/\\\"]').href.includes(encodeURIComponent(url))})()"),'Share sheet uses only the official URL and creates valid messaging links');
+    assert.ok(await evalJs("(()=>{const d=document.getElementById('appShareSheet106'),url=shareReaderUrl110();return d.open&&d.querySelector('input').value===url&&d.querySelector('a[href^=\\\"https://wa.me/\\\"]').href.includes(encodeURIComponent(url))&&d.querySelector('a[href^=\\\"https://t.me/\\\"]').href.includes(encodeURIComponent(url))})()"),'Share sheet uses only the official URL and creates valid messaging links');
     await evalJs("document.querySelector('[data-share-app-action=copy]').click()");
     await sleep(120);
-    assert.ok(await evalJs("window.copiedApp106===appShareUrl106()&&document.querySelector('.share-status106').textContent.includes('تم نسخ')"),'Copy app link succeeds and reports status');
+    assert.ok(await evalJs("window.copiedApp106===shareReaderUrl110()&&document.querySelector('.share-status106').textContent.includes('تم نسخ')"),'Copy app link succeeds and reports status');
     await evalJs("document.querySelector('[data-share-app-action=native]').click()");
     await sleep(160);
-    assert.ok(await evalJs("window.sharedApp106.url===appShareUrl106()&&!document.getElementById('appShareSheet106')&&DY.filter(d=>d===fd(new Date())).length===1"),'Native sharing sends the app URL and does not change progress');
-    await evalJs("delete navigator.share;delete navigator.clipboard");
+    assert.ok(await evalJs("window.sharedApp106.url===shareReaderUrl110()&&!document.getElementById('appShareSheet106')&&DY.filter(d=>d===fd(new Date())).length===1"),'Native sharing sends the app URL and does not change progress');
+    await evalJs("Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});document.getElementById('shareApp106').click()");
+    for(let i=0;i<20;i++){if(await evalJs("!document.querySelector('[data-share-app-action=file]').hidden"))break;await sleep(100)}
+    assert.ok(await evalJs("!document.querySelector('[data-share-app-action=file]').hidden&&document.querySelector('a[download]').href===shareReaderUrl110()"),'Offline reader file is prepared and downloadable');
+    await evalJs("document.querySelector('[data-share-app-action=file]').click()");
+    await sleep(160);
+    assert.ok(await evalJs("(async()=>{const f=window.sharedApp106.files?.[0];return f?.name==='dhikr-nur-reading.html'&&(await f.text()).includes('id=\"morning\"')&&!(await f.text()).includes('adhkar-v1')})()"),'Share sends the independent offline reading file, not private progress');
+    await evalJs("delete navigator.share;delete navigator.clipboard;delete navigator.canShare");
     assert.ok(await evalJs("(()=>{history.replaceState({},'','#%ZZ');routeFromHash17();return tab==='h'&&location.hash==='#home'})()"),'Malformed direct links recover safely');
     await evalJs("document.querySelector('[data-t=\"m\"]').click()");
     await sleep(250);
@@ -334,7 +343,7 @@ async function main(){
     })()`);
     console.log('ENGLISH MEANINGS COVERAGE',JSON.stringify({total:coverage.total,unique:coverage.unique,en:coverage.en,nl:coverage.nl}));
     assert.equal(coverage.total,210,'All 196 cards and 14 tasbih choices covered');
-    assert.ok(coverage.en>=135&&coverage.nl>=125,'Published source record coverage; unverified cards remain untranslated');
+    assert.ok(coverage.en>=195&&coverage.nl>=190,'Published source record coverage; unverified cards remain untranslated');
     assert.equal(await evalJs("(()=>{tab='m';render();return !!document.querySelector('.dhikr-meaning')})()"),false,'Automatic mode avoids crowding Arabic cards');
     const arText=await evalJs("(()=>{tab='m';render();return document.querySelector('#ls .c .t').textContent})()");
     const oldData=await evalJs("DhikrStore.getItem('adhkar-v1')");
@@ -374,7 +383,7 @@ async function main(){
     await evalJs("tab='t';setTasbih(0);render();const beforeLight107=TZ.n;document.getElementById('bg').click()");
     assert.equal(await evalJs("TZ.n"),await evalJs("beforeLight107+1"),'Light mode tasbih still counts');
     await evalJs("tab='h';render();HTMLDialogElement.prototype.showModal=undefined;document.getElementById('shareApp106').click()");
-    assert.ok(await evalJs(`(()=>{const d=document.getElementById('appShareSheet106'),url=appShareUrl106();return d.classList.contains('dialog-fallback107')&&d.hasAttribute('open')&&d.querySelector('.share-direct107').href===url&&new URL(d.querySelector('a[href^="https://wa.me/"]').href).searchParams.get('text')===url&&new URL(d.querySelector('a[href^="https://t.me/"]').href).searchParams.get('url')===url})()`),'Legacy webview sharing sends the exact clean URL only');
+    assert.ok(await evalJs(`(()=>{const d=document.getElementById('appShareSheet106'),url=shareReaderUrl110();return d.classList.contains('dialog-fallback107')&&d.hasAttribute('open')&&d.querySelector('.share-direct107').href===url&&new URL(d.querySelector('a[href^="https://wa.me/"]').href).searchParams.get('text')===url&&new URL(d.querySelector('a[href^="https://t.me/"]').href).searchParams.get('url')===url})()`),'Legacy webview sharing sends the exact clean URL only');
     await evalJs("document.querySelector('[data-share-app-action=close]').click()");
     assert.ok(await evalJs("!document.getElementById('appShareSheet106')&&!document.querySelector('.dialog-shade107')"),'Fallback share dialog and shade close fully');
     await evalJs("Object.hasOwn=undefined;history.replaceState({},'','#evening');routeFromHash17()");
@@ -391,7 +400,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.9-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.10-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const text=fs.readFileSync('meanings.js','utf8'), app=fs.readFileSync('app.js','utf8');
 const dict=vm.runInNewContext(text+'\nDhikrMeanings');
-assert.ok(dict.size>=110,'Published source records are available');
+assert.ok(dict.size>=150,'Published source records are available');
 assert.equal(dict.metadata.quran.en.version,'1.0.22');
 assert.equal(dict.metadata.quran.nl.version,'2.0.10');
 assert.equal(dict.get('سبحان الله'),'Exalted is Allah.');
@@ -11,9 +11,14 @@ assert.equal(dict.record('أَنِّى مَسَّنِىَ ٱلضُّرُّ وَ�
 assert.ok(dict.get('أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ').includes('I have been struck by adversity'));
 assert.equal(dict.get('Unknown custom text'),'','Unknown personal dhikr is not given a guessed translation');
 assert.equal(dict.record('Unknown custom text','nl'),null);
+assert.equal(dict.record('اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ','en').relation,'variant');
+assert.equal(dict.get('اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ','en'),'','Variant source is not returned as a direct translation');
+assert.ok(dict.arabicReference('اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ'));
+assert.equal(dict.record('اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ','en'),null);
+
 assert.ok(app.includes("code==='m2716a'?'2716':number"),'First audited reference displays 2716 while preserving exact link');
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'),'Corrected direct links are preserved');
 assert.ok(app.includes("meanings:'auto'")&&app.includes('meaningOptions102'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.9-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.10-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'meanings.js'"));
 console.log('PASS: published translation records, separate visibility, corrected references and offline assets.');

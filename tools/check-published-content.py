@@ -60,7 +60,15 @@ with tempfile.TemporaryDirectory() as tmp:
       if not line or re.fullmatch(r'\d+',line):continue
       line=re.sub(r'^\d+\s{2,}(?=\D)','',line)
       line=re.sub(r'\s{2,}\d+$','',line)
+      if r.get('pdfGlyphs'):line=line.replace('\uf067','ﷺ')
       lines.append(line)
-    check(' '.join(' '.join(lines).split())==r['text'],f'Hisn {lang} {r["entry"]}')
+    extracted=' '.join(' '.join(lines).split())
+    if r.get('clip'):check(r['clip'] in extracted,'PDF excerpt boundary mismatch');extracted=r['clip']
+    check(extracted==r['text'],f'Hisn {lang} {r["entry"]}')
    else:check(False,'Unknown record kind')
+ _,ar=csvrows(path/'hadeeth-ar.csv')
+ for k,r in data.get('arabicReferences',{}).items():
+  a=ar[r['id']]
+  for field,col in [('arabic','hadith_text'),('grade','grade'),('ref','takhrij'),('link','link')]:
+   check(r[field]==a[col],f'Arabic hadith {r["id"]} {field}')
  print(f'PASS: {len(seen)} language/source records reproduce the published source texts, metadata and source-file fingerprints.')

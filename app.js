@@ -109,20 +109,23 @@ function meaningMarkup(text){
   const details=(title,body)=>'<details><summary>'+e(title)+'</summary>'+body+'</details>';
   let title='',body='',credit='';
   if(!r){
-    return '<div class="dhikr-meaning meaning-unavailable109" lang="'+lang+'" dir="ltr" data-no-translate><p>'+ (nl?'Nog geen gecontroleerde, overeenkomende gepubliceerde vertaling beschikbaar.':'A matching published translation has not yet been verified.')+'</p></div>';
+    const ar=DhikrMeanings.arabicReference(text);
+    const msg=nl?'Nog geen gecontroleerde, overeenkomende gepubliceerde vertaling beschikbaar.':'A matching published translation has not yet been verified.';
+    return '<div class="dhikr-meaning meaning-unavailable109" lang="'+lang+'" dir="ltr" data-no-translate><p>'+msg+'</p>'+(ar?details(nl?'Arabische bron':'Arabic source',arpara(ar.arabic)+arpara(ar.grade+' · '+ar.ref)+(ar.variant?'<small>'+(nl?'Een andere overgeleverde formulering.':'A related narration with different wording.')+'</small>':'')+'<div class="official-credit109">'+link(ar.link,'Source: HadeethEnc.com')+'</div>'):'')+'</div>';
   }
   if(r.kind==='quran'){
     title=r.full?(nl?'Gepubliceerde vertaling van de Koran':'Published translation of the Quran'):(nl?'Volledig bronvers — de aanroeping hierboven is een gedeelte daarvan':'Full source verse — the supplication above is an excerpt');
-    body=r.verses.map(v=>'<div class="official-verse109"><small>'+r.sura+':'+v[0]+'</small>'+(!r.full?arpara(v[1]):'')+para(v[2])+(v[3]?details(nl?'Voetnoten':'Footnotes',para(v[3])):'')+'</div>').join('');
+    body=r.verses.map(v=>'<div class="official-verse109"><small>'+r.sura+':'+v[0]+'</small>'+(!r.full?arpara(v[1]):details(nl?'Arabische brontekst':'Arabic source text',arpara(v[1])))+para(v[2])+(v[3]?details(nl?'Voetnoten':'Footnotes',para(v[3])):'')+'</div>').join('');
     const meta=md.quran[lang];
     credit=link(meta.page,meta.name)+' · '+e(meta.version)+' · Source: QuranEnc.com';
   } else if(r.kind==='hisn'){
-    title=nl?'Gepubliceerde vertaling':'Published translation';
-    body=para(r.text);
+    const different=r.relation==='variant'||r.relation==='context';
+    title=different?(nl?'Verwante gepubliceerde passage — andere formulering of uitgebreidere tekst':'Related published passage — different wording or fuller context'):(nl?'Gepubliceerde vertaling':'Published translation');
+    body=para(r.text)+(different?'<small>'+(nl?'Deze tekst is niet de letterlijke vertaling van de bovenstaande kaart.':'This is not a verbatim translation of the card above.')+'</small>':'');
     const meta=md.hisn[lang];
     credit=link(meta.page,meta.name)+' · Source: IslamHouse.com · '+link(meta.download+'#page='+r.pages[0],(nl?'PDF-pagina ':'PDF page ')+r.pages[0])+ ' · '+link(md.hisn.ar.page,nl?'Arabische uitgave':'Arabic edition');
   } else {
-    title=r.direct?(nl?'Gepubliceerde vertaling (hadithtitel)':'Published translation (hadith title)'):(nl?'Volledige verwante hadith — geen afzonderlijke vertaling van deze dhikr':'Related complete hadith — not a standalone translation of this dhikr');
+    title=r.variant?(nl?'Verwante hadith met een andere formulering — geen letterlijke vertaling':'Related hadith with different wording — not a verbatim translation'):r.direct?(nl?'Gepubliceerde vertaling (hadithtitel)':'Published translation (hadith title)'):(nl?'Volledige verwante hadith — geen afzonderlijke vertaling van deze dhikr':'Related complete hadith — not a standalone translation of this dhikr');
     body=(r.direct?para(r.title):'')+details(nl?'Lees de volledige hadith':'Read the full hadith',arpara(r.arabic)+para(r.text)+'<p class="source-grade109">'+e(r.grade)+' '+e(r.ref)+'</p>')+
     '<small>'+(nl?'De beoordeling geldt voor de overlevering, niet automatisch voor een specifiek aantal of tijdstip.':'The grade applies to the narration, not automatically to a particular count or occasion.')+'</small>';
     credit=link(r.link,'Source: HadeethEnc.com');
@@ -612,7 +615,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.9';
+const LOCAL_LOGIN_VERSION='1.0.10';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -1072,7 +1075,7 @@ function addExtraSettings(){
     '</div><div class="row">لغة الترجمة</div><div class="chs" id="meaningLanguage109">'+
     [['en','English'],['nl','Nederlands']].map(([value,label])=>'<button type="button" data-no-translate class="ch '+((S.meaningLanguage109||'en')===value?'on':'')+'" data-s="meaningLanguage109:'+value+'" aria-pressed="'+((S.meaningLanguage109||'en')===value)+'">'+label+'</button>').join('')+
     '</div><p class="nt2">الترجمة لتقريب المعنى فقط؛ يُقرأ الذكر بنصه العربي. تُعرض الترجمة المنشورة المطابقة عند توفرها.</p>'+
-    '<details id="translationProvenance106"><summary>مصادر الترجمات المنشورة</summary><p class="nt2">تُعرض النصوص المنشورة من QuranEnc.com وHadeethEnc.com وIslamHouse.com مع مصدرها. بعض البطاقات لها ترجمة الآية الكاملة أو الحديث بتمامه، مع بيان ذلك. لم تُستكمل مطابقة جميع البطاقات، ولا نستخدم ترجمة آلية لسد النقص. لا تعني هذه المصادر مراجعة التطبيق كاملًا من الجهات الناشرة.</p><div class="chs"><a class="ch" href="https://islamhouse.com/ar/books/2522/" target="_blank" rel="noopener noreferrer">IslamHouse.com</a><a class="ch" href="https://quranenc.com/en/home" target="_blank" rel="noopener noreferrer">QuranEnc.com</a><a class="ch" href="https://hadeethenc.com/en/home" target="_blank" rel="noopener noreferrer">HadeethEnc.com</a></div></details>'+
+    '<details id="translationProvenance106"><summary>مصادر الترجمات المنشورة</summary><p class="nt2">تُعرض النصوص المنشورة من QuranEnc.com وHadeethEnc.com وIslamHouse.com مع مصدرها. بعض البطاقات لها نص الآية أو الحديث الكامل أو صيغة أخرى منشورة، مع بيان الاختلاف. لم تُستكمل مطابقة جميع البطاقات، ولا نستخدم ترجمة آلية لسد النقص. لا تعني هذه المصادر مراجعة التطبيق كاملًا من الجهات الناشرة.</p><div class="chs"><a class="ch" href="https://islamhouse.com/ar/books/2522/" target="_blank" rel="noopener noreferrer">IslamHouse.com</a><a class="ch" href="https://quranenc.com/en/home" target="_blank" rel="noopener noreferrer">QuranEnc.com</a><a class="ch" href="https://hadeethenc.com/en/home" target="_blank" rel="noopener noreferrer">HadeethEnc.com</a></div></details>'+
     '<details id="virtueHelp176"><summary>لماذا لا يظهر فضل لبعض الأذكار؟</summary><p class="nt2">قد يثبت الذكر دون أن يَرِد له ثواب خاص، أو يختلف أهل الحديث في ثبوت فضله، أو يَرِد الفضل لعدد أو وقت معيّن. لذلك نكتفي أحيانًا بعرض المصدر. وغياب سطر الفضل لا يعني أن الذكر بلا أجر.</p></details>'+
     '<div class="row">عند إتمام الذكر في جميع الأقسام</div>'+
     '<div class="chs">'+
@@ -1230,7 +1233,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',async e=>{
   if(e.target.closest('#shareSection17')){
-    const url=appShareUrl106()+appHash17();
+    const url=((tab==='m'||tab==='e'||tab==='o')?shareReaderUrl110():appShareUrl106())+appHash17();
     try{
       if(navigator.share){await navigator.share({title:'ذكر ونور',url});return}
       
@@ -1272,11 +1275,12 @@ function appShareUrl106(){
   url.hash='';url.search='';url.pathname=url.pathname.replace(/\/index\.html$/i,'/');
   if(!url.pathname.endsWith('/'))url.pathname+='/';return url.href;
 }
+function shareReaderUrl110(){return new URL("read.html",appShareUrl106()).href}
 function openAppShare106(){
   if(document.getElementById('appShareSheet106'))return;
-  const url=appShareUrl106();
+  const url=shareReaderUrl110(), fullUrl=appShareUrl106();
   const title=DhikrLocale.locale('ذكر ونور','Dhikr & Nur');
-  const message=DhikrLocale.locale('ذكر ونور — أذكار يومية ومسبحة، بالعربية والإنجليزية.','Dhikr & Nur — daily adhkar and tasbih in Arabic and English.');
+  const message=DhikrLocale.locale('شارك رابط القراءة الخفيفة؛ يستطيع المستلم فتح التطبيق الكامل من الصفحة. إذا تعذّر الاتصال، أرسل ملف الأذكار للقراءة دون إنترنت.','Share the lightweight reader; recipients can open the full app from there. If the site is unreachable, share the reading file for offline use.');
   const L=DhikrLocale.locale;
   const dialog=document.createElement('dialog');dialog.id='appShareSheet106';
   dialog.setAttribute('aria-labelledby','appShareTitle106');dialog.setAttribute('data-no-translate','');
@@ -1287,8 +1291,19 @@ function openAppShare106(){
     '<div class="share-options106">'+
     (typeof navigator.share==='function'?'<button type="button" class="share-native106" data-share-app-action="native"><span aria-hidden="true">↗</span>'+L('مشاركة عبر تطبيقات الهاتف','Share via your apps')+'</button>':'')+
     '<a class="share-social106" href="https://wa.me/?text='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 wa106" aria-hidden="true">W</span>WhatsApp</a>'+
-    '<a class="share-social106" href="https://t.me/share/url?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 tg106" aria-hidden="true">➤</span>Telegram</a><a class="share-direct107" href="'+escapeUserText(url)+'" target="_blank" rel="noopener noreferrer">'+L('فتح الرابط','Open link')+'</a><a class="share-direct107 share-reader108" href="'+escapeUserText(new URL('read.html',url).href)+'" target="_blank" rel="noopener noreferrer">'+L('فتح رابط القراءة الخفيفة','Open lightweight reader')+'</a></div>'+
+    '<a class="share-social106" href="https://t.me/share/url?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 tg106" aria-hidden="true">➤</span>Telegram</a><a class="share-direct107" href="'+escapeUserText(url)+'" target="_blank" rel="noopener noreferrer">'+L('فتح الرابط','Open link')+'</a><a class="share-direct107 share-reader108" href="'+escapeUserText(fullUrl)+'" target="_blank" rel="noopener noreferrer">'+L('فتح التطبيق الكامل','Open the full app')+ '</a><a class="share-direct107" href="'+escapeUserText(url)+'" download="dhikr-nur-reading.html">'+L('تنزيل ملف الأذكار للقراءة دون إنترنت','Download offline reading file')+'</a>'+
+    '<button type="button" class="share-direct107" data-share-app-action="file" hidden>'+L('إرسال ملف الأذكار دون إنترنت','Send offline reading file')+'</button></div>'+
     '<p class="share-status106" role="status" aria-live="polite"></p>';
+  let offlineFile=null;
+  const fileButton=dialog.querySelector('[data-share-app-action="file"]');
+  if(fileButton&&typeof File==='function'&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'){
+    fetch(new URL('read.html',location.href),{credentials:'same-origin'}).then(response=>{if(!response.ok)throw Error('Reader unavailable');return response.blob()}).then(blob=>{
+      if(dialog.isConnected&&blob.size>0&&blob.size<250000){
+        const f=new File([blob],'dhikr-nur-reading.html',{type:'text/html'});
+        if(navigator.canShare({files:[f]})){offlineFile=f;fileButton.hidden=false}
+      }
+    }).catch(()=>{});
+  }
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   dialog.addEventListener('click',async event=>{
     const action=event.target.closest('[data-share-app-action]')?.dataset.shareAppAction;
@@ -1296,7 +1311,10 @@ function openAppShare106(){
     if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientY<rect.top||event.clientY>rect.bottom||event.clientX<rect.left||event.clientX>rect.right)closeDialog107(dialog);return}
     if(!action)return;
     const status=dialog.querySelector('.share-status106');
-    if(action==='native'){
+    if(action==='file'&&offlineFile){
+      try{await navigator.share({title,files:[offlineFile]});closeDialog107(dialog)}
+      catch(error){if(error?.name!=='AbortError')status.textContent=L('أرسل الملف من خيار التنزيل.','Send the file using the download option.')}
+    }else if(action==='native'){
       try{await navigator.share({title,url});closeDialog107(dialog)}
       catch(error){if(error?.name!=='AbortError')status.textContent=L('المشاركة المباشرة غير متاحة؛ اختر تطبيقًا أو انسخ الرابط.','Direct sharing is unavailable; choose an app or copy the link.')}
     }else if(action==='copy'){

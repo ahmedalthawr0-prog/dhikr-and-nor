@@ -903,3 +903,7 @@ html[data-perf="light"] body[data-active-tab="t"] #ls .z-simple103 #bg::after{tr
 .dhikr-meaning a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .dhikr-meaning small{font-size:.8em}
 .dhikr-meaning.meaning-unavailable109{font-size:.82rem}
+/* Sharing: the receiver's lightweight entry point and the standalone file. */
+#appShareSheet106{max-height:calc(100vh - 16px);overflow-y:auto}
+#appShareSheet106 [data-share-app-action="file"]{border:1px solid var(--bd);border-radius:11px;background:var(--card);cursor:pointer}
+#appShareSheet106 [data-share-app-action="file"][hidden]{display:none}
