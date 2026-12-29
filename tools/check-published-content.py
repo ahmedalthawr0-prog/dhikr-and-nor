@@ -27,6 +27,7 @@ with tempfile.TemporaryDirectory() as tmp:
  urls['quran-versions.json']='https://quranenc.com/api/v1/translations/list'
  urls.update({str(n)+'.json':f'https://quranenc.com/api/v1/translation/sura/english_rwwad/{n}' for n in {r['sura'] for r in data['records'] if r['kind']=='quran'}})
  urls.update({f'book-{k}.pdf':v['download'] for k,v in md.get('arabicBooks',{}).items()})
+ urls.update({f'virtue-{k}.doc':v['download'] for k,v in md.get('virtueBooks',{}).items()})
  if not args.local_sources:
   for name,url in urls.items():fetch(url,path/name)
  for name,expected in md['sha256'].items():
@@ -106,3 +107,35 @@ with tempfile.TemporaryDirectory() as tmp:
   else:check(False,'Unknown Arabic evidence type')
   if r['relation']=='wording' and kind in ('hadith','hisn'):check(norm(text) in norm(source),'Arabic wording match missing '+text[:40])
  print(f'PASS: {len(ev["keys"])} Arabic source links; PDF pages are visually reviewed (file hashes checked), and other evidence is compared directly to publisher text.')
+
+ # Exact quotations: HadeethEnc fields, Hisn footnotes and IslamHouse's published Word book.
+ # A changed source fails verification instead of silently rewriting a quote.
+ import shutil
+ source_books={}
+ for k,b in md.get('virtueBooks',{}).items():
+  original=path/f'virtue-{k}.doc'
+  check(hashlib.sha256(original.read_bytes()).hexdigest()==b['sha256'],'Virtue book changed '+k)
+  office=shutil.which('soffice') or shutil.which('libreoffice')
+  check(office is not None,'LibreOffice required to verify official legacy Word book')
+  output=Path(tmp)/'word';output.mkdir(exist_ok=True)
+  subprocess.run([office,'-env:UserInstallation='+ (Path(tmp)/'lo').as_uri(),'--headless','--convert-to','docx','--outdir',str(output),str(original.resolve())],check=True,capture_output=True,timeout=120)
+  with zipfile.ZipFile(output/f'virtue-{k}.docx') as z:
+   source_books[k]=[''.join(t.text or '' for t in p.findall('.//w:t',ns)) for p in ET.fromstring(z.read('word/document.xml')).findall('.//w:p',ns)]
+ for k,v in data.get('publishedVirtues',{}).items():
+  kind=v['kind']
+  if kind=='hadith':
+   source=ar[v['id']]
+   check(v['grade']==source['grade'] and v['grade'] in ('صحيح','حسن','حسن صحيح'),'Unaccepted grade '+k)
+   check(v['ref']==source['takhrij'] and v['link']==source['link'],'Virtue reference mismatch '+k)
+   check(v['text'] in source[v['field']],'Virtue quote mismatch '+k)
+   if v.get('context'):check(v['context'] in source[v['contextField']],'Virtue context mismatch '+k)
+  elif kind=='hisn':
+   check(v['link']==md['hisn']['ar']['page'],'Hisn virtue link mismatch '+k)
+   if 'footnote' in v: check(v['text'] in footnotes[v['footnote']],'Hisn virtue note mismatch '+k)
+   else:check(v['text'] in texts[v['paragraph']],'Hisn virtue passage mismatch '+k)
+  elif kind=='bookdoc':
+   check(v['link']==md['virtueBooks'][v['book']]['page'],'IslamHouse book link mismatch '+k)
+   # Locate by the published entry, not by conversion-specific paragraph numbering.
+   check(any(re.match(r'^\s*'+str(v['entry'])+r'\s*[-–]',t) and v['text'] in t for t in source_books[v['book']]),'IslamHouse book excerpt mismatch '+k)
+  else:check(False,'Unknown virtue source '+k)
+ print(f'PASS: {len(data["publishedVirtues"])} publisher-matched virtue definitions, with exact text, source links and contextual excerpts.')

@@ -33,7 +33,7 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 
 ## Content rules (owner decisions — do not undo)
 - Arabic text with full tashkeel. Quran verses must match the Uthmani text exactly.
-- The interface may be English or Arabic; Quran and dhikr recitations always remain Arabic. Published English or Dutch translations may be displayed separately according to the reader’s settings; do not present them as an authoritative replacement for the Arabic. Established benefits and direct source links are enabled by default, with a user-controlled visibility setting.
+- The interface may be English or Arabic; Quran and dhikr recitations always remain Arabic. Published English or Dutch translations may be displayed separately according to the reader’s settings; do not present them as an authoritative replacement for the Arabic. Published benefits are off by default; direct source links are on by default. Each has an independent setting; preserve the publisher credit for displayed quotations.
 - Do not add or delete adhkar unless asked. Morning-only / evening-only items use `only:'m'|'e'`. Tasbih (100) and istighfar (100) stay last in the morning/evening list.
 - Do not add tracking, ads, accounts, or network calls.
 
@@ -45,6 +45,6 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current public release: 1.0.11 (Arabic publisher provenance on every built-in card, distinguish contextual variants; all-category static reader and offline sharing). Asset/cache revision: 1.0.11-official.
+Current public release: 1.0.12 (compact independent sources, exact published virtue quotations, full app sharing, full appearance by default). Asset/cache revision: 1.0.12-official.
 - Morning/evening list: at most 30 famous adhkar per tab (current rendered cards: 28 morning, 26 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.

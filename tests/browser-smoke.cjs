@@ -79,24 +79,24 @@ async function main(){
     await evalJs("document.querySelector('[data-first-language=ar]').click()");
     assert.ok(await evalJs("!document.querySelector('#languageChoice103')&&localStorage.getItem('dhikr-ui-language')==='ar'"),'First choice persists even for Arabic');
     assert.ok(await evalJs(`(()=>{const days=[...document.querySelectorAll('.wkr [data-date]')];return days.length===7&&new Date(days[0].dataset.date+'T12:00:00').getDay()===6&&new Date(days[6].dataset.date+'T12:00:00').getDay()===5&&days.find(d=>d.classList.contains('td'))?.dataset.date===fd(new Date())&&getComputedStyle(days[0].parentNode).direction==='rtl'})()`),'Home displays Saturday to Friday, with today highlighted');
-    assert.ok(await evalJs("S.showVirtues===true"),'Virtues and references are visible by default');
+    assert.ok(await evalJs("!S.showVirtues&&S.showSources&&document.documentElement.dataset.perf==='full'"),'Virtues opt-in, sources and full appearance on by default');
     const matches108=await evalJs(`(async()=>{const doc=new DOMParser().parseFromString(await (await fetch('read.html')).text(),'text/html');for(const [period,anchor] of [['m','morning'],['e','evening']]){tab=period;render();const live=[...document.querySelectorAll('#ls .c[data-k]')],stored=[...doc.querySelectorAll('#'+anchor+' article')];if(live.length!==stored.length)return false;for(let i=0;i<live.length;i++){const c=live[i],a=stored[i];if(c.querySelector('.t').textContent!==a.querySelector('.recitation').textContent||c.dataset.n!==a.dataset.count||(c.querySelector('.f').textContent||'')!==(a.querySelector('h3')?.textContent||'')||(c.querySelector('.dhikr-source-note')?.textContent||'')!==(a.querySelector('.note')?.textContent||'')||(c.querySelector('.virtue174')?.innerHTML||'')!==(a.querySelector('.info')?.innerHTML||'')||!c.querySelector('.publisher111 a')||c.querySelector('.publisher111 a').href!==a.querySelector('.publisher111 a')?.href||c.querySelector('.publisher111').dataset.relation!==a.querySelector('.publisher111').dataset.relation)return false;}}tab='h';render();return true})()`);
     assert.ok(matches108,'All fallback texts, counts, notes and sources match the existing app exactly');
     const categories110=await evalJs(`(async()=>{const doc=new DOMParser().parseFromString(await (await fetch('read.html')).text(),'text/html');if(doc.querySelectorAll('article').length!==196)return false;tab='o';for(let i=0;i<G.length;i++){OC=i;render();const live=[...document.querySelectorAll('#ls .c[data-k]')],stored=[...doc.getElementById('adhkar/'+i).querySelectorAll('article')];if(live.length!==stored.length)return false;for(let j=0;j<live.length;j++){const c=live[j],a=stored[j];if(c.querySelector('.t').textContent!==a.querySelector('.recitation').textContent||c.dataset.n!==a.dataset.count||c.querySelector('.f').textContent!==a.querySelector('h3').textContent||(c.querySelector('.dhikr-source-note')?.textContent||'')!==(a.querySelector('.note')?.textContent||'')||(c.querySelector('.virtue174')?.innerHTML||'')!==(a.querySelector('.info')?.innerHTML||'')||!c.querySelector('.publisher111 a')||c.querySelector('.publisher111 a').href!==a.querySelector('.publisher111 a')?.href||c.querySelector('.publisher111').dataset.relation!==a.querySelector('.publisher111').dataset.relation)return false}}tab='h';OC=null;render();return true})()`);
     assert.ok(categories110,'All 23 lightweight categories and 142 cards match current texts/counts/references exactly');
-    assert.ok(await evalJs(`(()=>{tab='m';render();const e=document.querySelector('.publisher111 summary');if(!e)return false;const before=JSON.stringify(st.c);e.click();const ok=JSON.stringify(st.c)===before&&e.parentNode.open;tab='h';render();return ok})()`),'Publisher source details do not count as a dhikr tap');
+    assert.ok(await evalJs(`(()=>{tab='m';render();const e=document.querySelector('.publisher111 a');if(!e||document.querySelector('.publisher111 details,.publisher111 small'))return false;const before=JSON.stringify(st.c);e.addEventListener('click',ev=>ev.preventDefault(),{once:true});e.click();const ok=JSON.stringify(st.c)===before;tab='h';render();return ok})()`),'Compact source links do not count as a dhikr tap');
 
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
     assert.equal(originalDays,1,'Day is counted only once');
     assert.ok(await evalJs("!document.getElementById('shareApp106').hidden"),'App sharing is accessible from Home');
     await evalJs("(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharedApp106=data}});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedApp106=text}}});document.getElementById('shareApp106').click()})()");
-    assert.ok(await evalJs("(()=>{const d=document.getElementById('appShareSheet106'),url=shareReaderUrl110();return d.open&&d.querySelector('input').value===url&&d.querySelector('a[href^=\\\"https://wa.me/\\\"]').href.includes(encodeURIComponent(url))&&d.querySelector('a[href^=\\\"https://t.me/\\\"]').href.includes(encodeURIComponent(url))})()"),'Share sheet uses only the official URL and creates valid messaging links');
+    assert.ok(await evalJs("(()=>{const d=document.getElementById('appShareSheet106'),url=appShareUrl106();return d.open&&d.querySelector('input').value===url&&d.querySelector('a[href^=\\\"https://wa.me/\\\"]').href.includes(encodeURIComponent(url))&&d.querySelector('a[href^=\\\"https://t.me/\\\"]').href.includes(encodeURIComponent(url))})()"),'Share sheet uses only the official URL and creates valid messaging links');
     await evalJs("document.querySelector('[data-share-app-action=copy]').click()");
     await sleep(120);
-    assert.ok(await evalJs("window.copiedApp106===shareReaderUrl110()&&document.querySelector('.share-status106').textContent.includes('تم نسخ')"),'Copy app link succeeds and reports status');
+    assert.ok(await evalJs("window.copiedApp106===appShareUrl106()&&document.querySelector('.share-status106').textContent.includes('تم نسخ')"),'Copy app link succeeds and reports status');
     await evalJs("document.querySelector('[data-share-app-action=native]').click()");
     await sleep(160);
-    assert.ok(await evalJs("window.sharedApp106.url===shareReaderUrl110()&&!document.getElementById('appShareSheet106')&&DY.filter(d=>d===fd(new Date())).length===1"),'Native sharing sends the app URL and does not change progress');
+    assert.ok(await evalJs("window.sharedApp106.url===appShareUrl106()&&!document.getElementById('appShareSheet106')&&DY.filter(d=>d===fd(new Date())).length===1"),'Native sharing sends the app URL and does not change progress');
     await evalJs("Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});document.getElementById('shareApp106').click()");
     for(let i=0;i<20;i++){if(await evalJs("!document.querySelector('[data-share-app-action=file]').hidden"))break;await sleep(100)}
     assert.ok(await evalJs("!document.querySelector('[data-share-app-action=file]').hidden&&document.querySelector('a[download]').href===shareReaderUrl110()"),'Offline reader file is prepared and downloadable');
@@ -195,12 +195,12 @@ async function main(){
     assert.equal(await evalJs('TZ.l'),newWord);
     assert.equal(await evalJs('TZ.n'),0);
     await evalJs("(()=>{tab='s';render()})()");
-    assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !document.querySelector('.dhikr-benefits172')"));
+    assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !!document.querySelector('[data-s^=showSources]') && !!document.querySelector('#sourceLegend112') && !document.querySelector('.dhikr-benefits172')"));
     assert.ok(await evalJs("!document.querySelector('#virtueSources174') && !!document.querySelector('#virtueHelp176')"));
-    assert.ok(await evalJs("(()=>{tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('موقنًا')&&el.querySelector('a.source175')?.href==='https://sunnah.com/bukhari:6306')})()"));
+    assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.querySelector('.published-virtue112')?.textContent===DhikrMeanings.virtue('sayyid').text&&el.querySelector('.virtue-source112')?.href===DhikrMeanings.virtue('sayyid').link)})()"));
     assert.ok(await evalJs(`(()=>{
       const cards=[...document.querySelectorAll('.c[data-k]')];
-      const ten=()=>[...document.querySelectorAll('.c[data-n="10"]')].some(c=>c.querySelector('.virtue174')?.textContent.includes('مائة حسنة')&&c.querySelector('a[href$="#L463-L468"]'));
+      const ten=()=>[...document.querySelectorAll('.c[data-n="10"]')].some(c=>!c.querySelector('.virtue174')&&c.querySelector('a[href$="#L463-L468"]'));
       if(!ten())return false;
       const salat=cards.find(c=>c.textContent.includes('الصلاة على النبي'));
       if(!salat||salat.dataset.n!=='1'||cards.length!==cntT('m')[1]||cards.length!==goalRequiredEntries('m').length)return false;
@@ -215,14 +215,17 @@ async function main(){
       if(document.querySelectorAll('.c[data-k]').length!==cntT('e')[1])return false;
       if(!ten())return false;
       tab='o';OC=13;render();
-      if(![...document.querySelectorAll('.virtue174')].some(el=>el.textContent.includes('أبلغ في الثناء')&&el.querySelector('a[href$="tirmidhi:2035"]')))return false;
+      if(![...document.querySelectorAll('.virtue174')].some(el=>el.querySelector('.published-virtue112')?.textContent===DhikrMeanings.virtue('thanks').text&&el.querySelector('.virtue-source112')?.href===DhikrMeanings.virtue('thanks').link))return false;
       tab='o';OC=11;render();
       if(!document.querySelector('a[href$="muslim:2710a"]'))return false;
       tab='f';render();return !!document.querySelector('#nv [data-t=f].on');
     })()`),'Card references, totals, reset, sleep conditions and favorites');
     assert.ok(await evalJs("(()=>{tab='t';render();return document.querySelectorAll('.zgroup .ch').length===14&&!document.querySelector('[data-z^=g]')})()"));
     await evalJs("(()=>{tab='s';render();document.querySelector('[data-s^=showVirtues]').click()})()");
-    assert.ok(await evalJs("!S.showVirtues"));
+    assert.ok(await evalJs("!S.showVirtues&&S.showSources"));
+    assert.ok(await evalJs("(()=>{tab='m';render();return !!document.querySelector('.publisher111')&&!document.querySelector('.virtue174')})()"),'Sources stay visible with virtues disabled');
+    assert.ok(await evalJs("(()=>{tab='s';render();document.querySelector('[data-s^=showSources]').click();document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return !document.querySelector('.publisher111')&&!!document.querySelector('.virtue174 .virtue-source112')})()"),'Virtue quotation and mandatory credit stay visible independently of dhikr sources');
+    await evalJs("(()=>{tab='s';render();document.querySelector('[data-s^=showSources]').click();document.querySelector('[data-s^=showVirtues]').click()})()");
     assert.ok(await evalJs("!!document.getElementById('hijriYear171')"),'Hijri year selector exists');
     assert.ok(await evalJs("document.querySelectorAll('button[data-hijri-date]').length>=29"),'Hijri day buttons are present');
     assert.ok(await evalJs(`(()=>{for(let i=0;i<12;i++){
@@ -356,7 +359,7 @@ async function main(){
     await evalJs("document.querySelector('#nv [data-t=m]').click()");
     assert.equal(await evalJs("document.querySelector('#ls .c .t').textContent"),arText,'Arabic recitation unchanged in English');
     assert.ok(await evalJs("document.querySelector('#ls .c .t').dir==='rtl'&&document.querySelector('#ls .c .t').lang==='ar'&&document.querySelector('#ls .c .f').textContent==='Ayat al-Kursi'&&document.querySelector('#ls .c [data-cp]').textContent==='Copy'"),'English titles and controls with Arabic RTL recitation');
-    assert.ok(await evalJs("Array.from(document.querySelectorAll('.virtue174')).some(el=>el.textContent.includes('Paradise')&&el.querySelector('a.source175'))"),'English virtue and original source link visible');
+    assert.ok(await evalJs("Array.from(document.querySelectorAll('.virtue174')).some(el=>el.querySelector('.published-virtue112')?.textContent===DhikrMeanings.virtue('sayyid').text&&el.querySelector('.virtue-source112'))"),'English UI preserves exact Arabic publisher quotation and credit');
     assert.ok(await evalJs("(()=>{const card=document.querySelector('#ls .c');return card.querySelector('.dhikr-meaning')?.lang==='en'&&card.querySelector('.dhikr-meaning')?.dir==='ltr'&&card.querySelector('.published-text109').textContent===DhikrMeanings.get(card.querySelector('.t').textContent)&&card.querySelector('.official-credit109').textContent.includes('Source: QuranEnc.com')})()"),'English meaning is separate and matches original Arabic');
     assert.ok(await evalJs("(()=>{tab='e';render();return Array.from(document.querySelectorAll('#ls .c')).every(c=>DhikrMeanings.record(c.querySelector('.t').textContent)?!!c.querySelector('.official-credit109 a'):!!c.querySelector('.meaning-unavailable109'))})()"),'All evening cards show exact corresponding meaning');
     assert.ok(await evalJs("(()=>{tab='t';render();return document.querySelector('.tz .dhikr-meaning p')?.textContent===DhikrMeanings.get(TZ.l)})()"),'Tasbih has a meaning for the selected recitation');
@@ -384,7 +387,7 @@ async function main(){
     await evalJs("tab='t';setTasbih(0);render();const beforeLight107=TZ.n;document.getElementById('bg').click()");
     assert.equal(await evalJs("TZ.n"),await evalJs("beforeLight107+1"),'Light mode tasbih still counts');
     await evalJs("tab='h';render();HTMLDialogElement.prototype.showModal=undefined;document.getElementById('shareApp106').click()");
-    assert.ok(await evalJs(`(()=>{const d=document.getElementById('appShareSheet106'),url=shareReaderUrl110();return d.classList.contains('dialog-fallback107')&&d.hasAttribute('open')&&d.querySelector('.share-direct107').href===url&&new URL(d.querySelector('a[href^="https://wa.me/"]').href).searchParams.get('text')===url&&new URL(d.querySelector('a[href^="https://t.me/"]').href).searchParams.get('url')===url})()`),'Legacy webview sharing sends the exact clean URL only');
+    assert.ok(await evalJs(`(()=>{const d=document.getElementById('appShareSheet106'),url=appShareUrl106();return d.classList.contains('dialog-fallback107')&&d.hasAttribute('open')&&d.querySelector('.share-direct107').href===url&&new URL(d.querySelector('a[href^="https://wa.me/"]').href).searchParams.get('text')===url&&new URL(d.querySelector('a[href^="https://t.me/"]').href).searchParams.get('url')===url})()`),'Legacy webview sharing sends the exact clean URL only');
     await evalJs("document.querySelector('[data-share-app-action=close]').click()");
     assert.ok(await evalJs("!document.getElementById('appShareSheet106')&&!document.querySelector('.dialog-shade107')"),'Fallback share dialog and shade close fully');
     await evalJs("Object.hasOwn=undefined;history.replaceState({},'','#evening');routeFromHash17()");
@@ -394,14 +397,14 @@ async function main(){
     await evalJs("localStorage.clear();sessionStorage.clear()");
     await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/?fresh=1#morning'});
     await sleep(2200);
-    assert.ok(await evalJs("document.documentElement.dataset.perf==='light'&&document.querySelector('#languageChoice103.dialog-fallback107[open]')&&tab==='m'"),'Shared deep link opens for a fresh low-memory visitor without native dialogs');
+    assert.ok(await evalJs("document.documentElement.dataset.perf==='full'&&document.querySelector('#languageChoice103.dialog-fallback107[open]')&&tab==='m'"),'Shared deep link opens for a fresh low-memory visitor without native dialogs');
     await evalJs("document.querySelector('[data-first-language=ar]').click()");
     assert.ok(await evalJs("!document.querySelector('#languageChoice103')&&!!document.querySelector('#ls .c[data-k]')"),'Fresh visitor can choose language and read adhkar');
     await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:init.identifier});
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.11-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.12-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

@@ -19,7 +19,7 @@ assert.equal(dict.record('اللَّهُمَّ أَكْثِرْ مَالَهُ �
 assert.ok(app.includes("code==='m2716a'?'2716':number"),'First audited reference displays 2716 while preserving exact link');
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'),'Corrected direct links are preserved');
 assert.ok(app.includes("meanings:'auto'")&&app.includes('meaningOptions102'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.11-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.12-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'meanings.js'"));
 console.log('PASS: published translation records, separate visibility, corrected references and offline assets.');
 
@@ -32,3 +32,12 @@ assert.equal(dict.arabicEvidence('unknown personal text'),null);
 assert.equal(dict.arabicEvidence('اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ').relation,'related');
 assert.equal([...reader.matchAll(/class="publisher111"/g)].length,196);
 console.log('PASS: all 210 built-in cards/options have publisher provenance; related wordings remain explicitly distinguished.');
+
+assert.equal(dict.virtue('tenPeriod'),null,'Unmatched specific reward is not attributed to the publishers');
+assert.equal(dict.virtue('thanks').entry,1496);
+assert.equal(dict.virtue('kursi').general,true);
+assert.equal(dict.virtue('weight').id,'5508');
+assert.equal(dict.virtue('trust').id,'65911');
+assert.ok(dict.virtue('sayyid').link.includes('hadeethenc.com'));
+assert.ok(!reader.includes('class="info"')&&!reader.includes('عرض النص المنشور وسياقه'));
+console.log('PASS: compact independent source links and publisher-matched virtues.');
