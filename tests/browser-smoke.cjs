@@ -370,6 +370,12 @@ async function main(){
     assert.ok(await evalJs("(()=>{let q=document.getElementById('qs');q.value='struck by adversity';q.dispatchEvent(new Event('input',{bubbles:true}));const i=G.findIndex(g=>g.i.some(x=>x.f==='دعاء أيوب'));const tile=document.querySelector('#ls [data-act=\\\"oc:'+i+'\\\"]');if(!tile||document.querySelector('#ls .c[data-k]'))return false;tile.click();return QS===''&&Array.from(document.querySelectorAll('#ls .c .f')).some(el=>el.textContent==='Supplication of Ayyub')})()"),'English meaning search returns the category; opening it reveals the correct dhikr');
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-s=\\\"meanings:off\\\"]').click();document.querySelector('#nv [data-t=m]').click()");
     assert.ok(await evalJs("!document.querySelector('.dhikr-meaning')&&!!document.querySelector('.virtue174')"),'Meanings can be disabled independently from source links');
+    await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-ui-language=nl]').click()");
+    await sleep(2350);
+    assert.ok(await evalJs("document.documentElement.lang==='nl'&&document.documentElement.dir==='ltr'&&document.querySelector('#nv [data-t=s]').textContent.trim()==='Instellingen'"),'Dutch interface is saved and LTR after reload');
+    await evalJs("document.querySelector('#nv [data-t=m]').click()");
+    assert.equal(await evalJs("document.querySelector('#ls .c .t').textContent"),arText,'Arabic recitation unchanged in Dutch');
+    assert.ok(await evalJs("document.querySelector('#ls .c .t').lang==='ar'&&document.querySelector('#ls .c .t').dir==='rtl'&&document.querySelector('#ls .c [data-cp]').textContent==='Kopiëren'"),'Dutch controls with protected Arabic text');
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-ui-language=ar]').click()");
     await sleep(2300);
     assert.ok(await evalJs("document.documentElement.lang==='ar'&&document.documentElement.dir==='rtl'&&document.querySelector('#nv [data-t=s]').textContent.trim()==='الإعدادات'"),'Can return to Arabic without changing content');

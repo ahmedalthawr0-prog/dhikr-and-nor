@@ -13,9 +13,9 @@ for(const [file,size] of [['icons/icon-192.png',192],['icons/icon-512.png',512],
   assert.equal(bytes.readUInt32BE(20),size,'Height '+file);
 }
 assert.equal(manifest.icons[0].src,'icons/icon-192.png');
-assert.ok(index.includes('splash.js?v=1.0.12-official'));
-assert.ok(index.includes('style.css?v=1.0.12-official'));
-assert.ok(sw.includes('dhikr-wa-nur-v1.0.12-official'));
+assert.ok(index.includes('splash.js?v=1.0.13-official'));
+assert.ok(index.includes('style.css?v=1.0.13-official'));
+assert.ok(sw.includes('dhikr-wa-nur-v1.0.13-official'));
 assert.ok(sw.includes('assets/launch-dawn-hq.webp'),'Full-res artwork cached offline');
 assert.ok(css.includes('#zn-intro .zn-intro-ready'),'Native ready screen');
 assert.ok(css.includes('.zn-ready-track span'),'Animated loading indicator');
@@ -68,3 +68,4 @@ assert.ok(!renderPreview('?intro=1').intro.innerHTML.includes('<button'),'Previe
 assert.equal(renderPreview('').inserted.dataset.phase,'ready','Routine reload shows native loading bar');
 assert.ok(renderPreview('?intro=1').inserted,'Explicit preview must still show all phases');
 console.log('PASS: icon dimensions, image cache, native animated screen, first-open behavior and preview.');
+
