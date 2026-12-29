@@ -76,13 +76,16 @@ function publisherMarkup111(text,ref=''){
     links=link(r.link,'Source: HadeethEnc.com · '+r.id);
   }else if(r?.kind==='hisn'){
     links=link(md.hisn.ar.page,'حصن المسلم · Source: IslamHouse.com · '+r.entries.join('، '));
+  }else if(r?.kind==='bookdoc'){
+    const b=md.virtueBooks[r.book];links=link(b.page,b.name+' · Source: IslamHouse.com · '+r.entry);
   }else if(r?.kind==='bookpdf'){
     const b=md.arabicBooks[r.book];links=link(b.page,b.name+' · Source: IslamHouse.com')+' '+link(b.download+'#page='+r.pages[0],'PDF '+r.pages.join('–'));
   }
+  const scoped=r?.quoteScope==='excerpt'?DhikrLocale.locale('مقتطف من دعاء أطول','Excerpt from a longer supplication','Fragment van een langere smeekbede'):r?.relation==='footnote'?DhikrLocale.locale('صيغة المساء وفق الحاشية','Evening wording per footnote','Avondtekst volgens voetnoot'):r?.relation==='selection'?DhikrLocale.locale('لفظ مختار من الرواية','Selected wording from narration','Gekozen formulering uit de overlevering'):r?.relation==='dialogue'?DhikrLocale.locale('قولان متتابعان في المصدر','Two successive phrases in the source','Twee opeenvolgende uitspraken in de bron'):'';
   const direct=r?.sourceAligned?'':[...new Set(ref.split(' ').filter(Boolean))].map(sourceLink175).join(' ');
   if(!links&&!direct)return '';
   return '<aside class="publisher111" data-relation="'+e(r?.relation||'')+'" data-no-translate>'+
-  (r?.relation==='related'?'<span class="source-related-dot112" role="img" aria-label="'+e(DhikrLocale.locale('مرجع بلفظ مختلف','Different source wording'))+'"></span>':'')+links+direct+'</aside>';
+  (r?.relation==='related'?'<span class="source-related-dot112" role="img" aria-label="'+e(DhikrLocale.locale('مرجع بلفظ مختلف','Different source wording'))+'"></span>':'')+links+(scoped?' <small class="source-scope114">'+e(scoped)+'</small>':'')+direct+'</aside>';
 }
 
 // Meanings are independent of the benefits/source setting and never replace the Arabic.
@@ -335,11 +338,11 @@ sun=`<defs><radialGradient id='sg'><stop offset='0' stop-color='#fffbe0'/><stop 
 moon=`<defs><radialGradient id='mg' cx='.36' cy='.3' r='.85'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#dfe5f7'/><stop offset='1' stop-color='#7f8bbd'/></radialGradient><radialGradient id='mgl'><stop offset='0' stop-color='#b9c7ff' stop-opacity='.6'/><stop offset='.55' stop-color='#7d8cff' stop-opacity='.17'/><stop offset='1' stop-color='#7d8cff' stop-opacity='0'/></radialGradient><radialGradient id='msh' cx='.34' cy='.3' r='.8'><stop offset='.5' stop-color='#0b1240' stop-opacity='0'/><stop offset='1' stop-color='#0b1240' stop-opacity='.55'/></radialGradient><filter id='bl'><feGaussianBlur stdDeviation='3'/></filter><filter id='mt' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='5' seed='8'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .36 0 0 0 0 .55 0 0 0 1.7 -.7'/></filter><clipPath id='cm'><circle cx='160' cy='100' r='62'/></clipPath></defs>${sp('#dfe6ff')}<path d='M262 28L226 50' stroke='#fff' stroke-width='2' stroke-linecap='round' opacity='.7'/><circle cx='160' cy='100' r='112' fill='url(#mgl)'/><circle cx='160' cy='100' r='62' fill='url(#mg)'/><rect x='98' y='38' width='124' height='124' filter='url(#mt)' clip-path='url(#cm)' opacity='.6'/><g clip-path='url(#cm)'><circle cx='128' cy='74' r='10' fill='#8d9ad8' opacity='.35'/><circle cx='196' cy='128' r='13' fill='#8d9ad8' opacity='.3'/><circle cx='194' cy='68' r='6' fill='#8d9ad8' opacity='.3'/></g><circle cx='160' cy='100' r='62' fill='url(#msh)'/><ellipse cx='95' cy='152' rx='60' ry='9' fill='#c9d4ff' opacity='.28' filter='url(#bl)'/><ellipse cx='235' cy='58' rx='50' ry='7' fill='#c9d4ff' opacity='.25' filter='url(#bl)'/>${tx(96,26,'#1c2460','#eef2ff')}أذكار</text>${tx(130,32,'#1c2460','#eef2ff')}المساء</text>`;
 document.getElementById('ls').insertAdjacentHTML('afterbegin',`<div class='fin' style='padding:8px 10px;color:${m?'#6b3200':'#e6ebff'};background:${m?'linear-gradient(180deg,rgba(255,196,110,.45),rgba(255,255,255,.08))':'linear-gradient(180deg,rgba(14,20,70,.82),rgba(60,70,150,.3))'}'><svg viewBox='0 0 320 200' class='hero' role='img'>${m?sun:moon}</svg><div class='cap' style='color:inherit;opacity:.85'>${m?'من الفجر إلى الضحى':'من العصر إلى الغروب'}</div></div>`)}
 document.body.insertAdjacentHTML('afterbegin',`<div id='bgi'></div>`);const isNightNow=()=>autoNightAtTime();const setImg=()=>{const c=document.documentElement.classList,mode=S.bg||'a',night=mode==='n'||(mode==='a'&&isNightNow());c.toggle('nt',night);c.toggle('tm',!night);document.documentElement.dataset.appliedBackground=night?'night':'day';const status=document.getElementById('autoBackgroundHint');if(status)status.textContent=(mode==='a'?'الخلفية التلقائية الآن: '+(night?'ليلية':'نهارية')+'. ':'الخلفية المختارة الآن: '+(night?'ليلية':'نهارية')+'. ')+'التبديل التلقائي يكون عند 06:00 و17:00 حسب ساعة جهازك.';if(S.md==='auto'&&document.documentElement.dataset.theme!==(isNightNow()?'dark':'light'))ap()};setImg();setInterval(setImg,60000);const _vS3=viewS;viewS=function(){_vS3();const a=document.querySelector(`[data-s='md:light']`),c=(k,l)=>`<button class='ch ${(S.bg||'a')===k?'on':''}' data-s='bg:${k}'>${l}</button>`;if(a)a.closest('.g').insertAdjacentHTML('afterbegin',`<div class='row'>الخلفية</div><div class='chs'>${c('a','تلقائي (نهارًا وليلًا)')+c('d','خلفية النهار')+c('n','خلفية الليل')}</div><p class='nt2'><span id='autoBackgroundHint'>الخلفية التلقائية تتغير حسب الساعة المحلية: 06:00 نهارًا و17:00 ليلًا.</span> يعمل دون إنترنت ولا يعتمد على الموقع الجغرافي.</p>`)};const _r3=render;render=function(){_r3();setImg()};try{const bgMQ=matchMedia('(prefers-color-scheme: dark)');if(bgMQ.addEventListener)bgMQ.addEventListener('change',setImg);else if(bgMQ.addListener)bgMQ.addListener(setImg)}catch(e){}
-{const hz=G[8].i[0].t,ix=C.findIndex(x=>x.t===hz);C.splice(ix+1,0,{f:'التوحيد والاستغفار',n:1,t:'اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ',en:'O Allah, we seek refuge in You from knowingly associating anything with You, and we seek Your forgiveness for what we do not know.'});const L=C.filter(x=>x.n===100);L.forEach(x=>C.splice(C.indexOf(x),1));C.push(...L)}
+{const hz=G[8].i[0].t,ix=C.findIndex(x=>x.t===hz);C.splice(ix+1,0,{f:'التوحيد والاستغفار',n:1,t:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لاَ أَعْلَمُ',en:'O Allah, we seek refuge in You from knowingly associating anything with You, and we seek Your forgiveness for what we do not know.'});const L=C.filter(x=>x.n===100);L.forEach(x=>C.splice(C.indexOf(x),1));C.push(...L)}
 const A=(f,t,n=1)=>({f,n,t});
 G[6].i=[A('دعاء الاستفتاح','سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ'),G[6].i[0],A('في الركوع والسجود','سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي'),G[6].i[1],A('بعد الرفع من الركوع','رَبَّنَا وَلَكَ الْحَمْدُ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ'),G[6].i[2],A('في الركوع والسجود','سُبُّوحٌ قُدُّوسٌ رَبُّ الْمَلَائِكَةِ وَالرُّوحِ'),G[6].i[3],A('التشهد','التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ'),G[6].i[4],A('الاستعاذة قبل السلام','اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَمِنْ عَذَابِ جَهَنَّمَ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ')];
 G[12].i.push(A('عند الفزع في النوم','أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّياطِينِ وَأَنْ يَحْضُرُونِ'));
-G[14].i.push(A('عند لبس الثوب','الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ'),A('عند رؤية الهلال','اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ'),A('عند رؤية مبتلى','الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي مِمَّا ابْتَلَاكَ بِهِ، وَفَضَّلَنِي عَلَى كَثِيرٍ مِمَّنْ خَلَقَ تَفْضِيلًا'),A('عند هبوب الريح','اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ'),A('عند زيارة القبور','السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلَاحِقُونَ، نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ'),A('لقضاء الدَّين','اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ'),A('للمريض','أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ',7),A('لمن أراد السفر','أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ'),A('لمن أحسن إليك','جَزَاكَ اللَّهُ خَيْرًا'));
+G[14].i.push(A('عند لبس الثوب','الْحَمْدُ للَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ'),A('عند رؤية الهلال','اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ'),A('عند رؤية مبتلى','الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي مِمَّا ابْتَلَاكَ بِهِ، وَفَضَّلَنِي عَلَى كَثِيرٍ مِمَّنْ خَلَقَ تَفْضِيلًا'),A('عند هبوب الريح','اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ'),A('عند زيارة القبور','السَّلاَمُ عَلَيْكُمْ أَهْلَ الدِّيَارِ، مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لاَحِقُونَ، أَسْاَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ'),A('لقضاء الدَّين','اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ'),A('للمريض','أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ',7),A('لمن أراد السفر','أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ'),A('لمن أحسن إليك','جَزَاكَ اللَّهُ خَيْرًا'));
 function clearQuery175(){QS='';const input=document.getElementById('qs');if(input)input.value=''}
 let QS='';const nz=t=>String(t||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase(),cg=()=>C.map((x,i)=>({x:{...x,t:x.t||x.m,en:typeof x.en==='object'?x.en.m:x.en},k:'c'+i})),_en=entries;
 entries=function(){if(tab==='o'&&QS.trim())return [];return _en()};
@@ -542,7 +545,7 @@ const additionalGroups177=[["الصلاة وقيام الليل",[["دعاء ا�
   ["عند الرجوع من سفر على مرتفع بعد التكبير ثلاثًا","لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ، آيِبُونَ تَائِبُونَ عَابِدُونَ سَاجِدُونَ لِرَبِّنَا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ وَنَصَرَ عَبْدَهُ وَهَزَمَ الأَحْزَابَ وَحْدَهُ","b1797"],
   ["بعد نزول المطر","مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ.","b1038"],
   ["عند الخوف من ضرر المطر","اللَّهُمَّ حَوَالَيْنَا وَلاَ عَلَيْنَا","b6342"],
-  ["عند رفع المائدة","الْحَمْدُ لِلَّهِ كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ وَلاَ مُسْتَغْنًى عَنْهُ، رَبَّنَا","b5458"]]],
+  ["عند رفع المائدة","الْحَمْدُ لِلَّهِ حَمْداً كَثِيراً طَيِّباً مُبَارَكاً فِيهِ، غَيْرَ مَكْفِيٍّ وَلاَ مُوَدَّعٍ، وَلاَ مُسْتَغْنَىً عَنْهُ رَبَّنَا","b5458"]]],
   ["الأهل والمرض",[["تعويذ الصغار","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ","b3371"],
   ["الدعاء بالبركة لمن تحب","اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ","b6334"],
   ["رقية المريض مع المسح باليد اليمنى","أَذْهِبِ الْبَاسَ، رَبَّ النَّاسِ، وَاشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا","b5743"],
@@ -552,10 +555,10 @@ const additionalGroups177=[["الصلاة وقيام الليل",[["دعاء ا�
   ["الاستعاذة من شرّ الأعمال","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ","m2716a"],
   ["التوكّل والاستعاذة من الضلال","اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لاَ إِلَهَ إِلاَّ أَنْتَ أَنْ تُضِلَّنِي أَنْتَ الْحَىُّ الَّذِي لاَ يَمُوتُ وَالْجِنُّ وَالإِنْسُ يَمُوتُونَ","m2717"],
   ["طلب المغفرة","رَبِّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي، وَإِسْرَافِي فِي أَمْرِي كُلِّهِ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، اللَّهُمَّ اغْفِرْ لِي خَطَايَايَ، وَعَمْدِي وَجَهْلِي وَهَزْلِي، وَكُلُّ ذَلِكَ عِنْدِي، اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ المُقَدِّمُ وَأَنْتَ المُؤَخِّرُ، وَأَنْتَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","m2719a"],
-  ["الهدى والسداد","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ","m2725b"],
-  ["العجز وفتنة المحيا والممات","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْهَرَمِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ","b6367"],
+  ["الهدى والسداد","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ","m2725b"],
+  ["العجز وفتنة المحيا والممات","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ، وَالْكَسَلِ، وَالْجُبْنِ، وَالْهَرَمِ، وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ","b6367"],
   ["الاستعاذة وغسل الخطايا","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ وَالْهَرَمِ، وَالْمَأْثَمِ وَالْمَغْرَمِ، وَمِنْ فِتْنَةِ الْقَبْرِ وَعَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ النَّارِ وَعَذَابِ النَّارِ، وَمِنْ شَرِّ فِتْنَةِ الْغِنَى، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْفَقْرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ، اللَّهُمَّ اغْسِلْ عَنِّي خَطَايَاىَ بِمَاءِ الثَّلْجِ وَالْبَرَدِ، وَنَقِّ قَلْبِي مِنَ الْخَطَايَا، كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ، وَبَاعِدْ بَيْنِي وَبَيْنَ خَطَايَاىَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ","b6368"],
-  ["الاستعاذة من الكسل والجبن","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ مِنَ الْهَرَمِ، وَأَعُوذُ بِكَ مِنَ الْبُخْلِ","b6371"],
+  ["الاستعاذة من الكسل والجبن","اللهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ وَالْهَرَمِ وَعَذَابِ الْقَبْرِ","b6371"],
   ["الاستعاذة من الفتن","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ النَّارِ وَمِنْ عَذَابِ النَّارِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْقَبْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْغِنَى، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْفَقْرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ","b6376"]]],
   ["الثبات والهداية",[["ثبات القلب","رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ","q3:8"],
   ["الإيمان والاتباع","رَبَّنَآ ءَامَنَّا بِمَآ أَنزَلْتَ وَٱتَّبَعْنَا ٱلرَّسُولَ فَٱكْتُبْنَا مَعَ ٱلشَّٰهِدِينَ","q3:53"],
@@ -608,7 +611,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.13';
+const LOCAL_LOGIN_VERSION='1.0.14';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -1064,7 +1067,7 @@ function addExtraSettings(){
     '<h2>قراءة الأذكار</h2><div class="g" id="readingSettings161">'+
     '<div class="tg" data-s="showVirtues:t"><span>إظهار فضل الذكر</span><i class="'+(S.showVirtues?'on':'')+'"></i></div>'+
     '<div class="tg" data-s="showSources:t"><span>إظهار مصدر الذكر</span><i class="'+(S.showSources?'on':'')+'"></i></div>'+
-    '<p class="nt2" id="sourceLegend112"><span class="source-related-dot112"></span> اللون الأصفر: المصدر لا يطابق الذكر بالكامل.</p>'+
+    '<p class="nt2" id="sourceLegend112">'+DhikrLocale.locale('توثيق اللفظ لا يثبت العدد أو الوقت أو الفضل بذاته.','Wording evidence does not by itself establish the count, time or virtue.','Een bron voor de bewoording bewijst op zichzelf niet het aantal, tijdstip of de verdienste.')+'</p>'+
     '<div class="row">معاني الأذكار المنشورة</div><div class="chs" id="meaningOptions102">'+
     [['auto','حسب لغة الواجهة'],['on','إظهار دائمًا'],['off','إخفاء']].map(([value,label])=>'<button type="button" class="ch '+((S.meanings||'auto')===value?'on':'')+'" data-s="meanings:'+value+'" aria-pressed="'+((S.meanings||'auto')===value)+'">'+label+'</button>').join('')+
     '</div><div class="row">لغة الترجمة</div><div class="chs" id="meaningLanguage109">'+
@@ -1702,8 +1705,30 @@ render=function(){
       '</div><p class="nt2">'+L('الوضع الخفيف يقلل المؤثرات والصور دون تغيير الأذكار أو العدّ.','Light mode reduces graphics and effects without changing adhkar or counters.')+'</p><p class="nt2">'+(DhikrPerformance.isLight()?L('الوضع الحالي: خفيف','Current: Light'):L('الوضع الحالي: كامل','Current: Full'))+'</p>';
     const language=document.getElementById('languageSettings101');if(language)language.insertAdjacentElement('afterend',card);
   }
+  if(tab==='s')orderSettings114();
   DhikrLocale.localize();
 };
+// Arrange existing settings as complete heading/panel groups; no setting or value is recreated.
+function orderSettings114(){
+  const list=document.getElementById('ls');if(!list)return;
+  const order=['قراءة الأذكار','لغة الواجهة','التنبيه اليومي','المظهر','عام','التقويم الهجري','بياناتي الخاصة','البيانات','عن التطبيق','المصادر والتدقيق'];
+  const groups=[];let current=null;
+  for(const node of Array.from(list.children)){
+    if(node.tagName==='H2'){
+      const label=node.textContent.trim();
+      const rank=order.findIndex(a=>label===a||label===DhikrLocale.english(a)||label===DhikrLocale.dutch(a));
+      current={rank:rank<0?order.length:rank,nodes:[node]};groups.push(current);
+    }else if(current)current.nodes.push(node);
+  }
+  if(!groups.length)return;
+  // Performance belongs with appearance, not language; original controls and event delegation stay intact.
+  const perf=document.getElementById('performanceSettings107');
+  if(perf){
+    const from=groups.find(g=>g.nodes.includes(perf)),to=groups.find(g=>g.rank===3);
+    if(from&&to&&from!==to){from.nodes=from.nodes.filter(n=>n!==perf);to.nodes.push(perf)}
+  }
+  groups.sort((a,b)=>a.rank-b.rank).forEach(g=>g.nodes.forEach(n=>list.append(n)));
+}
 document.addEventListener('click',event=>{
   const perf=event.target.closest('[data-performance107]');if(perf){DhikrPerformance.setMode(perf.dataset.performance107);render();return}
   const button=event.target.closest('[data-ui-language]');

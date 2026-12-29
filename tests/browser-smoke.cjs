@@ -195,6 +195,8 @@ async function main(){
     assert.equal(await evalJs('TZ.l'),newWord);
     assert.equal(await evalJs('TZ.n'),0);
     await evalJs("(()=>{tab='s';render()})()");
+    assert.equal(await evalJs("document.querySelector('#ls h2').textContent.trim()"),'قراءة الأذكار','Reading settings appear first');
+    assert.ok(await evalJs("document.querySelector('#ls h2').nextElementSibling.id==='readingSettings161'&&document.getElementById('languageSettings101')&&document.getElementById('performanceSettings107')"),'Important settings prioritized while all existing controls remain');
     assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !!document.querySelector('[data-s^=showSources]') && !!document.querySelector('#sourceLegend112') && !document.querySelector('.dhikr-benefits172')"));
     assert.ok(await evalJs("!document.querySelector('#virtueSources174') && !!document.querySelector('#virtueHelp176')"));
     assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.querySelector('.published-virtue112')?.textContent===DhikrMeanings.virtue('sayyid').text&&el.querySelector('.virtue-source112')?.href===DhikrMeanings.virtue('sayyid').link)})()"));
@@ -411,7 +413,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.13-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.14-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

@@ -102,10 +102,39 @@ with tempfile.TemporaryDirectory() as tmp:
    for j,entry in zip(r['paragraphs'],r['entries']):check(re.match(r'^'+str(entry)+r'\s*[-–]',texts[j]),'Hisn entry number changed')
    for id,t in r['notes']:check(t==footnotes[id],'Hisn footnote changed')
    source=' '.join(r['text']+[t for _,t in r['notes']])
+  elif kind=='bookdoc':
+   check(r['book'] in md['virtueBooks'] and isinstance(r['entry'],int),'Book document evidence invalid')
   elif kind=='bookpdf':
    check(r['book'] in md['arabicBooks'] and all(isinstance(p,int) and p>0 for p in r['pages']),'PDF visual reference invalid')
   else:check(False,'Unknown Arabic evidence type')
   if r['relation']=='wording' and kind in ('hadith','hisn'):check(norm(text) in norm(source),'Arabic wording match missing '+text[:40])
+  if r['relation']=='footnote':
+   check(kind=='hisn' and r['notes'],'Evening form must have verified publisher footnotes')
+   base=r['text'][0].split('((',1)[1].split('))',1)[0]
+   rule=r['reviewRule']
+   if rule=='evening77':
+    check([x[0] for x in r['notes']]==['104','105'],'Evening 77 footnote identifiers')
+    base=base.replace('أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ()','أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ').replace('رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ()، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ','رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا')
+   elif rule=='evening81':
+    check([x[0] for x in r['notes']]==['113'],'Evening 81 footnote identifier');base=base.replace('أَصْبَحَ بِي()','أَمْسَى بِي')
+   elif rule=='evening90':
+    check([x[0] for x in r['notes']]==['125'],'Evening 90 footnote identifier');base=base.replace('أَصْبَحْنا','أَمْسَيْنَا').replace('()','').replace('- صلى الله عليه وسلم -','ﷺ')
+   else:check(False,'Unknown evening variant rule')
+   check(norm(base)==norm(text),'Evening wording does not match publisher footnote '+rule)
+  elif r['relation']=='selection':
+   check(kind=='hisn','Selected recitation must use Hisn')
+   base=r['text'][0].split('((',1)[1].split('))',1)[0]
+   if r['reviewRule']=='istikhara74':
+    base=base.split('ثُمَّ لْيَقُلْ: ',1)[1]
+    base=re.sub(r' - وَيُسَمِّي حَاجَتَهُ -','',base)
+    base=re.sub(r' – أَوْ قَالَ: عَاجِلِهِ وَآجِلِهِ [-–]','',base)
+   elif r['reviewRule']=='graves165':base=re.sub(r'\[[^]]+\]','',base)
+   else:check(False,'Unknown editorial selection')
+   check(norm(base)==norm(text),'Selected wording not matched '+r['reviewRule'])
+  elif r['relation']=='dialogue':
+   parts=text.split('←');check(len(parts)==2 and all(norm(t) in norm(source) for t in parts),'Dialogue phrases not matched')
+   check(norm(source).find(norm(parts[0]))<norm(source).rfind(norm(parts[1])),'Dialogue order differs')
+
  print(f'PASS: {len(ev["keys"])} Arabic source links; PDF pages are visually reviewed (file hashes checked), and other evidence is compared directly to publisher text.')
 
  # Exact quotations: HadeethEnc fields, Hisn footnotes and IslamHouse's published Word book.
@@ -121,6 +150,18 @@ with tempfile.TemporaryDirectory() as tmp:
   subprocess.run([office,'-env:UserInstallation='+ (Path(tmp)/'lo').as_uri(),'--headless','--convert-to','docx','--outdir',str(output),str(original.resolve())],check=True,capture_output=True,timeout=120)
   with zipfile.ZipFile(output/f'virtue-{k}.docx') as z:
    source_books[k]=[''.join(t.text or '' for t in p.findall('.//w:t',ns)) for p in ET.fromstring(z.read('word/document.xml')).findall('.//w:p',ns)]
+ for text,i in ev['keys'].items():
+  r=ev['records'][i]
+  if r['kind']=='bookdoc':
+   paras=source_books[r['book']]
+   matched=False
+   for j,para in enumerate(paras):
+    if r['text']!=para or norm(text) not in norm(para):continue
+    if r.get('continuation'):
+     matched=j>0 and re.match(r'^\s*'+str(r['entry'])+r'\s*[-–]',paras[j-1]) is not None
+    else:matched=re.match(r'^\s*'+str(r['entry'])+r'\s*[-–]',para) is not None
+    if matched:break
+   check(matched,'Book document recitation/source mismatch '+str(r['entry']))
  for k,v in data.get('publishedVirtues',{}).items():
   kind=v['kind']
   if kind=='hadith':
@@ -139,3 +180,4 @@ with tempfile.TemporaryDirectory() as tmp:
    check(any(re.match(r'^\s*'+str(v['entry'])+r'\s*[-–]',t) and v['text'] in t for t in source_books[v['book']]),'IslamHouse book excerpt mismatch '+k)
   else:check(False,'Unknown virtue source '+k)
  print(f'PASS: {len(data["publishedVirtues"])} publisher-matched virtue definitions, with exact text, source links and contextual excerpts.')
+

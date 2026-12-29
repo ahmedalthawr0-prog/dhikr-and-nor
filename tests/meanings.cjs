@@ -11,15 +11,15 @@ assert.equal(dict.record('أَنِّى مَسَّنِىَ ٱلضُّرُّ وَ�
 assert.ok(dict.get('أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ').includes('I have been struck by adversity'));
 assert.equal(dict.get('Unknown custom text'),'','Unknown personal dhikr is not given a guessed translation');
 assert.equal(dict.record('Unknown custom text','nl'),null);
-assert.equal(dict.record('اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ','en').relation,'variant');
-assert.equal(dict.get('اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ','en'),'','Variant source is not returned as a direct translation');
+assert.equal(dict.record('اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لاَ أَعْلَمُ','en').relation,'variant');
+assert.equal(dict.get('اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لاَ أَعْلَمُ','en'),'','Variant source is not returned as a direct translation');
 assert.ok(dict.arabicReference('اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ'));
 assert.equal(dict.record('اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ','en'),null);
 
 assert.ok(app.includes("code==='m2716a'?'2716':number"),'First audited reference displays 2716 while preserving exact link');
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'),'Corrected direct links are preserved');
 assert.ok(app.includes("meanings:'auto'")&&app.includes('meaningOptions102'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.13-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.14-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'meanings.js'"));
 console.log('PASS: published translation records, separate visibility, corrected references and offline assets.');
 
@@ -29,7 +29,7 @@ const tasbih=[...app.match(/const ZL=\[(.*?)\];/s)[1].matchAll(/'([^']+)'/g)].ma
 assert.equal(recitations.length+tasbih.length,210);
 assert.ok([...recitations,...tasbih].every(t=>dict.arabicEvidence(t)),'Every built-in card and tasbih has a reviewed publisher link');
 assert.equal(dict.arabicEvidence('unknown personal text'),null);
-assert.equal(dict.arabicEvidence('اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ').relation,'related');
+assert.ok(!dict.arabicEvidence('اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ'));
 assert.equal([...reader.matchAll(/class="publisher111"/g)].length,196);
 console.log('PASS: all 210 built-in cards/options have publisher provenance; related wordings remain explicitly distinguished.');
 
@@ -44,7 +44,7 @@ console.log('PASS: compact independent source links and publisher-matched virtue
 
 
 const relations=[...recitations,...tasbih].map(t=>dict.arabicEvidence(t));
-assert.equal(relations.filter(r=>r.relation==='related').length,13);
-assert.equal(relations.filter(r=>r.sourceAligned===true).length,10);
-assert.ok(relations.filter(r=>r.sourceAligned).every(r=>r.relation==='wording'));
-console.log('PASS: 10 aligned cards; 13 related references remain transparent.');
+assert.equal(relations.filter(r=>r.relation==='related').length,0);
+assert.equal(relations.filter(r=>r.sourceAligned===true).length,23);
+assert.ok(relations.filter(r=>r.sourceAligned).every(r=>['wording','footnote','selection','dialogue'].includes(r.relation)));
+console.log('PASS: 23 aligned or precisely scoped occurrences; no unreviewed alternate-wording reference.');

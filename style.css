@@ -925,3 +925,5 @@ html[data-card-style="royal"] #ls .c .publisher111{color:#fff4d8}
 #languageChoice103 .language-choices103 button[aria-pressed="true"]{border:2px solid #e8ca85;background:#326657}
 #languageStart103{width:100%;min-height:48px!important;font-size:16px!important;background:#e8ca85!important}
 #languageStart103:disabled{opacity:.55;cursor:not-allowed}
+
+#ls .publisher111 .source-scope114{font-size:.77rem;color:var(--mut);line-height:1.55}
