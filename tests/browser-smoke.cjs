@@ -204,8 +204,8 @@ async function main(){
       if(!ten())return false;
       const salat=cards.find(c=>c.textContent.includes('الصلاة على النبي'));
       if(!salat||salat.dataset.n!=='1'||cards.length!==cntT('m')[1]||cards.length!==goalRequiredEntries('m').length)return false;
-      if(!cards.every(c=>c.querySelector('a.source175')))return false;
-      const link=cards[0].querySelector('a.source175'),before=JSON.stringify(st.c);
+      if(!cards.every(c=>c.querySelector('.publisher111 .publisher-link111')))return false;
+      const link=cards[0].querySelector('.publisher111 .publisher-link111'),before=JSON.stringify(st.c);
       link.addEventListener('click',e=>e.preventDefault(),{once:true});link.click();
       if(before!==JSON.stringify(st.c))return false;
       const reset=document.getElementById('rst');reset.click();reset.click();
@@ -309,7 +309,7 @@ async function main(){
       for(let i=15;i<G.length;i++){
         OC=i;render();
         const cards=[...document.querySelectorAll('#ls .c[data-k]')];
-        if(cards.length!==G[i].i.length||!cards.every(c=>c.querySelector('a.source175')&&!c.textContent.includes('�')))return false;
+        if(cards.length!==G[i].i.length||!cards.every(c=>c.querySelector('.publisher111 .publisher-link111')&&!c.textContent.includes('�')))return false;
         total+=cards.length;
       }
       return total===59;
@@ -331,7 +331,8 @@ async function main(){
       for(let g=0;g<G.length;g++){
         tab='o';OC=g;QS='';render();
         for(const card of document.querySelectorAll('#ls .c[data-k]')){
-          const links=[...card.querySelectorAll('a.source175')];
+          const links=[...card.querySelectorAll('.publisher111 a')];
+          if(DhikrMeanings.arabicEvidence(card.querySelector('.t').textContent)?.sourceAligned&&card.querySelector('.publisher111 a.source175'))invalid.push(card.dataset.k);
           if(!links.length)missing.push({key:card.dataset.k,title:card.querySelector('.f').textContent});
           if(links.some(link=>new URL(link.href).protocol!=='https:'||link.href.includes('undefined')))invalid.push(card.dataset.k);
         }
