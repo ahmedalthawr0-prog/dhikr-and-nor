@@ -15,7 +15,7 @@ assert.ok(app.includes('showVirtues:false,showSources:true'));
 assert.ok(app.includes('if(!S.separateSources112)'));
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'));
 assert.ok(app.includes('["دعاء أيوب","أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ","q21:83"]'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.12-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.13-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'language.js'"));
 console.log('PASS: English UI labels, corrected citations, first-run virtues and offline language assets.');
 
@@ -36,3 +36,10 @@ assert.equal(locale.t('تُقرأ أذكار المساء بعد العصر، و
 assert.equal(locale.t('وردي'),'My Wird');
 assert.equal(locale.t('مشاركة التطبيق'),'Share the app');
 assert.equal(locale.t('لا توجد أقسام مطابقة'),'No matching sections');
+
+
+const freshDutch=boot({});assert.equal(freshDutch.locale.setLanguage('nl'),true);
+const nl=boot({'dhikr-ui-language':'nl'}).locale;
+assert.equal(nl.lang,'nl');assert.equal(nl.t('الإعدادات'),'Instellingen');assert.equal(nl.t('الصباح'),'Ochtend');
+assert.equal(nl.t('١ من ٣'),'1 van 3');assert.equal(nl.t('سُبْحَانَ اللَّهِ'),'سُبْحَانَ اللَّهِ');
+assert.equal(nl.needsLanguageChoice,false);

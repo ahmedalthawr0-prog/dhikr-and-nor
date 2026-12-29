@@ -736,13 +736,13 @@ body[data-active-tab=f] #nv button{padding-inline:1px;font-size:clamp(10px,2.9vw
 @media(prefers-reduced-motion:reduce){.visit175,.star177,#zn-intro .zn-ready-track span{animation:none!important}}
 
 /* English UI; the recitation keeps its selected Arabic font and RTL direction. */
-html[lang="en"] body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
-html[lang="en"] :is(.t,[data-dhikr-text],[data-z^="l:"]){direction:rtl;font-family:var(--dhikr-font,"Amiri","Noto Naskh Arabic",serif)!important;unicode-bidi:isolate}
-html[lang="en"] #nv button{font-size:clamp(10px,2.7vw,13px)}
-html[lang="en"] .virtue174{line-height:1.55;text-align:start}
-html[lang="en"] .sources175{flex-wrap:wrap}
-html[lang="en"] .wkr span{font-size:11px}
-html[lang="en"] .goal-stage-track{gap:4px}
+html[dir="ltr"] body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+html[dir="ltr"] :is(.t,[data-dhikr-text],[data-z^="l:"]){direction:rtl;font-family:var(--dhikr-font,"Amiri","Noto Naskh Arabic",serif)!important;unicode-bidi:isolate}
+html[dir="ltr"] #nv button{font-size:clamp(10px,2.7vw,13px)}
+html[dir="ltr"] .virtue174{line-height:1.55;text-align:start}
+html[dir="ltr"] .sources175{flex-wrap:wrap}
+html[dir="ltr"] .wkr span{font-size:11px}
+html[dir="ltr"] .goal-stage-track{gap:4px}
 #languageSettings101 .ch{min-height:44px;min-width:100px}
 
 .header-meta101{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%}
@@ -873,7 +873,7 @@ body[data-active-tab="t"] #ls .z-simple103 #bg>*{pointer-events:none}
 #bootStatus107{line-height:1.75}
 html[data-perf="light"] #bgi{display:none!important}
 html[data-perf="light"] body{background:var(--bg);font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,serif!important}
-html[data-perf="light"][lang="en"] body{font-family:system-ui,-apple-system,Arial,sans-serif!important}
+html[data-perf="light"][dir="ltr"] body{font-family:system-ui,-apple-system,Arial,sans-serif!important}
 html[data-perf="light"] .t,html[data-perf="light"] [data-dhikr-text],html[data-perf="light"] [data-z^="l:"]{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,serif!important}
 html[data-perf="light"] header{background:#0b5046!important;min-height:130px;box-shadow:none!important}
 html[data-perf="light"] header h1{color:#fff4d8;text-shadow:none}
@@ -917,3 +917,11 @@ html[data-card-style="royal"] #ls .c .publisher111{color:#fff4d8}
 .virtue174 .published-virtue112{font-size:inherit;line-height:1.9;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .virtue174 .virtue-source112{font:500 12px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;display:inline-block;margin-top:3px}
 #sourceLegend112{font-size:12px;line-height:1.6}
+
+
+/* Three-language welcome: select explicitly, then confirm. */
+#languageChoice103 .language-choices103{grid-template-columns:1fr;gap:8px;margin:16px 0}
+#languageChoice103 .language-choices103 button{min-height:48px;text-align:start;padding:9px 16px;font-size:17px;background:#1f5145;color:#fff4db;border-color:#587467}
+#languageChoice103 .language-choices103 button[aria-pressed="true"]{border:2px solid #e8ca85;background:#326657}
+#languageStart103{width:100%;min-height:48px!important;font-size:16px!important;background:#e8ca85!important}
+#languageStart103:disabled{opacity:.55;cursor:not-allowed}

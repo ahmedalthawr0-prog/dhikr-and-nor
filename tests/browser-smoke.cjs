@@ -75,8 +75,8 @@ async function main(){
     const ready=await evalJs("({tab,ui:!!document.querySelector('#nv button'),day:DY.includes(fd(new Date())),intro:!!document.querySelector('#zn-intro'),portable:!!document.querySelector('#portableData17')})");
     assert.ok(ready.ui&&ready.day&&!ready.intro,'Opening alone counts a daily visit');
     for(let i=0;i<20;i++){if(await evalJs("!!document.querySelector('#languageChoice103[open]')"))break;await sleep(100)}
-    assert.ok(await evalJs("document.querySelector('#languageChoice103')?.open&&document.querySelectorAll('[data-first-language]').length===2&&!document.querySelector('header [data-ui-language]')"),'First opening offers two languages, no header language button');
-    await evalJs("document.querySelector('[data-first-language=ar]').click()");
+    assert.ok(await evalJs("document.querySelector('#languageChoice103')?.open&&document.querySelectorAll('[data-first-language]').length===3&&!document.querySelector('header [data-ui-language]')"),'First opening offers three languages, no header language button');
+    await evalJs("document.querySelector('[data-first-language=ar]').click();document.querySelector('#languageStart103').click()");
     assert.ok(await evalJs("!document.querySelector('#languageChoice103')&&localStorage.getItem('dhikr-ui-language')==='ar'"),'First choice persists even for Arabic');
     assert.ok(await evalJs(`(()=>{const days=[...document.querySelectorAll('.wkr [data-date]')];return days.length===7&&new Date(days[0].dataset.date+'T12:00:00').getDay()===6&&new Date(days[6].dataset.date+'T12:00:00').getDay()===5&&days.find(d=>d.classList.contains('td'))?.dataset.date===fd(new Date())&&getComputedStyle(days[0].parentNode).direction==='rtl'})()`),'Home displays Saturday to Friday, with today highlighted');
     assert.ok(await evalJs("!S.showVirtues&&S.showSources&&document.documentElement.dataset.perf==='full'"),'Virtues opt-in, sources and full appearance on by default');
@@ -398,13 +398,13 @@ async function main(){
     await send('Page.navigate',{url:'http://127.0.0.1:'+port+'/?fresh=1#morning'});
     await sleep(2200);
     assert.ok(await evalJs("document.documentElement.dataset.perf==='full'&&document.querySelector('#languageChoice103.dialog-fallback107[open]')&&tab==='m'"),'Shared deep link opens for a fresh low-memory visitor without native dialogs');
-    await evalJs("document.querySelector('[data-first-language=ar]').click()");
+    await evalJs("document.querySelector('[data-first-language=ar]').click();document.querySelector('#languageStart103').click()");
     assert.ok(await evalJs("!document.querySelector('#languageChoice103')&&!!document.querySelector('#ls .c[data-k]')"),'Fresh visitor can choose language and read adhkar');
     await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:init.identifier});
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.12-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.13-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }
@@ -421,3 +421,4 @@ async function main(){
   }finally{child.kill('SIGTERM');server.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;server.close()});
+
