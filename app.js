@@ -98,10 +98,34 @@ function sourceLink175(code){
  return '<a class="source175" target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
 }
 
+// Arabic publisher provenance stays available even when translated meanings are disabled.
+// A related wording is not an authentication of the app's particular count, time or virtue.
+function publisherMarkup111(text){
+  const r=DhikrMeanings.arabicEvidence(text);if(!r||!S.showVirtues)return '';
+  const e=escapeUserText, L=DhikrLocale.locale, md=DhikrMeanings.metadata;
+  const link=(url,label)=>'<a class="publisher-link111" href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>';
+  const title=r.relation==='related'?L('مرجع منشور بلفظ مختلف أو سياق أوسع','Published reference — different wording or broader context'):r.kind==='quran'?L('الآية الأصلية المنشورة','Published source verse'):r.kind==='bookpdf'?L('نص مرتبط بالصفحة التي فُحصت بصريًا','Source page checked visually'):L('ورد لفظ الذكر في المصدر (مع اختلاف الرسم والتشكيل)','The wording occurs in the source (orthography may differ)');
+  let links='',excerpt='';
+  if(r.kind==='quran'){
+    links=link('https://quranenc.com/en/browse/english_rwwad/'+r.sura+'/'+r.verses[0][0],'Source: QuranEnc.com · '+r.sura+':'+r.verses[0][0]+(r.verses.length>1?'–'+r.verses[r.verses.length-1][0]:''));
+    excerpt=r.verses.map(v=>v[1]).join('\n');
+  }else if(r.kind==='hadith'){
+    links=link(r.link,'Source: HadeethEnc.com · '+r.id);excerpt=r.text;
+  }else if(r.kind==='hisn'){
+    links=link(md.hisn.ar.page,'حصن المسلم · Source: IslamHouse.com · '+r.entries.join('، '));
+    // The full published passage contains its own context/counts; not a new app ruling.
+    excerpt=r.entries.includes(98)?'':r.text.concat(r.notes.map(n=>n[1])).join('\n');
+  }else{
+    const b=md.arabicBooks[r.book];links=link(b.page,b.name+' · Source: IslamHouse.com')+' · '+link(b.download+'#page='+r.pages[0],L('PDF ص ','PDF p. ')+r.pages.join('–'));
+  }
+  return '<aside class="publisher111" data-relation="'+e(r.relation)+'" data-no-translate><div>'+e(title)+'</div><div>'+links+'</div><small>'+e(L('توثيق اللفظ أو المرجع فقط؛ لا يعني إثبات العدد أو الوقت أو الفضل الخاص بالبطاقة.','Wordings or references only; this does not authenticate the card’s specific count, occasion or virtue.'))+'</small>'+(excerpt?'<details><summary>'+e(L('عرض النص المنشور وسياقه','Read the published source text and context'))+'</summary><p lang="ar" dir="rtl">'+e(excerpt)+'</p></details>':'')+'</aside>';
+}
+
 // Meanings are independent of the benefits/source setting and never replace the Arabic.
 function meaningsVisible(){return S.meanings==='on'||(S.meanings!=='off'&&DhikrLocale.lang==='en')}
 function meaningMarkup(text){
-  if(!meaningsVisible())return '';
+  const publisher=publisherMarkup111(text);
+  if(!meaningsVisible())return publisher;
   const lang=S.meaningLanguage109==='nl'?'nl':'en', nl=lang==='nl', r=DhikrMeanings.record(text,lang), md=DhikrMeanings.metadata, e=escapeUserText;
   const link=(url,label)=>'<a href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>';
   const para=(s)=>'<p class="published-text109">'+e(s)+'</p>';
@@ -111,7 +135,7 @@ function meaningMarkup(text){
   if(!r){
     const ar=DhikrMeanings.arabicReference(text);
     const msg=nl?'Nog geen gecontroleerde, overeenkomende gepubliceerde vertaling beschikbaar.':'A matching published translation has not yet been verified.';
-    return '<div class="dhikr-meaning meaning-unavailable109" lang="'+lang+'" dir="ltr" data-no-translate><p>'+msg+'</p>'+(ar?details(nl?'Arabische bron':'Arabic source',arpara(ar.arabic)+arpara(ar.grade+' · '+ar.ref)+(ar.variant?'<small>'+(nl?'Een andere overgeleverde formulering.':'A related narration with different wording.')+'</small>':'')+'<div class="official-credit109">'+link(ar.link,'Source: HadeethEnc.com')+'</div>'):'')+'</div>';
+    return publisher+'<div class="dhikr-meaning meaning-unavailable109" lang="'+lang+'" dir="ltr" data-no-translate><p>'+msg+'</p>'+(ar?details(nl?'Arabische bron':'Arabic source',arpara(ar.arabic)+arpara(ar.grade+' · '+ar.ref)+(ar.variant?'<small>'+(nl?'Een andere overgeleverde formulering.':'A related narration with different wording.')+'</small>':'')+'<div class="official-credit109">'+link(ar.link,'Source: HadeethEnc.com')+'</div>'):'')+'</div>';
   }
   if(r.kind==='quran'){
     title=r.full?(nl?'Gepubliceerde vertaling van de Koran':'Published translation of the Quran'):(nl?'Volledig bronvers — de aanroeping hierboven is een gedeelte daarvan':'Full source verse — the supplication above is an excerpt');
@@ -130,7 +154,7 @@ function meaningMarkup(text){
     '<small>'+(nl?'De beoordeling geldt voor de overlevering, niet automatisch voor een specifiek aantal of tijdstip.':'The grade applies to the narration, not automatically to a particular count or occasion.')+'</small>';
     credit=link(r.link,'Source: HadeethEnc.com');
   }
-  return '<div class="dhikr-meaning" lang="'+lang+'" dir="ltr" data-no-translate><strong>'+e(title)+'</strong>'+body+'<div class="official-credit109">'+credit+'</div></div>';
+  return publisher+'<div class="dhikr-meaning" lang="'+lang+'" dir="ltr" data-no-translate><strong>'+e(title)+'</strong>'+body+'<div class="official-credit109">'+credit+'</div></div>';
 }
 
 function virtueLine(id,ref){
@@ -316,7 +340,7 @@ function render(){
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-t]");if(b){clearQuery175();tab=b.dataset.t;if(tab==='o')OC=null;pushAppRoute17();render();scrollTo(0,0);return}
  if(e.target.id==="rs"){if(!confirm(DhikrLocale.t("هل تريد إعادة عدادات هذا القسم إلى الصفر؟")))return;entries().forEach(r=>{if(r.k)delete st.c[r.k]});save();render();return}
- const c=e.target.closest(".c");if(!c||e.target.closest("a,.dhikr-meaning,[data-sh],[data-cp],button:not(.dhikr-count-action),[data-act],[data-go]"))return;
+ const c=e.target.closest(".c");if(!c||e.target.closest("a,.dhikr-meaning,.publisher111,[data-sh],[data-cp],button:not(.dhikr-count-action),[data-act],[data-go]"))return;
  const k=c.dataset.k,n=+c.dataset.n,v=st.c[k]||0;
  if(v<n){st.c[k]=v+1;save();bump('c');try{S.vib&&navigator.vibrate&&navigator.vibrate(v+1>=n?40:12)}catch(_){}
   const value=v+1,done=value>=n;c.classList.toggle('done',done);const count=c.querySelector('.b');if(count)count.textContent=(done?'✓ ':'')+ar(value)+'/'+ar(n);const bar=c.querySelector('.bar i');if(bar)bar.style.width=(value/n*100)+'%';const cards=[...document.querySelectorAll('#ls .c')],progressCards=cards;const finished=progressCards.filter(card=>card.classList.contains('done')).length;const pb=document.getElementById('pb'),pt=document.getElementById('pt');if(pb)pb.style.width=(progressCards.length?finished/progressCards.length*100:0)+'%';if(pt)pt.textContent=ar(finished)+' من '+ar(progressCards.length);if(done){c.classList.add('dhikr-celebrate');setTimeout(()=>c.classList.remove('dhikr-celebrate'),600)}if((tab==='m'||tab==='e')&&goalRequiredEntries(tab).length>0&&goalRequiredEntries(tab).every(r=>(st.c[r.k]||0)>=r.x.n)){mark(tab);if(!document.querySelector('#ls .fin'))document.getElementById('ls').insertAdjacentHTML('beforeend',"<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>")}}
@@ -615,7 +639,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.10';
+const LOCAL_LOGIN_VERSION='1.0.11';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -1147,7 +1171,7 @@ document.addEventListener('click',e=>{
   }
   const reveal=e.target.closest('[data-completed103]');
   if(reveal){const list=document.getElementById('ls');list.dataset.showCompleted103=list.dataset.showCompleted103==='1'?'0':'1';applyStepCards();return}
-  if(S.stepMode&&['m','e','o','w'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('a,button:not(.dhikr-count-action),[data-fav-toggle]')){
+  if(S.stepMode&&['m','e','o','w'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('a,.dhikr-meaning,.publisher111,button:not(.dhikr-count-action),[data-fav-toggle]')){
     Promise.resolve().then(()=>applyStepCards(true));
   }
 });

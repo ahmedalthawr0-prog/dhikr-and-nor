@@ -19,6 +19,16 @@ assert.equal(dict.record('اللَّهُمَّ أَكْثِرْ مَالَهُ �
 assert.ok(app.includes("code==='m2716a'?'2716':number"),'First audited reference displays 2716 while preserving exact link');
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'),'Corrected direct links are preserved');
 assert.ok(app.includes("meanings:'auto'")&&app.includes('meaningOptions102'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.10-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.11-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'meanings.js'"));
 console.log('PASS: published translation records, separate visibility, corrected references and offline assets.');
+
+const reader=fs.readFileSync('read.html','utf8');
+const recitations=[...reader.matchAll(/<p class="recitation">(.*?)<\/p>/gs)].map(m=>m[1]);
+const tasbih=[...app.match(/const ZL=\[(.*?)\];/s)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);
+assert.equal(recitations.length+tasbih.length,210);
+assert.ok([...recitations,...tasbih].every(t=>dict.arabicEvidence(t)),'Every built-in card and tasbih has a reviewed publisher link');
+assert.equal(dict.arabicEvidence('unknown personal text'),null);
+assert.equal(dict.arabicEvidence('اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ').relation,'related');
+assert.equal([...reader.matchAll(/class="publisher111"/g)].length,196);
+console.log('PASS: all 210 built-in cards/options have publisher provenance; related wordings remain explicitly distinguished.');

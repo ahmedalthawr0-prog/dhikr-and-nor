@@ -22,7 +22,7 @@ A static bilingual (Arabic RTL / English LTR) adhkar app. Plain HTML + CSS + JS.
 - `style.css` – all styles (glass design, themes, splash, home, stats). Image variables `--hday --hnight --hui --hlogo` point to `assets/`. The only selectable photo backgrounds are `assets/interface-valley.jpg` (day) and `assets/evening-desert.jpg` (night); auto mode switches using the device local clock (06:00–17:59 day, 18:00–05:59 night).
 - `app.js` – all app logic and data (see `docs/ARCHITECTURE.md`).
 - `language.js` – local interface translations, bilingual search labels, language preference, and RTL protection for Arabic recitations.
-- `meanings.js` – Published QuranEnc, HadeethEnc and IslamHouse records only, matched to existing Arabic texts; distinguish full source context from direct translations, never guess missing translations. Verify before every release using tools/check-published-content.py.
+- `meanings.js` – Published QuranEnc, HadeethEnc and IslamHouse records only, matched to existing Arabic texts; distinguish full source context from direct translations, never guess missing translations. Verify before every release using tools/check-published-content.py. Arabic publisher provenance must cover all built-in cards/tasbih options, distinguish wording/verse/excerpt/related reference, and never imply verification of counts, occasions or virtues.
 - `splash.js` – animated logo intro (logo only, mandatory, no settings). Must load first.
 - `sw.js` + `pwa.js` + `manifest.webmanifest` + `icons/` – offline/installable PWA. Bump `CACHE` in `sw.js` on every release; add any new file to `CORE` in `sw.js` and to the `cp` line in `.github/workflows/pages.yml`.
 - `privacy.html`, `terms.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.json`, `tools/set-domain.py` – official-site files. Change the public address only with `python3 tools/set-domain.py <https-url>`. Placeholders `[ضع بريد التواصل هنا]` must be filled by the owner.
@@ -45,6 +45,6 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current public release: 1.0.10 (expanded source matching, clearly labeled variants, all-category static reader and offline sharing). Asset/cache revision: 1.0.10-official.
+Current public release: 1.0.11 (Arabic publisher provenance on every built-in card, distinguish contextual variants; all-category static reader and offline sharing). Asset/cache revision: 1.0.11-official.
 - Morning/evening list: at most 30 famous adhkar per tab (current rendered cards: 28 morning, 26 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.

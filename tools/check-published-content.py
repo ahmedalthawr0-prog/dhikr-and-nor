@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify the bundled source snapshot; fail closed if a publisher changes the files."""
-import argparse,csv,hashlib,json,re,subprocess,tempfile,urllib.request
+import argparse,csv,hashlib,json,re,subprocess,tempfile,urllib.request,unicodedata,zipfile,xml.etree.ElementTree as ET
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 arg=argparse.ArgumentParser()
@@ -25,6 +25,8 @@ with tempfile.TemporaryDirectory() as tmp:
  urls.update({v['key']+'.csv':v['download'] for v in md['quran'].values()})
  urls.update({f'hadeeth-{l}.csv':f'https://hadeethenc.com/en/browse/download/{l}/csv' for l in ['ar','en','nl']})
  urls['quran-versions.json']='https://quranenc.com/api/v1/translations/list'
+ urls.update({str(n)+'.json':f'https://quranenc.com/api/v1/translation/sura/english_rwwad/{n}' for n in {r['sura'] for r in data['records'] if r['kind']=='quran'}})
+ urls.update({f'book-{k}.pdf':v['download'] for k,v in md.get('arabicBooks',{}).items()})
  if not args.local_sources:
   for name,url in urls.items():fetch(url,path/name)
  for name,expected in md['sha256'].items():
@@ -39,6 +41,7 @@ with tempfile.TemporaryDirectory() as tmp:
   meta,h[l]=csvrows(path/f'hadeeth-{l}.csv')
   check('(v'+m['version']+')' in meta,'New hadith version '+l)
   book[l]=subprocess.check_output(['pdftotext','-layout',str(path/f'hisn-{l}.pdf'),'-']).decode('utf-8').split('\f')
+ api={n:{int(v['aya']):v['arabic_text'] for v in json.loads((path/(str(n)+'.json')).read_text())['result']} for n in {r['sura'] for r in data['records'] if r['kind']=='quran'}}
  seen=set()
  for key,entries in data['entries']:
   for lang,i in entries:
@@ -47,6 +50,7 @@ with tempfile.TemporaryDirectory() as tmp:
    if kind=='quran':
     for v in r['verses']:
      x=q[lang][r['sura'],v[0]]
+     check(v[1]==api[r['sura']][v[0]],f'Quran Arabic {r["sura"]}:{v[0]}')
      check(v[2]==x['translation'] and v[3]==x['footnotes'],f'Quran {lang} {r["sura"]}:{v[0]}')
    elif kind=='hadith':
     x=h[lang][r['id']]
@@ -66,9 +70,39 @@ with tempfile.TemporaryDirectory() as tmp:
     if r.get('clip'):check(r['clip'] in extracted,'PDF excerpt boundary mismatch');extracted=r['clip']
     check(extracted==r['text'],f'Hisn {lang} {r["entry"]}')
    else:check(False,'Unknown record kind')
- _,ar=csvrows(path/'hadeeth-ar.csv')
+ armeta,ar=csvrows(path/'hadeeth-ar.csv')
+ check('(v'+md['hadithAr']['version']+')' in armeta,'New Arabic hadith version')
  for k,r in data.get('arabicReferences',{}).items():
   a=ar[r['id']]
   for field,col in [('arabic','hadith_text'),('grade','grade'),('ref','takhrij'),('link','link')]:
    check(r[field]==a[col],f'Arabic hadith {r["id"]} {field}')
  print(f'PASS: {len(seen)} language/source records reproduce the published source texts, metadata and source-file fingerprints.')
+
+ # Confirm Arabic evidence's exact source text, selection, and publisher location.
+ ev=data['arabicEvidence'];ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+ with zipfile.ZipFile(path/'hisn-ar.docx') as z:
+  paragraphs=ET.fromstring(z.read('word/document.xml')).findall('.//w:p',ns)
+  texts=[''.join(t.text or '' for t in p.findall('.//w:t',ns)) for p in paragraphs]
+  footnotes={v.attrib['{'+ns['w']+'}id']:''.join(t.text or '' for t in v.findall('.//w:t',ns)) for v in ET.fromstring(z.read('word/footnotes.xml')).findall('w:footnote',ns)}
+ def norm(t):
+  return ''.join(c for c in unicodedata.normalize('NFKC',t).translate(str.maketrans('ٱأإآى','ااااي')) if '\u0621'<=c<='\u064a' and c!='ـ')
+ for book,b in md['arabicBooks'].items():
+  check(hashlib.sha256((path/f'book-{book}.pdf').read_bytes()).hexdigest()==b['sha256'],'Reviewed PDF changed '+book)
+ for text,i in ev['keys'].items():
+  r=ev['records'][i];kind=r['kind'];source=''
+  if kind=='quran':
+   for v in r['verses']:check(v[1]==api[r['sura']][v[0]],'Arabic verse source changed')
+  elif kind=='hadith':
+   a=ar[r['id']]
+   for field,col in [('text','hadith_text'),('grade','grade'),('ref','takhrij'),('link','link')]:check(r[field]==a[col],'Arabic evidence hadith '+r['id']+' '+field)
+   source=r['text']
+  elif kind=='hisn':
+   check(r['text']==[texts[j] for j in r['paragraphs']],'Hisn source paragraph changed')
+   for j,entry in zip(r['paragraphs'],r['entries']):check(re.match(r'^'+str(entry)+r'\s*[-–]',texts[j]),'Hisn entry number changed')
+   for id,t in r['notes']:check(t==footnotes[id],'Hisn footnote changed')
+   source=' '.join(r['text']+[t for _,t in r['notes']])
+  elif kind=='bookpdf':
+   check(r['book'] in md['arabicBooks'] and all(isinstance(p,int) and p>0 for p in r['pages']),'PDF visual reference invalid')
+  else:check(False,'Unknown Arabic evidence type')
+  if r['relation']=='wording' and kind in ('hadith','hisn'):check(norm(text) in norm(source),'Arabic wording match missing '+text[:40])
+ print(f'PASS: {len(ev["keys"])} Arabic source links; PDF pages are visually reviewed (file hashes checked), and other evidence is compared directly to publisher text.')

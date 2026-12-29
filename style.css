@@ -907,3 +907,8 @@ html[data-perf="light"] body[data-active-tab="t"] #ls .z-simple103 #bg::after{tr
 #appShareSheet106{max-height:calc(100vh - 16px);overflow-y:auto}
 #appShareSheet106 [data-share-app-action="file"]{border:1px solid var(--bd);border-radius:11px;background:var(--card);cursor:pointer}
 #appShareSheet106 [data-share-app-action="file"][hidden]{display:none}
+/* Publisher provenance: compact, readable and independent of translated meanings. */
+.publisher111{box-sizing:border-box;width:100%;margin:10px 0;padding:9px 12px;border:1px solid var(--bd);border-inline-start:3px solid var(--ok);border-radius:11px;background:var(--card);color:var(--ink);font:500 13px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;text-align:start}
+.publisher111 a,.publisher111 summary{color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.publisher111 details{margin-top:5px}.publisher111 p{white-space:pre-wrap;margin:7px 0;line-height:1.9;font-size:15px}.publisher111 small{display:block;font-size:11px;opacity:.9}.publisher111[data-relation="related"]{border-inline-start-color:#a47b28}
+html[data-card-style="royal"] #ls .c .publisher111{background:#063c35;color:#fff4d8;border-color:#c7ac72} .tz>.publisher111{max-width:100%;margin:0}
