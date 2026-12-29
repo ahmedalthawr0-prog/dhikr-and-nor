@@ -90,10 +90,14 @@ async function main(){
     assert.equal(originalDays,1,'Day is counted only once');
     assert.ok(await evalJs("!document.getElementById('shareApp106').hidden"),'App sharing is accessible from Home');
     await evalJs("(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharedApp106=data}});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedApp106=text}}});document.getElementById('shareApp106').click()})()");
-    assert.ok(await evalJs("(()=>{const d=document.getElementById('appShareSheet106'),url=appShareUrl106();return d.open&&d.querySelector('input').value===url&&d.querySelector('a[href^=\\\"https://wa.me/\\\"]').href.includes(encodeURIComponent(url))&&d.querySelector('a[href^=\\\"https://t.me/\\\"]').href.includes(encodeURIComponent(url))})()"),'Share sheet uses only the official URL and creates valid messaging links');
+    assert.ok(await evalJs("(()=>{const d=document.getElementById('appShareSheet106'),url=appShareUrl106();return url==='https://ahmedalthawr0-prog.github.io/dhikr-and-nor/'&&d.open&&d.querySelector('input').value===url&&d.querySelector('a[href^=\\\"https://wa.me/\\\"]').href.includes(encodeURIComponent(url))&&d.querySelector('a[href^=\\\"https://t.me/\\\"]').href.includes(encodeURIComponent(url))})()"),'Share sheet uses only the official URL and creates valid messaging links');
     await evalJs("document.querySelector('[data-share-app-action=copy]').click()");
     await sleep(120);
     assert.ok(await evalJs("window.copiedApp106===appShareUrl106()&&document.querySelector('.share-status106').textContent.includes('تم نسخ')"),'Copy app link succeeds and reports status');
+    await evalJs("Object.defineProperty(navigator,'share',{configurable:true,value:async()=>{throw new Error('Unavailable')}});document.querySelector('[data-share-app-action=native]').click()");
+    await sleep(120);
+    assert.ok(await evalJs("document.querySelector('.share-status106').textContent.includes('غير متاحة')&&!!document.querySelector('[data-share-app-action=copy]')"),'Failed device sharing leaves copy and messaging options available');
+    await evalJs("Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharedApp106=data}})");
     await evalJs("document.querySelector('[data-share-app-action=native]').click()");
     await sleep(160);
     assert.ok(await evalJs("window.sharedApp106.url===appShareUrl106()&&!document.getElementById('appShareSheet106')&&DY.filter(d=>d===fd(new Date())).length===1"),'Native sharing sends the app URL and does not change progress');
@@ -196,7 +200,7 @@ async function main(){
     assert.equal(await evalJs('TZ.n'),0);
     await evalJs("(()=>{tab='s';render()})()");
     assert.equal(await evalJs("document.querySelector('#ls h2').textContent.trim()"),'قراءة الأذكار','Reading settings appear first');
-    assert.ok(await evalJs("document.querySelector('#ls h2').nextElementSibling.id==='readingSettings161'&&document.getElementById('languageSettings101')&&document.getElementById('performanceSettings107')"),'Important settings prioritized while all existing controls remain');
+    assert.ok(await evalJs("document.querySelector('#ls h2').nextElementSibling.id==='readingSettings161'&&document.getElementById('languageSettings101')&&!document.getElementById('performanceSettings107')&&!document.querySelector('[data-performance107]')"),'Important settings prioritized with performance options removed');
     assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !!document.querySelector('[data-s^=showSources]') && !!document.querySelector('#sourceLegend112') && !document.querySelector('.dhikr-benefits172')"));
     assert.ok(await evalJs("!document.querySelector('#virtueSources174') && !!document.querySelector('#virtueHelp176')"));
     assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.querySelector('.published-virtue112')?.textContent===DhikrMeanings.virtue('sayyid').text&&el.querySelector('.virtue-source112')?.href===DhikrMeanings.virtue('sayyid').link)})()"));
@@ -388,13 +392,16 @@ async function main(){
     assert.ok(await evalJs("(()=>{const card=document.querySelector('#ls .c');return S.meaningLanguage109==='nl'&&card.querySelector('.dhikr-meaning').lang==='nl'&&card.querySelector('.published-text109').textContent===DhikrMeanings.get(card.querySelector('.t').textContent,'nl')&&card.querySelector('.official-credit109').textContent.includes('2.0.10')})()"),'Dutch source selection and edition are accurate');
     assert.ok(await evalJs("(()=>{const c=document.querySelector('#ls .c'),k=c.dataset.k,before=st.c[k]||0;const section=c.querySelector('.dhikr-meaning');section.querySelector('summary')?.click();section.querySelector('strong').click();return (st.c[k]||0)===before})()"),'Published translation controls do not increment the recitation');
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-s=\"meaningLanguage109:en\"]').click();document.querySelector('#nv [data-t=m]').click()");
-    // Real output in light mode, including a webview without native dialog support.
-    await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-performance107=light]').click()");
-    assert.ok(await evalJs("document.documentElement.dataset.perf==='light'&&getComputedStyle(document.getElementById('bgi')).display==='none'&&localStorage.getItem('dhikr-performance-mode')==='light'"),'Light mode persists and suppresses photographic background');
-    await evalJs("document.querySelector('#nv [data-t=m]').click()");
-    assert.ok(await evalJs("!!document.querySelector('#ls .c .t')&&getComputedStyle(document.querySelector('#ls .c')).backdropFilter==='none'"),'Readable original adhkar in light mode');
-    await evalJs("tab='t';setTasbih(0);render();const beforeLight107=TZ.n;document.getElementById('bg').click()");
-    assert.equal(await evalJs("TZ.n"),await evalJs("beforeLight107+1"),'Light mode tasbih still counts');
+    // Migrate an existing light-mode preference without touching user data.
+    const savedProfile115=await evalJs("JSON.stringify({settings:S,days:DY,counters:st.c})");
+    await evalJs("localStorage.setItem('dhikr-performance-mode','light');location.reload()");
+    await sleep(2300);
+    assert.ok(await evalJs("document.documentElement.dataset.perf==='full'&&localStorage.getItem('dhikr-performance-mode')===null&&getComputedStyle(document.getElementById('bgi')).display!=='none'"),'Previous light mode upgrades to full permanent appearance');
+    assert.equal(await evalJs("JSON.stringify({settings:S,days:DY,counters:st.c})"),savedProfile115,'Existing preferences, days and counters survive upgrade');
+    await evalJs("document.querySelector('#nv [data-t=s]').click();");
+    assert.ok(await evalJs("!document.getElementById('performanceSettings107')&&!document.querySelector('[data-performance107]')"),'No performance-mode setting remains');
+    await evalJs("tab='t';setTasbih(0);render();window.beforeFull115=TZ.n;document.getElementById('bg').click()");
+    assert.equal(await evalJs("TZ.n"),await evalJs("beforeFull115+1"),'Full mode tasbih still counts');
     await evalJs("tab='h';render();HTMLDialogElement.prototype.showModal=undefined;document.getElementById('shareApp106').click()");
     assert.ok(await evalJs(`(()=>{const d=document.getElementById('appShareSheet106'),url=appShareUrl106();return d.classList.contains('dialog-fallback107')&&d.hasAttribute('open')&&d.querySelector('.share-direct107').href===url&&new URL(d.querySelector('a[href^="https://wa.me/"]').href).searchParams.get('text')===url&&new URL(d.querySelector('a[href^="https://t.me/"]').href).searchParams.get('url')===url})()`),'Legacy webview sharing sends the exact clean URL only');
     await evalJs("document.querySelector('[data-share-app-action=close]').click()");
@@ -413,7 +420,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.14-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.15-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

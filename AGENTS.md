@@ -25,7 +25,7 @@ A static multilingual (Arabic RTL / English and Dutch LTR) adhkar app. Plain HTM
 - `meanings.js` – Published QuranEnc, HadeethEnc and IslamHouse records only, matched to existing Arabic texts; distinguish full source context from direct translations, never guess missing translations. Verify before every release using tools/check-published-content.py. Arabic publisher provenance must cover all built-in cards/tasbih options, distinguish wording/verse/excerpt/related reference, and never imply verification of counts, occasions or virtues.
 - `splash.js` – animated logo intro (logo only, mandatory, no settings). Must load first.
 - `sw.js` + `pwa.js` + `manifest.webmanifest` + `icons/` – offline/installable PWA. Bump `CACHE` in `sw.js` on every release; add any new file to `CORE` in `sw.js` and to the `cp` line in `.github/workflows/pages.yml`.
-- `privacy.html`, `terms.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.json`, `tools/set-domain.py` – official-site files. Change the public address only with `python3 tools/set-domain.py <https-url>`. Placeholders `[ضع بريد التواصل هنا]` must be filled by the owner.
+- `privacy.html`, `terms.html`, `404.html`, `robots.txt`, `sitemap.xml`, `site.json`, `tools/set-domain.py` – official-site files. Change the public address only with `python3 tools/set-domain.py <https-url>`. Preserve the owner-provided contact email in privacy and terms.
 - `assets/` – images (`logo.jpg`, `interface-valley.jpg`, `evening-desert.jpg`, `morning-sunrise.svg`, `favicon.jpg`).
 
 ## Features that MUST be preserved
@@ -38,6 +38,7 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Do not add tracking, ads, accounts, or network calls.
 
 ## Technical rules
+- Always use the full official design on every device; do not reintroduce a performance mode or automatically switch to a simplified UI. Keep accessibility/compatibility fallbacks and the separate backup reader for initialization failure.
 - Keep RTL, mobile-first layout (phone ≈ 390px wide), and light/dark support via CSS variables.
 - Browser storage keys (do not rename): `adhkar-set`, `adhkar-v1`, `adhkar-days`, `adhkar-stats`, `adhkar-wird`, `adhkar-tz`. Always wrap storage access in try/catch.
 - `app.js` is built in layers (later code wraps earlier `render`/`viewS`). Add features by editing in place; avoid rewriting the whole file.
@@ -45,7 +46,7 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current public release: 1.0.14 (prioritized settings and source wording review). Asset/cache revision: 1.0.14-official.
+Current public release: 1.0.15 (permanent full official appearance and sharing verification). Asset/cache revision: 1.0.15-official.
 - Morning/evening list: at most 30 famous adhkar per tab (current rendered cards: 28 morning, 26 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.
 

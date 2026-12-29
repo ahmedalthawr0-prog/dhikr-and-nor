@@ -611,7 +611,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.14';
+const LOCAL_LOGIN_VERSION='1.0.15';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -1278,7 +1278,7 @@ function openAppShare106(){
   if(document.getElementById('appShareSheet106'))return;
   const url=appShareUrl106(), readerUrl=shareReaderUrl110();
   const title=DhikrLocale.locale('ذكر ونور','Dhikr & Nur');
-  const message=DhikrLocale.locale('شارك رابط التطبيق الكامل. إذا تعذّر فتحه، تتوفر نسخة قراءة احتياطية أو ملف للقراءة دون إنترنت.','Share the full app. If it cannot open, a backup reader and offline reading file are available.');
+  const message=DhikrLocale.locale('شارك الرابط الرسمي للتطبيق الكامل. عند تعذّر فتح التطبيق فقط، يمكنك استخدام نسخة القراءة الاحتياطية.','Share the official link to the full app. Use the backup reader only if the app cannot open.','Deel de officiële link naar de volledige app. Gebruik de reserveleesversie alleen als de app niet opent.');
   const L=DhikrLocale.locale;
   const dialog=document.createElement('dialog');dialog.id='appShareSheet106';
   dialog.setAttribute('aria-labelledby','appShareTitle106');dialog.setAttribute('data-no-translate','');
@@ -1697,14 +1697,6 @@ render=function(){
       '<button class="ch '+(DhikrLocale.lang==='nl'?'on':'')+'" type="button" lang="nl" data-ui-language="nl" aria-pressed="'+(DhikrLocale.lang==='nl')+'">Nederlands</button></div>'+
       '<p class="nt2">'+DhikrLocale.locale('تبقى نصوص القرآن والأذكار بالعربية في اللغات الثلاث.','Quran and dhikr texts remain in Arabic in all three languages.')+'</p></div>');
   }
-  if(tab==='s'&&window.DhikrPerformance&&!document.getElementById('performanceSettings107')){
-    const L=DhikrLocale.locale,mode=DhikrPerformance.getMode();
-    const card=document.createElement('div');card.className='g';card.id='performanceSettings107';card.setAttribute('data-no-translate','');
-    card.innerHTML='<h3>'+L('أداء التطبيق','App performance')+'</h3><div class="chs">'+
-      [['auto',L('تلقائي','Auto')],['light',L('خفيف','Light')],['full',L('كامل','Full')]].map(([key,label])=>'<button type="button" class="ch '+(mode===key?'on':'')+'" data-performance107="'+key+'" aria-pressed="'+(mode===key)+'">'+label+'</button>').join('')+
-      '</div><p class="nt2">'+L('الوضع الخفيف يقلل المؤثرات والصور دون تغيير الأذكار أو العدّ.','Light mode reduces graphics and effects without changing adhkar or counters.')+'</p><p class="nt2">'+(DhikrPerformance.isLight()?L('الوضع الحالي: خفيف','Current: Light'):L('الوضع الحالي: كامل','Current: Full'))+'</p>';
-    const language=document.getElementById('languageSettings101');if(language)language.insertAdjacentElement('afterend',card);
-  }
   if(tab==='s')orderSettings114();
   DhikrLocale.localize();
 };
@@ -1721,16 +1713,9 @@ function orderSettings114(){
     }else if(current)current.nodes.push(node);
   }
   if(!groups.length)return;
-  // Performance belongs with appearance, not language; original controls and event delegation stay intact.
-  const perf=document.getElementById('performanceSettings107');
-  if(perf){
-    const from=groups.find(g=>g.nodes.includes(perf)),to=groups.find(g=>g.rank===3);
-    if(from&&to&&from!==to){from.nodes=from.nodes.filter(n=>n!==perf);to.nodes.push(perf)}
-  }
   groups.sort((a,b)=>a.rank-b.rank).forEach(g=>g.nodes.forEach(n=>list.append(n)));
 }
 document.addEventListener('click',event=>{
-  const perf=event.target.closest('[data-performance107]');if(perf){DhikrPerformance.setMode(perf.dataset.performance107);render();return}
   const button=event.target.closest('[data-ui-language]');
   if(!button)return;
   if(DhikrLocale.setLanguage(button.dataset.uiLanguage))location.reload();

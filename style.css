@@ -862,36 +862,16 @@ body[data-active-tab="t"] #ls .z-simple103 #bg>*{pointer-events:none}
 @media(min-width:650px){#appShareSheet106{inset:0;margin:auto;border-radius:24px;padding-bottom:24px}}
 @media(prefers-reduced-motion:reduce){#appShareSheet106[open]{animation:none}}
 
-/* 1.0.7 — low-resource appearance and native-dialog alternatives. */
+/* 1.0.7 — sharing and native-dialog alternatives. */
 .share-direct107{grid-column:1/-1;text-align:center;padding:11px 8px;min-height:44px;color:var(--acc);font:600 14px/1.5 system-ui,sans-serif;text-decoration:underline}
 .dialog-shade107{position:fixed;inset:0;z-index:1998;background:rgba(0,30,27,.76)}
 #languageChoice103.dialog-fallback107{display:block;position:fixed;z-index:1999;top:50%;left:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%);max-height:88vh}
 #appShareSheet106.dialog-fallback107{display:block;z-index:1999;max-height:85vh;left:0;right:0;bottom:0;top:auto;margin:0 auto}
 #appShareSheet106,#languageChoice103{max-height:88vh;max-height:88dvh}
-#performanceSettings107 h3{margin:8px 0 12px;color:var(--ink);font-size:18px}
 #bootRetry107:not([hidden]){display:inline-block;text-decoration:none}
 #bootStatus107{line-height:1.75}
-html[data-perf="light"] #bgi{display:none!important}
-html[data-perf="light"] body{background:var(--bg);font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,serif!important}
-html[data-perf="light"][dir="ltr"] body{font-family:system-ui,-apple-system,Arial,sans-serif!important}
-html[data-perf="light"] .t,html[data-perf="light"] [data-dhikr-text],html[data-perf="light"] [data-z^="l:"]{font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,serif!important}
-html[data-perf="light"] header{background:#0b5046!important;min-height:130px;box-shadow:none!important}
-html[data-perf="light"] header h1{color:#fff4d8;text-shadow:none}
-html[data-perf="light"] body::before,html[data-perf="light"] body::after{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html[data-perf="light"] .c,html[data-perf="light"] .g,html[data-perf="light"] .tile,html[data-perf="light"] .fin,html[data-perf="light"] nav,html[data-perf="light"] .toast,html[data-perf="light"] #qs,html[data-perf="light"] #md,html[data-perf="light"] .big::before{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html[data-perf="light"]:not([data-card-style="royal"]) .c,html[data-perf="light"] .g,html[data-perf="light"] .tile,html[data-perf="light"] .fin,html[data-perf="light"] nav,html[data-perf="light"] #qs{background:var(--card);color:var(--ink)}
-html[data-perf="light"] .c,html[data-perf="light"] .g,html[data-perf="light"] .tile,html[data-perf="light"] nav,html[data-perf="light"] .section-banner,html[data-perf="light"] #shareApp106{box-shadow:none!important}
-html[data-perf="light"] #appShareSheet106::backdrop,html[data-perf="light"] #languageChoice103::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html[data-perf="light"] #zn-intro .zn-ready-logo{filter:none;animation:none!important}
-html[data-perf="light"] #zn-intro .zn-ready-track span{animation:none!important;box-shadow:none;width:100%;opacity:.8}
-html[data-perf="light"] #ls .c,html[data-perf="light"] #ls .c.dhikr-card-hiding,html[data-perf="light"] #ls .big::after{transition:none!important}
-html[data-perf="light"] .dhikr-celebrate,html[data-perf="light"] .visit175,html[data-perf="light"] .star177,html[data-perf="light"] #appShareSheet106[open]{animation:none!important}
-html[data-perf="light"] .visit175{opacity:1;transform:none;box-shadow:none}
-html[data-perf="light"] body[data-active-tab="t"] #ls .z-simple103 #bg{box-shadow:none}
-html[data-perf="light"] body[data-active-tab="t"] #ls .z-simple103 #bg::before{background:var(--card);box-shadow:none}
-html[data-perf="light"] body[data-active-tab="t"] #ls .z-simple103 #bg::after{transition:none!important}
 @supports not (background:conic-gradient(red,blue)){
-  html[data-perf="light"] body[data-active-tab="t"] #ls .z-simple103 #bg::after{background:none;border:5px solid var(--ok);mask:none;-webkit-mask:none}
+  body[data-active-tab="t"] #ls .z-simple103 #bg::after{background:none;border:5px solid var(--ok);mask:none;-webkit-mask:none}
 }
 
 /* Published source excerpts, separate from recitation and counting. */

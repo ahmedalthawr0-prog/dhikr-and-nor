@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.0.14-official"><title>ذكر ونور | Dhikr &amp; Nur</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=1.0.15-official"><title>ذكر ونور | Dhikr &amp; Nur</title>
 <meta name="description" content="ذكر ونور: أذكار الصباح والمساء والنوم، مسبحة، وردي الخاص، وإحصاءات الالتزام. يعمل على الجوال وبدون إنترنت.">
 <meta name="theme-color" content="#0a2a26">
 <link rel="canonical" href="https://ahmedalthawr0-prog.github.io/dhikr-and-nor/">
@@ -37,47 +37,35 @@ html[data-startup108] body > :not(#bootStatus107):not(script){visibility:hidden!
 <script>
 /* Small ES5-compatible bootstrap: first paint does not depend on remote fonts. */
 (function(){
-  var root=document.documentElement,key='dhikr-performance-mode',mode='full',fontsStarted=false;
-  try { var saved=localStorage.getItem(key); if(saved==='light'||saved==='full'||saved==='auto')mode=saved; }catch(e){}
-  function weak(){
-    var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection||{};
-    var mobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent||'');
-    var css=window.CSS;
-    return !!(c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType||'')||
-      (navigator.deviceMemory>0&&navigator.deviceMemory<=2)||
-      (mobile&&navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=4)||
-      !css||!css.supports||!css.supports('color','color-mix(in srgb, red, blue)')||
-      !window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal);
-  }
+  var root=document.documentElement,fontsStarted=false;
+  root.setAttribute('data-perf','full');
+  // Migrate old appearance modes without touching any other saved preferences.
+  try { localStorage.removeItem('dhikr-performance-mode'); }catch(e){}
   function loadFonts(){
-    if(fontsStarted||root.getAttribute('data-perf')==='light')return;
+    if(fontsStarted)return;
     fontsStarted=true;
     var link=document.createElement('link');link.rel='stylesheet';
     link.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap';
     document.head.appendChild(link);
   }
-  function apply(){root.setAttribute('data-perf',mode==='light'||(mode==='auto'&&weak())?'light':'full');}
-  apply();
-  window.DhikrPerformance={getMode:function(){return mode;},isLight:function(){return root.getAttribute('data-perf')==='light';},
-    setMode:function(next){if(next!=='auto'&&next!=='light'&&next!=='full')return;mode=next;try{localStorage.setItem(key,mode)}catch(e){}apply();loadFonts();}};
   document.addEventListener('DOMContentLoaded',function(){setTimeout(loadFonts,0);});
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=1.0.14-official" media="print" onload="this.media='all';document.documentElement.setAttribute('data-style108','ready')">
-<script defer src="splash.js?v=1.0.14-official"></script>
-<script defer src="language.js?v=1.0.14-official"></script>
-<script defer src="meanings.js?v=1.0.14-official"></script>
-<script defer src="profile-store.js?v=1.0.14-official"></script>
-<script defer src="app.js?v=1.0.14-official"></script>
-<script defer src="pwa.js?v=1.0.14-official"></script>
+<link rel="stylesheet" href="style.css?v=1.0.15-official" media="print" onload="this.media='all';document.documentElement.setAttribute('data-style108','ready')">
+<script defer src="splash.js?v=1.0.15-official"></script>
+<script defer src="language.js?v=1.0.15-official"></script>
+<script defer src="meanings.js?v=1.0.15-official"></script>
+<script defer src="profile-store.js?v=1.0.15-official"></script>
+<script defer src="app.js?v=1.0.15-official"></script>
+<script defer src="pwa.js?v=1.0.15-official"></script>
 </head>
 <body>
 <header><div class="header-meta101"><div class="d" id="dt"></div><button type="button" id="shareApp106" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span>مشاركة التطبيق</span></button></div><h1 id="gr"></h1><div class="pg"><div><i id="pb"></i></div><span id="pt"></span></div></header>
 <main id="ls"></main>
 <section id="bootStatus107" aria-label="فتح ذكر ونور">
 <h2>ذكر ونور</h2><p id="bootMessage107" role="status">جارٍ فتح التطبيق… / Loading…</p>
-<a href="read.html">قراءة الأذكار الآن (نسخة خفيفة)</a>
-<small lang="en" dir="ltr">Lightweight Arabic reading — no scripts required.</small>
+<a href="read.html">قراءة الأذكار عند تعذّر فتح التطبيق</a>
+<small lang="en" dir="ltr">Backup Arabic reader — no scripts required.</small>
 <p id="bootHelp107" hidden>لم يكتمل تحميل بعض الملفات. يمكنك قراءة أذكار الصباح والمساء من الرابط أعلاه، أو إعادة المحاولة. بياناتك السابقة لا تتغير.</p>
 <a id="bootRetry107" href="./" hidden>إعادة المحاولة / Try again</a>
 <noscript><p>يمكنك قراءة الأذكار من الرابط أعلاه دون JavaScript.</p></noscript>
