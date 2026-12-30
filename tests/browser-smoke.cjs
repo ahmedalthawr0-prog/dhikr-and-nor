@@ -209,6 +209,7 @@ async function main(){
       const k=select().dataset.k;
       delete st.c[k];save();render();
       const card=select(),link=card.querySelector('.virtue-source112');
+      if(!link.closest('.virtue-heading118')||!link.getAttribute('aria-label')?.includes('Source:')||card.querySelector('.virtue174 > a'))return false;
       link.addEventListener('click',event=>event.preventDefault(),{once:true});link.click();
       if(st.c[k])return false;
       card.querySelector('.virtue174 strong').click();
@@ -435,7 +436,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.17-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.18-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

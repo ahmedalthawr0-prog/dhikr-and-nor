@@ -895,7 +895,9 @@ body[data-active-tab="t"] #ls .z-simple103 #bg>*{pointer-events:none}
 html[data-card-style="royal"] #ls .c .publisher111{color:#fff4d8}
 .tz>.publisher111{max-width:100%;margin:0;justify-content:center}
 .virtue174 .published-virtue112{font-size:inherit;line-height:1.9;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.virtue174 .virtue-source112{font:500 12px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;display:inline-block;margin-top:3px}
+.virtue-heading118{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.virtue174 .virtue-source112{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:50%;font:600 19px/1 system-ui,sans-serif;text-decoration:none}
+.virtue174 .virtue-source112:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 #sourceLegend112{font-size:12px;line-height:1.6}
 
 

@@ -15,7 +15,7 @@ assert.ok(app.includes('showVirtues:false,showSources:true'));
 assert.ok(app.includes('if(!S.separateSources112)'));
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'));
 assert.ok(app.includes('["دعاء أيوب","أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ","q21:83"]'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.17-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('language.js?v=1.0.18-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'language.js'"));
 console.log('PASS: English UI labels, corrected citations, first-run virtues and offline language assets.');
 
@@ -43,3 +43,10 @@ const nl=boot({'dhikr-ui-language':'nl'}).locale;
 assert.equal(nl.lang,'nl');assert.equal(nl.t('الإعدادات'),'Instellingen');assert.equal(nl.t('الصباح'),'Ochtend');
 assert.equal(nl.t('١ من ٣'),'1 van 3');assert.equal(nl.t('سُبْحَانَ اللَّهِ'),'سُبْحَانَ اللَّهِ');
 assert.equal(nl.needsLanguageChoice,false);
+
+const headings118=[...fs.readFileSync('read.html','utf8').matchAll(/<h[23]>([^<]+)<\/h[23]>/g)].map(m=>m[1]);
+for(const h of new Set(headings118)){
+  for(const label of [locale.english(h),locale.dutch(h)])assert.ok(label.trim()&&!/[ء-ي]/.test(label),h);
+}
+assert.equal(locale.dutch('عند الكرب'),'In tijden van nood');
+assert.equal(locale.english('آية الكرسي دبر كل صلاة'),'Ayat al-Kursi after each prayer');

@@ -130,12 +130,13 @@ function virtueLine(id){
   if(!S.showVirtues)return '';
   const r=DhikrMeanings.virtue(id);if(!r)return '';
   const e=escapeUserText,L=DhikrLocale.locale;
-  const title=id==='kursi'?L('فضل عام للآية','General virtue of the verse'):r.general?L('فضل عام','General virtue'):L('فضل الذكر','Virtue of this dhikr');
+  const title=id==='kursi'?L('فضل عام للآية','General virtue of the verse','Algemene verdienste van het vers'):r.general?L('فضل عام','General virtue','Algemene verdienste'):L('فضل الذكر','Virtue of this dhikr','Verdienste van deze dhikr');
   const credit=r.kind==='hadith'?'Source: HadeethEnc.com · '+r.id:(r.kind==='hisn'?'حصن المسلم':DhikrMeanings.metadata.virtueBooks[r.book].name)+' · Source: IslamHouse.com · '+r.entry;
-  // Publisher credit follows the quoted text, even when the independent dhikr-source toggle is off.
-  return '<div class="virtue174" data-no-translate><strong>'+e(title)+'</strong><p class="published-virtue112" lang="ar" dir="rtl">'+e(r.text)+'</p>'+
-    (r.context?'<p class="published-virtue112" lang="ar" dir="rtl">'+e(r.context)+'</p>':'')+
-    '<a class="virtue-source112" href="'+e(r.link)+'" target="_blank" rel="noopener noreferrer">'+e(credit)+'</a></div>';
+  const label=L('فتح مصدر الفضل','Open the source for this virtue','Bron van deze verdienste openen')+' — '+credit;
+  return '<div class="virtue174" data-no-translate><div class="virtue-heading118"><strong>'+e(title)+'</strong>'+
+    '<a class="virtue-source112" href="'+e(r.link)+'" title="'+e(label)+'" aria-label="'+e(label)+'" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span></a></div>'+
+    '<p class="published-virtue112" lang="ar" dir="rtl">'+e(r.text)+'</p>'+
+    (r.context?'<p class="published-virtue112" lang="ar" dir="rtl">'+e(r.context)+'</p>':'')+'</div>';
 }
 function cardRef112(r){
  const [group,i]=r.k.slice(1).split('-');
@@ -613,7 +614,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.17';
+const LOCAL_LOGIN_VERSION='1.0.18';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);

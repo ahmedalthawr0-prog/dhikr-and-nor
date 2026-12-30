@@ -22,6 +22,21 @@ const DhikrLocale=(()=>{
   const normal=s=>String(s).trim().replace(/[\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ');
   const words=new Map(entries.map(([ar,en])=>[normal(ar),en]));
   for(const [ar,en,nl] of [["أدعية وأذكار لمناسبات مختلفة","Supplications for various occasions","Smeekbeden voor verschillende gelegenheden"],["التسبيح في الركوع والسجود","Glorification in bowing and prostration","Lofprijzing bij het buigen en neerknielen"],["الدعاء في السجود","Supplication in prostration","Smeekbede bij het neerknielen"],["سؤال المغفرة في السجود","Seeking forgiveness in prostration","Vergeving vragen bij het neerknielen"],["بين التشهد والتسليم","Between the tashahhud and taslim","Tussen de tashahhud en de taslim"],["الدعاء بالتوحيد","Calling upon Allah by His oneness","Allah aanroepen met Zijn eenheid"],["التهليل بعد السلام","Tahlil after the prayer","Tahlil na het gebed"],["في آخر الوتر","At the end of Witr","Aan het einde van het witrgebed"],["الحمد عند النوم","Praise at bedtime","Lofprijzing voor het slapen"],["طلب الكفاية من الأذى","Seeking protection from harm","Bescherming tegen kwaad vragen"],["عند وقوع ما يكره المرء","When something unwelcome happens","Als er iets onaangenaams gebeurt"],["سؤال الرفيق الأعلى","Asking for the highest company","Vragen om het hoogste gezelschap"],["عند وضع الميت في القبر","When placing the deceased in the grave","Bij het neerleggen van de overledene in het graf"],["طلب الغيث النافع","Asking for beneficial rain","Vragen om heilzame regen"],["الاستسقاء","Asking for rain","Vragen om regen"],["الدعاء لأهل الطعام","For the hosts of a meal","Voor de gastheer en gastvrouw van de maaltijd"],["قبل الجماع","Before marital intimacy","Voor de huwelijksgemeenschap"],["لمن قال إني أحبك في الله","Reply to someone who loves you for Allah’s sake","Antwoord aan wie omwille van Allah van je houdt"],["التلبية في النسك","Talbiyah during pilgrimage","Talbiya tijdens de bedevaart"]]){words.set(normal(ar),en);dutchWords.set(en,nl)}
+  for(const [ar,en,nl] of [
+    ['جميع أقسام الأذكار','All adhkar categories','Alle adhkar-categorieën'],
+    ['عند الكرب','In times of distress','In tijden van nood'],
+    ['عند وضع الجنب','When lying down','Bij het gaan liggen'],
+    ['العفو والعافية والحفظ','Pardon, well-being and protection','Vergeving, welzijn en bescherming'],
+    ['العفو والوقاية من الفتنة','Pardon and protection from trials','Vergeving en bescherming tegen beproevingen'],
+    ['أحبّ الذكر وأثقله','The most beloved words of remembrance and the heaviest on the scales','De meest geliefde woorden van gedenking en de zwaarste op de weegschaal'],
+    ['آية الكرسي دبر كل صلاة','Ayat al-Kursi after each prayer','Ayat al-Kursi na elk gebed'],
+    ['عند اشتداد الضرّ وخشية تمنّي الموت','When severe hardship makes you fear you might wish for death','Bij zware tegenspoed en de angst dat je naar de dood gaat verlangen'],
+    ['بحث','Search','Zoeken'],['هدف اليوم','Today’s goal','Doel van vandaag'],
+    ['إنجازاتي','My achievements','Mijn prestaties'],['خصوصية','Privacy','Privacy'],
+    ['فضل الذكر','Virtue of this dhikr','Verdienste van deze dhikr'],
+    ['عرض فضل الذكر','Show dhikr virtues','Verdiensten van de dhikr tonen'],
+    ['عرض المصادر','Show sources','Bronnen tonen']
+  ]){words.set(normal(ar),en);dutchWords.set(en,nl)}
   const digits=s=>String(s).replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632)).replace(/٬/g,',').replace(/٫/g,'.');
   const books={'مسلم':'Muslim','البخاري':'Al-Bukhari','الترمذي':'At-Tirmidhi','أبو داود':'Abu Dawud','ابن ماجه':'Ibn Majah','حصن المسلم':'Hisn al-Muslim','الأدب المفرد':'Al-Adab al-Mufrad','المصحف':'Quran'};
   function english(value){
