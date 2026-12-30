@@ -205,6 +205,17 @@ async function main(){
     assert.ok(await evalJs("!document.querySelector('#virtueSources174') && !!document.querySelector('#virtueHelp176')"));
     assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.querySelector('.published-virtue112')?.textContent===DhikrMeanings.virtue('sayyid').text&&el.querySelector('.virtue-source112')?.href===DhikrMeanings.virtue('sayyid').link)})()"));
     assert.ok(await evalJs(`(()=>{
+      const card=[...document.querySelectorAll('.c[data-k]')].find(c=>+c.dataset.n>=3&&c.querySelector('.published-virtue112')&&!(st.c[c.dataset.k]||0));
+      if(!card)return false;
+      const k=card.dataset.k,link=card.querySelector('.virtue-source112');
+      link.addEventListener('click',event=>event.preventDefault(),{once:true});link.click();
+      if(st.c[k])return false;
+      card.querySelector('.virtue174 strong').click();
+      if(st.c[k]!==1)return false;
+      card.querySelector('.published-virtue112').click();
+      return st.c[k]===2;
+    })()`),'Virtue heading and text each count once while credit links do not count');
+    assert.ok(await evalJs(`(()=>{
       const cards=[...document.querySelectorAll('.c[data-k]')];
       const ten=()=>[...document.querySelectorAll('.c[data-n="10"]')].some(c=>!c.querySelector('.virtue174')&&c.querySelector('a[href$="#L463-L468"]'));
       if(!ten())return false;
@@ -420,7 +431,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.15-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.16-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

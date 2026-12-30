@@ -253,14 +253,14 @@ function countTasbih104(button){
 function viewT(){
   clr();checkTasbihDay();
   const mode=zMode(TZ.i);
-  const choices=zModes.map((label,m)=>`<details class="zgroup" ${mode===m?'open':''}><summary>${label}${m===1?' · ٣٣ لكل ذكر':m===2?' · ١٠٠ لكل ذكر':''}</summary><div class="chs">${ZL.map((word,i)=>zMode(i)===m?`<button class="ch ${i===TZ.i?'on':''}" aria-pressed="${i===TZ.i}" data-z="l:${i}">${word}</button>`:'').join('')}</div></details>`).join('');
+  const choices=zModes.map((label,m)=>`<details class="zgroup" ${mode===m?'open':''}><summary>${label}${m===1?' · ٣٣ لكل ذكر':m===2?' · ١٠٠ لكل ذكر':''}</summary><div class="chs">${ZL.map((word,i)=>zMode(i)===m?`<button class="ch ${i===TZ.i?'on':''}" aria-pressed="${i===TZ.i}" data-z="l:${i}">${DhikrMeanings.published(word)}</button>`:'').join('')}</div></details>`).join('');
   document.getElementById('ls').innerHTML=`<div class="tz z-simple103">
     <details class="g z-picker103"><summary>اختيار الذكر <span aria-hidden="true">⌄</span></summary>${choices}</details>
-    <div class="z-current103"><strong>${zModes[mode]}</strong><div class="t">${TZ.l}</div></div>
+    <div class="z-current103"><strong>${zModes[mode]}</strong><div class="t">${DhikrMeanings.published(TZ.l)}</div></div>
     <button class="big" id="bg" type="button" style="--p:0%;--spin105:0deg" data-counter-mode="${mode===0?'open':'fixed'}" data-counter-live="true" data-no-translate aria-label="${DhikrLocale.locale('عداد المسبحة','Tasbih counter')}"><b aria-live="polite" aria-atomic="true"></b><small></small></button>
     <div class="chs z-actions103"><button class="ch" data-z="r:0">تصفير</button>${mode===1?'<button class="ch" data-z="next:0">صلاة جديدة</button>':''}</div>
     ${meaningMarkup(TZ.l,TZ.i===12?'m2702a':TZ.i===7?'m2137a':'')}
-    ${mode===1?'<p class="nt2">بعد التسبيح والتحميد والتكبير، أتمّ المئة مرة واحدة بقول «'+ZL[11]+'».</p>':''}
+    ${mode===1?'<p class="nt2">بعد التسبيح والتحميد والتكبير، أتمّ المئة مرة واحدة بقول «'+DhikrMeanings.published(ZL[11])+'».</p>':''}
     ${virtueLine(zVirtues[TZ.i])}
   </div>`;
   const counter=document.getElementById('bg');
@@ -302,7 +302,7 @@ function render(){
  es.forEach(r=>{
   if(r.h){h+=`<h2>${r.h}</h2>`;return}
   const x=r.x,c=Math.min(st.c[r.k]||0,x.n),d=c>=x.n;tot++;if(d)done++;
-  h+=`<div class="c ${d?"done":""}" data-k="${r.k}" data-n="${x.n}"><div class="f">${x.f||""}</div><p class="t">${x[r.k[0]]||x[tab]||x.t}</p>${meaningMarkup(x[r.k[0]]||x[tab]||x.t,cardRef112(r))}${cardInfo175(r)}${x.note?`<p class="dhikr-source-note">${escapeUserText(x.note)}</p>`:""}<div class="r"><span class="s"><button class='ic' data-sh='${r.k}'>مشاركة</button><button class='ic' data-cp='${r.k}'>نسخ</button></span><span class="b">${d?"✓ ":""}${ar(c)}/${ar(x.n)}</span></div><div class="bar"><i style="width:${c/x.n*100}%"></i></div></div>`;
+  h+=`<div class="c ${d?"done":""}" data-k="${r.k}" data-n="${x.n}"><div class="f">${x.f||""}</div><p class="t">${DhikrMeanings.published(x[r.k[0]]||x[tab]||x.t)}</p>${meaningMarkup(x[r.k[0]]||x[tab]||x.t,cardRef112(r))}${cardInfo175(r)}${x.note?`<p class="dhikr-source-note">${escapeUserText(x.note)}</p>`:""}<div class="r"><span class="s"><button class='ic' data-sh='${r.k}'>مشاركة</button><button class='ic' data-cp='${r.k}'>نسخ</button></span><span class="b">${d?"✓ ":""}${ar(c)}/${ar(x.n)}</span></div><div class="bar"><i style="width:${c/x.n*100}%"></i></div></div>`;
  });
  if(tab==='m'||tab==='e')h+=`<p class="nt">${ST[tab]}</p>`;
  document.getElementById("ls").innerHTML=h;
@@ -312,7 +312,7 @@ function render(){
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-t]");if(b){clearQuery175();tab=b.dataset.t;if(tab==='o')OC=null;pushAppRoute17();render();scrollTo(0,0);return}
  if(e.target.id==="rs"){if(!confirm(DhikrLocale.t("هل تريد إعادة عدادات هذا القسم إلى الصفر؟")))return;entries().forEach(r=>{if(r.k)delete st.c[r.k]});save();render();return}
- const c=e.target.closest(".c");if(!c||e.target.closest("a,.dhikr-meaning,.publisher111,.virtue174,[data-sh],[data-cp],button:not(.dhikr-count-action),[data-act],[data-go]"))return;
+ const c=e.target.closest(".c");if(!c||e.target.closest("a,.dhikr-meaning,.publisher111,[data-sh],[data-cp],button:not(.dhikr-count-action),[data-act],[data-go]"))return;
  const k=c.dataset.k,n=+c.dataset.n,v=st.c[k]||0;
  if(v<n){st.c[k]=v+1;save();bump('c');try{S.vib&&navigator.vibrate&&navigator.vibrate(v+1>=n?40:12)}catch(_){}
   const value=v+1,done=value>=n;c.classList.toggle('done',done);const count=c.querySelector('.b');if(count)count.textContent=(done?'✓ ':'')+ar(value)+'/'+ar(n);const bar=c.querySelector('.bar i');if(bar)bar.style.width=(value/n*100)+'%';const cards=[...document.querySelectorAll('#ls .c')],progressCards=cards;const finished=progressCards.filter(card=>card.classList.contains('done')).length;const pb=document.getElementById('pb'),pt=document.getElementById('pt');if(pb)pb.style.width=(progressCards.length?finished/progressCards.length*100:0)+'%';if(pt)pt.textContent=ar(finished)+' من '+ar(progressCards.length);if(done){c.classList.add('dhikr-celebrate');setTimeout(()=>c.classList.remove('dhikr-celebrate'),600)}if((tab==='m'||tab==='e')&&goalRequiredEntries(tab).length>0&&goalRequiredEntries(tab).every(r=>(st.c[r.k]||0)>=r.x.n)){mark(tab);if(!document.querySelector('#ls .fin'))document.getElementById('ls').insertAdjacentHTML('beforeend',"<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>")}}
@@ -418,7 +418,7 @@ function modal(h){let m=$('md');if(!m){document.body.insertAdjacentHTML('beforee
 const mclose=()=>{const m=$('md');if(m)m.style.display='none'};
 let LC=null,LT='';
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-async function shareCard(k){const x=byKey(k);if(!x)return;modal(`<div class='mp'><p class='nt'>جارٍ إنشاء البطاقة…</p></div>`);try{await document.fonts.load('700 40px Amiri')}catch(e){}
+async function shareCard(k){const item=byKey(k);if(!item)return;const x={...item,t:DhikrMeanings.published(item.t)};modal(`<div class='mp'><p class='nt'>جارٍ إنشاء البطاقة…</p></div>`);try{await document.fonts.load('700 40px Amiri')}catch(e){}
 const W0=1080,H0=1350,cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const g=cv.getContext('2d'),night=document.documentElement.classList.contains('nt'),u=(getComputedStyle(document.documentElement).getPropertyValue('--himg').match(/url\(["']?([^"')]+)["']?\)/)||[])[1];
 let im=null;if(u)im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 const bg=()=>{if(im){const z=Math.max(W0/im.width,H0/im.height),w=im.width*z,h=im.height*z;g.drawImage(im,(W0-w)*.6,0,w,h)}else{g.fillStyle=night?'#0e1530':'#e8923a';g.fillRect(0,0,W0,H0)}};
@@ -483,7 +483,7 @@ N1('دوام النعمة','اللَّهُمَّ إِنِّي أَعُوذُ ب�
 N1('سورة آل عمران','حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ ﴿١٧٣﴾','Allah is sufficient for us, and He is the best Disposer of affairs. (Quran 3:173)','قالها إبراهيم ﷺ حين أُلقي في النار، وقالها النبي ﷺ حين قيل له إن الناس قد جمعوا لكم.'),
 {...G[8].i[1],n:1},{...G[9].i[1],n:1},{...G[9].i[2],n:1},{...G[9].i[3],n:1});
 const L2=C.filter(x=>x.n===100);L2.forEach(x=>C.splice(C.indexOf(x),1));C.push(...L2)}
-function cpy(k){const x=byKey(k);if(!x)return;const t=x.t+'\n— ذكر ونور',ok=()=>toast('تم نسخ الذكر'),fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+function cpy(k){const x=byKey(k);if(!x)return;const t=DhikrMeanings.published(x.t)+'\n— ذكر ونور',ok=()=>toast('تم نسخ الذكر'),fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
 document.querySelector('.pg').insertAdjacentHTML('beforeend',`<button id='rst' class='rsb'>إعادة العدّ</button>`);
 let resetTimer175=null,resetSection175='';
 function cancelReset175(){
@@ -509,7 +509,7 @@ function weekStrip(){const now=new Date(),today=(now.getDay()+1)%7,start=new Dat
 function heat(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),f0=(new Date(y,m,1).getDay()+1)%7,dim=new Date(y,m+1,0).getDate();let c='';for(let i=0;i<f0;i++)c+='<b></b>';for(let d=1;d<=dim;d++){const dt=new Date(y,m,d),r=act(dt),l=r>=30?4:r>=10?3:r>=3?2:r>0?1:0;c+=`<b class='q${l} ${full(dt)?'fl':''} ${d===n.getDate()?'tdy':''}'>${ar(d)}</b>`}return `<div class='hm2'>${['س','ح','ن','ث','ر','خ','ج'].map(x=>`<u>${x}</u>`).join('')}${c}</div>`}
 const strk=()=>{const ds=[...new Set(goalDays())].sort();let best=0,run=0,pv=null;ds.forEach(d=>{const t=new Date(d);run=pv&&Math.round((t-pv)/864e5)===1?run+1:1;best=Math.max(best,run);pv=t});return[ds,best]};
 function viewH(){clr();const s0=streak(),hr=new Date().getHours(),mo=hr>=3&&hr<17,t=mo?'m':'e',[d,a]=cntT(t),DL=G.flatMap((g,gi)=>g.i.map((x,i)=>({x,k:'o'+gi+'-'+i}))).filter(r=>r.x.t.length<170),dd=DL[Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/864e5)%DL.length];
-$('ls').innerHTML=`<div class='g hs'><div style='display:flex;align-items:center;gap:14px'><b class='stn'>${ar(s0)}</b><div><b style='font-size:21px'>أيام الحماس</b><div class='mut'>${s0?'أيام متتالية':'ابدأ سلسلتك اليوم'}</div><div class='mut'>الهدف القادم: ${ar(nextMs(s0))}</div></div></div><div class='pg2' style='margin:12px 0 2px'><i style='width:${Math.min(100,s0/nextMs(s0)*100)}%'></i></div>${weekStrip()}</div><div class='g' data-go='${t}' style='cursor:pointer;margin-top:12px;padding:14px'><div class='row' style='margin:0'>${mo?'حان وقت أذكار الصباح':'حان وقت أذكار المساء'}</div><div class='pg2' style='margin:10px 0'><i style='width:${a?d/a*100:0}%'></i></div><div class='mut'>${ar(d)} من ${ar(a)} · اضغط للبدء</div></div><div class='tiles'>${[['m','أذكار الصباح'],['e','أذكار المساء'],['o','الأذكار'],['w','وردي'],['t','المسبحة'],['p','إنجازي']].map(([k,l])=>`<div class='tile' data-go='${k}'>${l}</div>`).join('')}</div><h2>ذكر اليوم</h2><div class='g' style='padding:14px'><div class='f'>${dd.x.f||''}</div><p class='t'>${dd.x.t}</p>${meaningMarkup(dd.x.t)}${cardInfo175(dd)}<div class='r'><span class='s'><button class='ic' data-sh='${dd.k}'>مشاركة</button><button class='ic' data-cp='${dd.k}'>نسخ</button></span></div></div>`}
+$('ls').innerHTML=`<div class='g hs'><div style='display:flex;align-items:center;gap:14px'><b class='stn'>${ar(s0)}</b><div><b style='font-size:21px'>أيام الحماس</b><div class='mut'>${s0?'أيام متتالية':'ابدأ سلسلتك اليوم'}</div><div class='mut'>الهدف القادم: ${ar(nextMs(s0))}</div></div></div><div class='pg2' style='margin:12px 0 2px'><i style='width:${Math.min(100,s0/nextMs(s0)*100)}%'></i></div>${weekStrip()}</div><div class='g' data-go='${t}' style='cursor:pointer;margin-top:12px;padding:14px'><div class='row' style='margin:0'>${mo?'حان وقت أذكار الصباح':'حان وقت أذكار المساء'}</div><div class='pg2' style='margin:10px 0'><i style='width:${a?d/a*100:0}%'></i></div><div class='mut'>${ar(d)} من ${ar(a)} · اضغط للبدء</div></div><div class='tiles'>${[['m','أذكار الصباح'],['e','أذكار المساء'],['o','الأذكار'],['w','وردي'],['t','المسبحة'],['p','إنجازي']].map(([k,l])=>`<div class='tile' data-go='${k}'>${l}</div>`).join('')}</div><h2>ذكر اليوم</h2><div class='g' style='padding:14px'><div class='f'>${dd.x.f||''}</div><p class='t'>${DhikrMeanings.published(dd.x.t)}</p>${meaningMarkup(dd.x.t)}${cardInfo175(dd)}<div class='r'><span class='s'><button class='ic' data-sh='${dd.k}'>مشاركة</button><button class='ic' data-cp='${dd.k}'>نسخ</button></span></div></div>`}
 function viewP(){clr();const s0=streak(),[ds,best]=strk(),td=sd(),mk=fd(new Date()).slice(0,7),pr=(l,t)=>{const[d,a]=cntT(t);return`<div class='row'>${l}: ${ar(d)} من ${ar(a)}</div><div class='pg2'><i style='width:${a?d/a*100:0}%'></i></div>`},bd=[['أول يوم',ds.length>=1],['٣ أيام متتالية',best>=3],['أسبوع من الثبات',best>=7],['شهر من الثبات',best>=30],['١٠٠ تكرار',SG.r+SG.t>=100],['١٠٠٠ تكرار',SG.r+SG.t>=1000],['١٠٠٠ تسبيحة',SG.t>=1000]],tl=(n,l)=>`<div class='bx'><b>${ar(n)}</b><span>${l}</span></div>`;
 $('ls').innerHTML=`<div class='g hs'><div style='display:flex;align-items:center;gap:14px'><b class='stn'>${ar(s0)}</b><div><b style='font-size:21px'>أيام الحماس</b><div class='mut'>أطول سلسلة: ${ar(best)}</div><div class='mut'>الهدف القادم: ${ar(nextMs(s0))}</div></div></div><div class='pg2' style='margin:12px 0 2px'><i style='width:${Math.min(100,s0/nextMs(s0)*100)}%'></i></div>${weekStrip()}</div><div class='g stt' style='margin-top:12px'>${tl(ds.length,'أيام الالتزام')+tl(ds.filter(d=>d.startsWith(mk)).length,'أيام هذا الشهر')+tl((td.r||0)+(td.t||0),'تكرارات اليوم')+tl(SG.r+SG.t,'مجموع التكرارات')+tl(SG.t,'تسبيحات')+tl(best,'أطول سلسلة')}</div><h2>تقدّم اليوم</h2><div class='g'>${pr('أذكار الصباح','m')}${pr('أذكار المساء','e')}</div><h2>هذا الشهر</h2><div class='g'>${heat()}</div><h2>الأوسمة</h2><div class='g'><div class='chs' style='padding-top:12px'>${bd.map(([l,o])=>`<span class='ch ${o?'on':''}' style='opacity:${o?1:.45}'>${l}</span>`).join('')}</div></div>`}
 TABS.length=0;TABS.push(['h','الرئيسية'],['m','الصباح'],['e','المساء'],['o','أذكار'],['s','الإعدادات']);
@@ -611,7 +611,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.15';
+const LOCAL_LOGIN_VERSION='1.0.16';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -842,7 +842,7 @@ function viewFavorites(){
     FAV.forEach((item,index)=>{
       body+='<article class="g fav-item">'+
         '<div class="fav-item-heading"><span class="fav-gold">♥</span><strong>'+escapeUserText(item.f||'ذكر مختار')+'</strong></div>'+
-        '<p class="t">'+escapeUserText(item.t)+'</p>'+meaningMarkup(item.t,savedRef112(item))+
+        '<p class="t">'+escapeUserText(DhikrMeanings.published(item.t))+'</p>'+meaningMarkup(item.t,savedRef112(item))+
         '<div class="fav-item-footer"><span class="fav-note">'+ar(item.n)+' '+(item.n===1?'مرة':'مرات')+'</span>'+
         '<div class="chs"><button class="ch" type="button" data-fav-copy="'+index+'">نسخ</button>'+
         '<button class="ch" type="button" data-fav-ward="'+index+'">إضافة لوردي</button>'+
@@ -908,7 +908,7 @@ document.addEventListener('click',e=>{
     FAV.splice(i,1);saveFavorites();viewFavorites();return;
   }
   if(copyButton){
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(item.t+' — ذكر ونور').then(()=>toast('تم نسخ الذكر')).catch(()=>toast('تعذّر النسخ'));}else{const field=document.createElement('textarea');field.value=item.t+' — ذكر ونور';document.body.appendChild(field);field.select();try{document.execCommand('copy');toast('تم نسخ الذكر')}catch(_){toast('تعذّر النسخ')}field.remove();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(DhikrMeanings.published(item.t)+' — ذكر ونور').then(()=>toast('تم نسخ الذكر')).catch(()=>toast('تعذّر النسخ'));}else{const field=document.createElement('textarea');field.value=item.t+' — ذكر ونور';document.body.appendChild(field);field.select();try{document.execCommand('copy');toast('تم نسخ الذكر')}catch(_){toast('تعذّر النسخ')}field.remove();}
     return;
   }
   if(wardButton){
@@ -1145,7 +1145,7 @@ document.addEventListener('click',e=>{
   }
   const reveal=e.target.closest('[data-completed103]');
   if(reveal){const list=document.getElementById('ls');list.dataset.showCompleted103=list.dataset.showCompleted103==='1'?'0':'1';applyStepCards();return}
-  if(S.stepMode&&['m','e','o','w'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('a,.dhikr-meaning,.publisher111,.virtue174,button:not(.dhikr-count-action),[data-fav-toggle]')){
+  if(S.stepMode&&['m','e','o','w'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('a,.dhikr-meaning,.publisher111,button:not(.dhikr-count-action),[data-fav-toggle]')){
     Promise.resolve().then(()=>applyStepCards(true));
   }
 });

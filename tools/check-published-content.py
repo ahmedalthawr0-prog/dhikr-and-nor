@@ -89,7 +89,9 @@ with tempfile.TemporaryDirectory() as tmp:
   return ''.join(c for c in unicodedata.normalize('NFKC',t).translate(str.maketrans('ٱأإآى','ااااي')) if '\u0621'<=c<='\u064a' and c!='ـ')
  for book,b in md['arabicBooks'].items():
   check(hashlib.sha256((path/f'book-{book}.pdf').read_bytes()).hexdigest()==b['sha256'],'Reviewed PDF changed '+book)
- for text,i in ev['keys'].items():
+ spellings=json.loads(raw.split('const sourceSpellings=',1)[1].split(';\n',1)[0])
+ check(len(spellings)==len(ev['keys']),'Display map must cover each Arabic identifier')
+ for (text,i),display in zip(ev['keys'].items(),spellings):
   r=ev['records'][i];kind=r['kind'];source=''
   if kind=='quran':
    for v in r['verses']:check(v[1]==api[r['sura']][v[0]],'Arabic verse source changed')
@@ -135,6 +137,22 @@ with tempfile.TemporaryDirectory() as tmp:
    parts=text.split('←');check(len(parts)==2 and all(norm(t) in norm(source) for t in parts),'Dialogue phrases not matched')
    check(norm(source).find(norm(parts[0]))<norm(source).rfind(norm(parts[1])),'Dialogue order differs')
 
+  # Compare marks too. Keep original verse numbers and ignore only layout and note anchors.
+  def layout(t):return ' '.join(unicodedata.normalize('NFC',t).split())
+  if kind=='quran':
+   original=layout(' '.join(t for _,t in r['verses']))
+   piece=layout(re.sub(r'﴿[^﴾]*﴾','',display))
+   check(re.findall('﴿[^﴾]*﴾',display)==re.findall('﴿[^﴾]*﴾',text),'Verse marker changed')
+   check(piece==original if r['relation']=='verse' else bool(piece) and ' '+piece+' ' in ' '+original+' ','Quran spelling '+text[:24])
+  elif kind=='bookpdf':
+   check(layout(display)==layout(text),'Changed visually reviewed PDF transcription')
+  elif r['relation'] in ('selection','footnote'):
+   check(layout(display)==layout(base.replace('()','')),'Selected spelling '+text[:24])
+  elif r['relation']=='dialogue':
+   check(all(layout(t) in layout(source) for t in display.split('←')),'Dialogue spelling')
+  else:
+   check(norm(text)==norm(display) and layout(display) in layout((r['text'] if kind=='bookdoc' else source).replace('()','')),'Publisher diacritics '+text[:30])
+ print('PASS: displayed Arabic incl. marks against publisher passages, scoped selections and reviewed PDF transcriptions.')
  print(f'PASS: {len(ev["keys"])} Arabic source links; PDF pages are visually reviewed (file hashes checked), and other evidence is compared directly to publisher text.')
 
  # Exact quotations: HadeethEnc fields, Hisn footnotes and IslamHouse's published Word book.
