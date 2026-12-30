@@ -236,7 +236,13 @@ async function main(){
       if(document.querySelectorAll('.c[data-k]').length!==cntT('e')[1])return false;
       if(!ten())return false;
       tab='o';OC=13;render();
-      if(![...document.querySelectorAll('.virtue174')].some(el=>el.querySelector('.published-virtue112')?.textContent===DhikrMeanings.virtue('thanks').text&&el.querySelector('.virtue-source112')?.href===DhikrMeanings.virtue('thanks').link))return false;
+      if(![...document.querySelectorAll('.c')].some(c=>c.querySelector('.f')?.textContent==='لمن أحسن إليك'&&!c.querySelector('.virtue174')))return false;
+      OC=8;render();
+      if(!document.querySelector('[data-k="o8-2"] a[href="https://quran.com/20/25-26"]'))return false;
+      tab='e';render();
+      if(document.querySelectorAll('#ls .c[data-k]').length!==26||!document.querySelector('[data-k="e18"][data-n="3"]'))return false;
+      tab='m';render();
+      if(document.querySelectorAll('#ls .c[data-k]').length!==28||!document.querySelector('[data-k="m29"] a[href$="muslim:2692"]'))return false;
       tab='o';OC=11;render();
       if(!document.querySelector('a[href$="muslim:2710a"]'))return false;
       tab='f';render();return !!document.querySelector('#nv [data-t=f].on');
@@ -435,7 +441,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.19-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.20-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

@@ -145,11 +145,15 @@ with tempfile.TemporaryDirectory() as tmp:
   if kind=='quran':
    original=layout(' '.join(t for _,t in r['verses']))
    piece=layout(re.sub(r'﴿[^﴾]*﴾','',display))
-   check(re.findall('﴿[^﴾]*﴾',display)==re.findall('﴿[^﴾]*﴾',text),'Verse marker changed')
+   if len(r['verses'])>1:
+    parts=re.findall(r'([^﴿]+)﴿(\d+)﴾',display)
+    check(len(parts)==len(r['verses']) and all(int(marker)==num and layout(verse).endswith(layout(part)) for (part,marker),(num,verse) in zip(parts,r['verses'])),'Verse number or placement changed')
+   else:check(re.findall('﴿[^﴾]*﴾',display)==re.findall('﴿[^﴾]*﴾',text),'Verse marker changed')
    check(piece==original if r['relation']=='verse' else bool(piece) and ' '+piece+' ' in ' '+original+' ','Quran spelling '+text[:24])
   elif kind=='bookpdf':
    check(layout(display)==layout(text),'Changed visually reviewed PDF transcription')
   elif r['relation'] in ('selection','footnote'):
+   if r.get('reviewRule')=='graves165':base=base.replace('أَسْاَلُ','أَسْأَلُ') # documented correction to the printed hamza
    check(layout(display)==layout(base.replace('()','')),'Selected spelling '+text[:24])
   elif r['relation']=='dialogue':
    check(all(layout(t) in layout(source) for t in display.split('←')),'Dialogue spelling')
