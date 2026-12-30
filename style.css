@@ -837,37 +837,10 @@ body[data-active-tab="t"] #ls .z-simple103 #bg>*{pointer-events:none}
 #shareApp106{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid #e6ca8b;border-radius:20px;background:#07584be6;color:#fff4db;box-shadow:0 3px 12px #002a242b;font:700 13px/1.35 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 #shareApp106[hidden]{display:none!important}
 #shareApp106 svg{width:18px;height:18px;flex-shrink:0}
-#appShareSheet106{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);box-sizing:border-box;max-width:100%;max-height:88dvh;overflow:auto;padding:12px 20px max(22px,env(safe-area-inset-bottom));border:1px solid #d5b77b;border-radius:26px 26px 0 0;background:var(--card);color:var(--ink);box-shadow:0 -16px 70px #001c2270;text-align:start}
-#appShareSheet106::backdrop{background:#02282199;backdrop-filter:blur(4px)}
-#appShareSheet106[open]{animation:share-sheet106 .18s ease-out}
-@keyframes share-sheet106{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
-.share-handle106{height:4px;width:42px;border-radius:10px;background:var(--bd);margin:0 auto 18px}
-.share-head106{display:flex;align-items:center;gap:13px}
-.share-head106 img{border-radius:16px;flex-shrink:0}
-.share-head106 h2{margin:0 0 4px;color:var(--ink);font-size:clamp(20px,5vw,25px)}
-.share-head106 strong{font-size:15px;color:var(--mut)}
-.share-close106{margin-inline-start:auto;border:1px solid var(--bd);border-radius:50%;width:44px;height:44px;color:var(--ink);background:var(--card);font:500 27px/1 system-ui,sans-serif;cursor:pointer;flex:none}
-.share-description106{font-size:16px;line-height:1.75;color:var(--mut);margin:15px 0}
-.share-link106{display:flex;gap:6px;align-items:center;padding:6px;border:1px solid var(--bd);border-radius:13px;background:var(--bg)}
-.share-link106 input{min-width:0;flex:1;background:transparent;color:var(--ink);border:0;padding:8px 5px;font:13px/1.35 system-ui,sans-serif;text-overflow:ellipsis}
-.share-link106 .ch{min-height:44px;white-space:nowrap;flex-shrink:0}
-.share-options106{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.share-native106,.share-social106{display:flex;align-items:center;justify-content:center;gap:8px;min-height:49px;box-sizing:border-box;border:1px solid var(--bd);border-radius:13px;background:var(--bg);color:var(--ink);font:600 14px/1.4 system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
-.share-native106{grid-column:1/-1;background:#07584b;color:#fff;border-color:#0b6f5c}
-.share-native106 span{font-size:20px}
-.share-social-icon106{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;color:#fff;font-size:13px;font-weight:800}
-.wa106{background:#087c54}.tg106{background:#1675a6}
-.share-status106{min-height:1.4em;font-size:14px;color:var(--acc);margin:10px 0 0;text-align:center}
-#appShareSheet106 :is(button,a,input):focus-visible,#shareApp106:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
-@media(min-width:650px){#appShareSheet106{inset:0;margin:auto;border-radius:24px;padding-bottom:24px}}
-@media(prefers-reduced-motion:reduce){#appShareSheet106[open]{animation:none}}
-
-/* 1.0.7 — sharing and native-dialog alternatives. */
-.share-direct107{grid-column:1/-1;text-align:center;padding:11px 8px;min-height:44px;color:var(--acc);font:600 14px/1.5 system-ui,sans-serif;text-decoration:underline}
+#shareApp106:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .dialog-shade107{position:fixed;inset:0;z-index:1998;background:rgba(0,30,27,.76)}
 #languageChoice103.dialog-fallback107{display:block;position:fixed;z-index:1999;top:50%;left:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%);max-height:88vh}
-#appShareSheet106.dialog-fallback107{display:block;z-index:1999;max-height:85vh;left:0;right:0;bottom:0;top:auto;margin:0 auto}
-#appShareSheet106,#languageChoice103{max-height:88vh;max-height:88dvh}
+#languageChoice103{max-height:88vh;max-height:88dvh}
 #bootRetry107:not([hidden]){display:inline-block;text-decoration:none}
 #bootStatus107{line-height:1.75}
 @supports not (background:conic-gradient(red,blue)){
@@ -883,10 +856,6 @@ body[data-active-tab="t"] #ls .z-simple103 #bg>*{pointer-events:none}
 .dhikr-meaning a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .dhikr-meaning small{font-size:.8em}
 .dhikr-meaning.meaning-unavailable109{font-size:.82rem}
-/* Sharing: the receiver's lightweight entry point and the standalone file. */
-#appShareSheet106{max-height:calc(100vh - 16px);overflow-y:auto}
-#appShareSheet106 [data-share-app-action="file"]{border:1px solid var(--bd);border-radius:11px;background:var(--card);cursor:pointer}
-#appShareSheet106 [data-share-app-action="file"][hidden]{display:none}
 /* Compact source row; the amber mark is explained once in Settings. */
 .publisher111{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;box-sizing:border-box;width:100%;margin:5px 0 7px;padding:2px 0;color:var(--ink);font:500 13px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;text-align:start}
 .publisher111 a,.virtue-source112{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;overflow-wrap:anywhere}

@@ -89,25 +89,24 @@ async function main(){
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
     assert.equal(originalDays,1,'Day is counted only once');
     assert.ok(await evalJs("!document.getElementById('shareApp106').hidden"),'App sharing is accessible from Home');
-    await evalJs("(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharedApp106=data}});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedApp106=text}}});document.getElementById('shareApp106').click()})()");
-    assert.ok(await evalJs("(()=>{const d=document.getElementById('appShareSheet106'),url=appShareUrl106();return url==='https://ahmedalthawr0-prog.github.io/dhikr-and-nor/'&&d.open&&d.querySelector('input').value===url&&d.querySelector('a[href^=\\\"https://wa.me/\\\"]').href.includes(encodeURIComponent(url))&&d.querySelector('a[href^=\\\"https://t.me/\\\"]').href.includes(encodeURIComponent(url))})()"),'Share sheet uses only the official URL and creates valid messaging links');
-    await evalJs("document.querySelector('[data-share-app-action=copy]').click()");
-    await sleep(120);
-    assert.ok(await evalJs("window.copiedApp106===appShareUrl106()&&document.querySelector('.share-status106').textContent.includes('تم نسخ')"),'Copy app link succeeds and reports status');
-    await evalJs("Object.defineProperty(navigator,'share',{configurable:true,value:async()=>{throw new Error('Unavailable')}});document.querySelector('[data-share-app-action=native]').click()");
-    await sleep(120);
-    assert.ok(await evalJs("document.querySelector('.share-status106').textContent.includes('غير متاحة')&&!!document.querySelector('[data-share-app-action=copy]')"),'Failed device sharing leaves copy and messaging options available');
-    await evalJs("Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharedApp106=data}})");
-    await evalJs("document.querySelector('[data-share-app-action=native]').click()");
-    await sleep(160);
-    assert.ok(await evalJs("window.sharedApp106.url===appShareUrl106()&&!document.getElementById('appShareSheet106')&&DY.filter(d=>d===fd(new Date())).length===1"),'Native sharing sends the app URL and does not change progress');
-    await evalJs("Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});document.getElementById('shareApp106').click()");
-    for(let i=0;i<20;i++){if(await evalJs("!document.querySelector('[data-share-app-action=file]').hidden"))break;await sleep(100)}
-    assert.ok(await evalJs("!document.querySelector('[data-share-app-action=file]').hidden&&document.querySelector('a[download]').href===shareReaderUrl110()"),'Offline reader file is prepared and downloadable');
-    await evalJs("document.querySelector('[data-share-app-action=file]').click()");
-    await sleep(160);
-    assert.ok(await evalJs("(async()=>{const f=window.sharedApp106.files?.[0];return f?.name==='dhikr-nur-reading.html'&&(await f.text()).includes('id=\"morning\"')&&!(await f.text()).includes('adhkar-v1')})()"),'Share sends the independent offline reading file, not private progress');
-    await evalJs("delete navigator.share;delete navigator.clipboard;delete navigator.canShare");
+    assert.ok(await evalJs(`(async()=>{
+      const official='https://ahmedalthawr0-prog.github.io/dhikr-and-nor/';
+      const tap=()=>document.getElementById('shareApp106').click();
+      const wait=()=>new Promise(r=>setTimeout(r,60));
+      const mock=(name,value)=>Object.defineProperty(navigator,name,{configurable:true,value});
+      const sent=[],copied=[];
+      mock('clipboard',{writeText:async t=>copied.push(t)});
+      mock('share',async data=>sent.push(data));
+      tap();tap();await wait();
+      if(JSON.stringify(sent)!==JSON.stringify([{url:official}])||copied.length||document.querySelector('#appShareSheet106'))return false;
+      mock('share',async()=>{throw new DOMException('Cancel','AbortError')});
+      tap();await wait();if(copied.length)return false;
+      mock('share',async()=>{throw Error('Unavailable')});
+      tap();await wait();if(copied.length!==1||copied[0]!==official)return false;
+      mock('share',undefined);tap();await wait();
+      delete navigator.share;delete navigator.clipboard;
+      return copied.length===2&&copied[1]===official&&DY.filter(d=>d===fd(new Date())).length===1;
+    })()`),'Share only the official URL, ignore cancellation and copy automatically if unavailable');
     assert.ok(await evalJs("(()=>{history.replaceState({},'','#%ZZ');routeFromHash17();return tab==='h'&&location.hash==='#home'})()"),'Malformed direct links recover safely');
     await evalJs("document.querySelector('[data-t=\"m\"]').click()");
     await sleep(250);
@@ -418,10 +417,10 @@ async function main(){
     assert.ok(await evalJs("!document.getElementById('performanceSettings107')&&!document.querySelector('[data-performance107]')"),'No performance-mode setting remains');
     await evalJs("tab='t';setTasbih(0);render();window.beforeFull115=TZ.n;document.getElementById('bg').click()");
     assert.equal(await evalJs("TZ.n"),await evalJs("beforeFull115+1"),'Full mode tasbih still counts');
-    await evalJs("tab='h';render();HTMLDialogElement.prototype.showModal=undefined;document.getElementById('shareApp106').click()");
-    assert.ok(await evalJs(`(()=>{const d=document.getElementById('appShareSheet106'),url=appShareUrl106();return d.classList.contains('dialog-fallback107')&&d.hasAttribute('open')&&d.querySelector('.share-direct107').href===url&&new URL(d.querySelector('a[href^="https://wa.me/"]').href).searchParams.get('text')===url&&new URL(d.querySelector('a[href^="https://t.me/"]').href).searchParams.get('url')===url})()`),'Legacy webview sharing sends the exact clean URL only');
-    await evalJs("document.querySelector('[data-share-app-action=close]').click()");
-    assert.ok(await evalJs("!document.getElementById('appShareSheet106')&&!document.querySelector('.dialog-shade107')"),'Fallback share dialog and shade close fully');
+    await evalJs("tab='h';render();HTMLDialogElement.prototype.showModal=undefined;Object.defineProperty(navigator,'share',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async url=>{window.legacyCopy119=url}}});document.getElementById('shareApp106').click()");
+    await sleep(100);
+    assert.ok(await evalJs("window.legacyCopy119===appShareUrl106()&&!document.querySelector('#appShareSheet106,.dialog-shade107')"),'Automatic copy without share API or dialog support');
+    await evalJs("delete navigator.share;delete navigator.clipboard");
     await evalJs("Object.hasOwn=undefined;history.replaceState({},'','#evening');routeFromHash17()");
     assert.equal(await evalJs("tab"),'e','Deep links work without Object.hasOwn');
     const init=await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'deviceMemory',{configurable:true,value:2});HTMLDialogElement.prototype.showModal=undefined;Object.hasOwn=undefined;window.queueMicrotask=undefined;"});
@@ -436,7 +435,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.18-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.19-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

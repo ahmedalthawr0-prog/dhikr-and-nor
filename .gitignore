@@ -5,3 +5,17 @@ _site/
 .env
 .env.*
 !.env.example
+
+# Local hosting credentials, signing keys and device backups
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+local.properties
+dhikr-backup*.json

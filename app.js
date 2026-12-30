@@ -614,7 +614,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.18';
+const LOCAL_LOGIN_VERSION='1.0.19';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -1276,56 +1276,24 @@ function appShareUrl106(){
   url.hash='';url.search='';url.pathname=url.pathname.replace(/\/index\.html$/i,'/');
   if(!url.pathname.endsWith('/'))url.pathname+='/';return url.href;
 }
-function shareReaderUrl110(){return new URL("read.html",appShareUrl106()).href}
-function openAppShare106(){
-  if(document.getElementById('appShareSheet106'))return;
-  const url=appShareUrl106(), readerUrl=shareReaderUrl110();
-  const title=DhikrLocale.locale('ذكر ونور','Dhikr & Nur');
-  const message=DhikrLocale.locale('شارك الرابط الرسمي للتطبيق الكامل. عند تعذّر فتح التطبيق فقط، يمكنك استخدام نسخة القراءة الاحتياطية.','Share the official link to the full app. Use the backup reader only if the app cannot open.','Deel de officiële link naar de volledige app. Gebruik de reserveleesversie alleen als de app niet opent.');
-  const L=DhikrLocale.locale;
-  const dialog=document.createElement('dialog');dialog.id='appShareSheet106';
-  dialog.setAttribute('aria-labelledby','appShareTitle106');dialog.setAttribute('data-no-translate','');
-  dialog.innerHTML='<div class="share-handle106" aria-hidden="true"></div>'+
-    '<div class="share-head106"><img src="icons/icon-192.png" width="64" height="64" alt=""><div><h2 id="appShareTitle106">'+L('مشاركة التطبيق','Share the app')+'</h2><strong>'+title+'</strong></div><button type="button" class="share-close106" data-share-app-action="close" aria-label="'+L('إغلاق','Close')+'">×</button></div>'+
-    '<p class="share-description106">'+message+'</p>'+
-    '<div class="share-link106"><input id="shareAppLink106" type="url" readonly dir="ltr" aria-label="'+L('رابط التطبيق','App link')+'" value="'+escapeUserText(url)+'"><button type="button" data-share-app-action="copy" class="ch">'+L('نسخ الرابط','Copy link')+'</button></div>'+
-    '<div class="share-options106">'+
-    (typeof navigator.share==='function'?'<button type="button" class="share-native106" data-share-app-action="native"><span aria-hidden="true">↗</span>'+L('مشاركة عبر تطبيقات الهاتف','Share via your apps')+'</button>':'')+
-    '<a class="share-social106" href="https://wa.me/?text='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 wa106" aria-hidden="true">W</span>WhatsApp</a>'+
-    '<a class="share-social106" href="https://t.me/share/url?url='+encodeURIComponent(url)+'" target="_blank" rel="noopener noreferrer"><span class="share-social-icon106 tg106" aria-hidden="true">➤</span>Telegram</a><a class="share-direct107" href="'+escapeUserText(url)+'" target="_blank" rel="noopener noreferrer">'+L('فتح الرابط','Open link')+'</a><a class="share-direct107 share-reader108" href="'+escapeUserText(readerUrl)+'" target="_blank" rel="noopener noreferrer">'+L('نسخة القراءة الاحتياطية','Backup reader')+ '</a><a class="share-direct107" href="'+escapeUserText(readerUrl)+'" download="dhikr-nur-reading.html">'+L('تنزيل ملف الأذكار للقراءة دون إنترنت','Download offline reading file')+'</a>'+
-    '<button type="button" class="share-direct107" data-share-app-action="file" hidden>'+L('إرسال ملف الأذكار دون إنترنت','Send offline reading file')+'</button></div>'+
-    '<p class="share-status106" role="status" aria-live="polite"></p>';
-  let offlineFile=null;
-  const fileButton=dialog.querySelector('[data-share-app-action="file"]');
-  if(fileButton&&typeof File==='function'&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'){
-    fetch(new URL('read.html',location.href),{credentials:'same-origin'}).then(response=>{if(!response.ok)throw Error('Reader unavailable');return response.blob()}).then(blob=>{
-      if(dialog.isConnected&&blob.size>0&&blob.size<250000){
-        const f=new File([blob],'dhikr-nur-reading.html',{type:'text/html'});
-        if(navigator.canShare({files:[f]})){offlineFile=f;fileButton.hidden=false}
-      }
-    }).catch(()=>{});
-  }
-  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
-  dialog.addEventListener('click',async event=>{
-    const action=event.target.closest('[data-share-app-action]')?.dataset.shareAppAction;
-    if(action==='close'){closeDialog107(dialog);return}
-    if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientY<rect.top||event.clientY>rect.bottom||event.clientX<rect.left||event.clientX>rect.right)closeDialog107(dialog);return}
-    if(!action)return;
-    const status=dialog.querySelector('.share-status106');
-    if(action==='file'&&offlineFile){
-      try{await navigator.share({title,files:[offlineFile]});closeDialog107(dialog)}
-      catch(error){if(error?.name!=='AbortError')status.textContent=L('أرسل الملف من خيار التنزيل.','Send the file using the download option.')}
-    }else if(action==='native'){
-      try{await navigator.share({title,url});closeDialog107(dialog)}
-      catch(error){if(error?.name!=='AbortError')status.textContent=L('المشاركة المباشرة غير متاحة؛ اختر تطبيقًا أو انسخ الرابط.','Direct sharing is unavailable; choose an app or copy the link.')}
-    }else if(action==='copy'){
-      const copied=await copyLink107(url,dialog.querySelector('input'));
-      status.textContent=copied?L('تم نسخ رابط التطبيق','App link copied'):L('حدّد الرابط وانسخه يدويًا.','Select the link and copy it manually.');
+let sharingApp119=false;
+async function shareApp119(){
+  if(sharingApp119)return;
+  sharingApp119=true;
+  try{
+    const url=appShareUrl106();
+    if(typeof navigator.share==='function'){
+      try{await navigator.share({url});return}
+      catch(error){if(error?.name==='AbortError')return}
     }
-  });
-  openDialog107(dialog);
+    if(await copyLink107(url)){
+      toast(DhikrLocale.locale('تم نسخ رابط التطبيق','App link copied','App-link gekopieerd'));
+    }else{
+      window.prompt(DhikrLocale.locale('انسخ رابط التطبيق','Copy the app link','Kopieer de app-link'),url);
+    }
+  }finally{sharingApp119=false}
 }
-document.addEventListener('click',event=>{if(event.target.closest('#shareApp106'))openAppShare106()});
+document.addEventListener('click',event=>{if(event.target.closest('#shareApp106'))shareApp119()});
 const renderBeforeAccessibility17=render;
 render=function(){renderBeforeAccessibility17();enhanceScreen17()};
 if(location.hash&&location.hash!=='#home')routeFromHash17();
