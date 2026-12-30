@@ -81,6 +81,7 @@ function publisherMarkup111(text,ref=''){
   }else if(r?.kind==='bookpdf'){
     const b=md.arabicBooks[r.book];links=link(b.page,b.name+' · Source: IslamHouse.com')+' '+link(b.download+'#page='+r.pages[0],'PDF '+r.pages.join('–'));
   }
+  if(r?.proof)links+=' '+link('https://hadeethenc.com/ar/browse/hadith/'+r.proof,'Source: HadeethEnc.com · '+r.proof);
   const scoped=r?.quoteScope==='excerpt'?DhikrLocale.locale('مقتطف من دعاء أطول','Excerpt from a longer supplication','Fragment van een langere smeekbede'):r?.relation==='footnote'?DhikrLocale.locale('صيغة المساء وفق الحاشية','Evening wording per footnote','Avondtekst volgens voetnoot'):r?.relation==='selection'?DhikrLocale.locale('لفظ مختار من الرواية','Selected wording from narration','Gekozen formulering uit de overlevering'):r?.relation==='dialogue'?DhikrLocale.locale('قولان متتابعان في المصدر','Two successive phrases in the source','Twee opeenvolgende uitspraken in de bron'):'';
   const direct=r?.sourceAligned?'':[...new Set(ref.split(' ').filter(Boolean))].map(sourceLink175).join(' ');
   if(!links&&!direct)return '';
@@ -350,7 +351,7 @@ function searchCategories106(query){
   const q=nz(query).trim().replace(/\s+/g,' ');if(!q)return [];
   const matches=(...parts)=>nz(parts.filter(Boolean).join(' ')).replace(/\s+/g,' ').includes(q);
   const titleMatches=title=>matches(title,DhikrLocale.english(title),DhikrLocale.dutch(title));
-  const cardMatches=(item,period)=>{const word=(period&&item[period])||item.t||'';return matches(item.f,DhikrLocale.english(item.f||''),DhikrLocale.dutch(item.f||''),word,DhikrMeanings.search(word))};
+  const cardMatches=(item,period)=>{const word=(period&&item[period])||item.t||'';return matches(item.f,DhikrLocale.english(item.f||''),DhikrLocale.dutch(item.f||''),word,DhikrMeanings.published(word),DhikrMeanings.search(word))};
   const results=[];
   for(const [key,title] of [['m','أذكار الصباح'],['e','أذكار المساء']]){
     const items=C.filter(x=>!x.only||x.only===key);
@@ -418,7 +419,8 @@ function modal(h){let m=$('md');if(!m){document.body.insertAdjacentHTML('beforee
 const mclose=()=>{const m=$('md');if(m)m.style.display='none'};
 let LC=null,LT='';
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-async function shareCard(k){const item=byKey(k);if(!item)return;const x={...item,t:DhikrMeanings.published(item.t)};modal(`<div class='mp'><p class='nt'>جارٍ إنشاء البطاقة…</p></div>`);try{await document.fonts.load('700 40px Amiri')}catch(e){}
+function publishedItem117(item){return item.f==='ذكري'?item.t:DhikrMeanings.published(item.t)}
+async function shareCard(k){const item=byKey(k);if(!item)return;const x={...item,t:publishedItem117(item)};modal(`<div class='mp'><p class='nt'>جارٍ إنشاء البطاقة…</p></div>`);try{await document.fonts.load('700 40px Amiri')}catch(e){}
 const W0=1080,H0=1350,cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const g=cv.getContext('2d'),night=document.documentElement.classList.contains('nt'),u=(getComputedStyle(document.documentElement).getPropertyValue('--himg').match(/url\(["']?([^"')]+)["']?\)/)||[])[1];
 let im=null;if(u)im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 const bg=()=>{if(im){const z=Math.max(W0/im.width,H0/im.height),w=im.width*z,h=im.height*z;g.drawImage(im,(W0-w)*.6,0,w,h)}else{g.fillStyle=night?'#0e1530':'#e8923a';g.fillRect(0,0,W0,H0)}};
@@ -430,8 +432,8 @@ g.fillStyle='#fff';const y0=py+120+(ph-190-ln.length*fs*1.9)/2;ln.forEach((l,i)=
 g.font='700 46px Amiri,serif';g.fillStyle='#fff';g.fillText('ذكر ونور',W0/2,1230);LC=cv;LT=x.t;
 modal(`<div class='mp'><img src='${cv.toDataURL('image/jpeg',.92)}' style='width:100%;border-radius:16px'><div class='chs' style='margin-top:12px;justify-content:center'><button class='ch on' data-act='shr'>مشاركة</button><button class='ch' data-act='cls'>إغلاق</button></div><p class='nt'>أو اضغط مطولًا على الصورة لحفظها</p></div>`)}
 let MEM=new Set(),MS={};try{MEM=new Set(JSON.parse(DhikrStore.getItem('adhkar-mem')||'[]'))}catch(e){}
-const memHid=(x,L)=>{const ws=x.t.split(' ');return ws.map((_,i)=>[(i*7919+13)%97+i/1000,i]).sort((a,b)=>a[0]-b[0]).slice(0,Math.round(ws.length*[0,.3,.6,.85,1][L])).map(a=>a[1])};
-function memOpen(k,L,rv){const x=byKey(k);if(!x)return;MS={k,L,rv};const ws=x.t.split(' '),hd=new Set(memHid(x,L).filter(i=>!rv.includes(i)));
+const memHid=(x,L)=>{const ws=publishedItem117(x).split(' ');return ws.map((_,i)=>[(i*7919+13)%97+i/1000,i]).sort((a,b)=>a[0]-b[0]).slice(0,Math.round(ws.length*[0,.3,.6,.85,1][L])).map(a=>a[1])};
+function memOpen(k,L,rv){const x=byKey(k);if(!x)return;MS={k,L,rv};const ws=publishedItem117(x).split(' '),hd=new Set(memHid(x,L).filter(i=>!rv.includes(i)));
 modal(`<div class='mp'><div class='f'>وضع الحفظ — المستوى ${ar(L+1)} من ٥ ${MEM.has(k)?'· محفوظ':''}</div><p class='t' style='line-height:2.3'>${ws.map((w,i)=>hd.has(i)?`<u class='hw' data-act='rv:${i}'>${'ـ'.repeat(Math.min(w.length,7))}</u>`:w).join(' ')}</p><div class='chs' style='justify-content:center'><button class='ch' data-act='hint'>تلميح</button><button class='ch' data-act='all'>أظهر الكل</button>${L<4?`<button class='ch on' data-act='nx'>مستوى أصعب</button>`:`<button class='ch on' data-act='done'>أتقنتُ الحفظ</button>`}<button class='ch' data-act='cls'>إغلاق</button></div><p class='nt'>اقرأ بصوت مسموع، واضغط على الكلمة المخفية لتظهر.</p></div>`)}
 let W=[],WE=false,WA=false,WL=[];try{W=JSON.parse(DhikrStore.getItem('adhkar-wird')||'[]')}catch(e){}const sw=()=>{try{DhikrStore.setItem('adhkar-wird',JSON.stringify(W))}catch(e){}};
 const LIB=()=>{const m=new Map();[...C.map(x=>({f:x.f,t:x.t||x.m,en:typeof x.en==='object'?x.en.m:x.en,n:x.n,nb:x.nb})),...G.flatMap(g=>g.i)].forEach(x=>{if(x.t&&!m.has(x.t))m.set(x.t,{f:x.f,t:x.t,en:x.en,n:x.n,nb:x.nb})});return[...m.values()]};
@@ -441,7 +443,7 @@ if(WA)h+=`<div class='g' style='padding:12px;margin-top:10px'><input id='wq' typ
 if(!W.length)h+=`<p class='nt'>وردك فارغ. اضغط «إضافة ذكر» لتبني ورد يومك.</p>`;
 W.forEach((w,i)=>{const c=Math.min(st.c['w'+i]||0,w.n),dn=c>=w.n;if(dn)d++;
 if(WE)h+=`<div class='g' style='margin:10px 0;padding:10px 14px'><div data-no-translate>${escapeUserText((w.f||w.t).slice(0,70))}</div><div class='chs' style='margin-top:8px;align-items:center'><button class='ch' data-act='wn:${i}:-1' aria-label='تقليل عدد تكرارات الذكر'>−</button><b>${ar(w.n)}</b><button class='ch' data-act='wn:${i}:1' aria-label='زيادة عدد تكرارات الذكر'>+</button><button class='ch' data-act='wu:${i}' aria-label='نقل الذكر إلى الأعلى'>▲</button><button class='ch' data-act='wd:${i}' aria-label='نقل الذكر إلى الأسفل'>▼</button><button class='ch' data-act='wx:${i}' aria-label='حذف الذكر من وردي'>حذف</button></div></div>`;
-else h+=`<div class='c ${dn?'done':''}' data-k='w${i}' data-n='${w.n}'><div class='f' data-no-translate>${escapeUserText(w.f||'')}</div><p class='t'>${escapeUserText(w.t)}</p>${meaningMarkup(w.t,savedRef112(w))}<div class='r'><span class='s'><button class='ic' data-sh='w${i}'>مشاركة</button><button class='ic' data-cp='w${i}'>نسخ</button></span><span class='b'>${dn?'✓ ':''}${ar(c)}/${ar(w.n)}</span></div><div class='bar'><i style='width:${c/w.n*100}%'></i></div></div>`});
+else h+=`<div class='c ${dn?'done':''}' data-k='w${i}' data-n='${w.n}'><div class='f' data-no-translate>${escapeUserText(w.f||'')}</div><p class='t'>${escapeUserText(publishedItem117(w))}</p>${meaningMarkup(w.t,savedRef112(w))}<div class='r'><span class='s'><button class='ic' data-sh='w${i}'>مشاركة</button><button class='ic' data-cp='w${i}'>نسخ</button></span><span class='b'>${dn?'✓ ':''}${ar(c)}/${ar(w.n)}</span></div><div class='bar'><i style='width:${c/w.n*100}%'></i></div></div>`});
 $('ls').innerHTML=h;$('pt').textContent=W.length?ar(d)+' من '+ar(W.length):'';$('pb').style.width=W.length?d/W.length*100+'%':'0';if(WA)wres()}
 document.addEventListener('click',e=>{const t=e.target;if(t.id==='md'){mclose();return}const b=t.closest('[data-act],[data-sh],[data-cp],[data-go]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
 if(b.dataset.sh){shareCard(b.dataset.sh);return}if(b.dataset.cp){cpy(b.dataset.cp);return}if(b.dataset.go){clearQuery175();tab=b.dataset.go;if(tab==='o')OC=null;pushAppRoute17();render();scrollTo(0,0);return}
@@ -483,7 +485,7 @@ N1('دوام النعمة','اللَّهُمَّ إِنِّي أَعُوذُ ب�
 N1('سورة آل عمران','حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ ﴿١٧٣﴾','Allah is sufficient for us, and He is the best Disposer of affairs. (Quran 3:173)','قالها إبراهيم ﷺ حين أُلقي في النار، وقالها النبي ﷺ حين قيل له إن الناس قد جمعوا لكم.'),
 {...G[8].i[1],n:1},{...G[9].i[1],n:1},{...G[9].i[2],n:1},{...G[9].i[3],n:1});
 const L2=C.filter(x=>x.n===100);L2.forEach(x=>C.splice(C.indexOf(x),1));C.push(...L2)}
-function cpy(k){const x=byKey(k);if(!x)return;const t=DhikrMeanings.published(x.t)+'\n— ذكر ونور',ok=()=>toast('تم نسخ الذكر'),fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
+function cpy(k){const x=byKey(k);if(!x)return;const t=publishedItem117(x)+'\n— ذكر ونور',ok=()=>toast('تم نسخ الذكر'),fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
 document.querySelector('.pg').insertAdjacentHTML('beforeend',`<button id='rst' class='rsb'>إعادة العدّ</button>`);
 let resetTimer175=null,resetSection175='';
 function cancelReset175(){
@@ -611,7 +613,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.16';
+const LOCAL_LOGIN_VERSION='1.0.17';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -1412,6 +1414,7 @@ function decoratePortableData17(){
   }
 })();
 
+G.push({"g":"أدعية وأذكار لمناسبات مختلفة","i":[{"f":"التسبيح في الركوع والسجود","n":1,"t":"سُبْحَانَ ذِي الْجَبَرُوتِ، وَالْمَلَكُوتِ، وَالْكِبْرِيَاءِ، وَالْعَظَمَةِ"},{"f":"الدعاء في السجود","n":1,"t":"اللَّهُمَّ لَكَ سَجَدْتُ وَبِكَ آمَنْتُ، وَلَكَ أَسْلَمْتُ، سَجَدَ وَجْهِيَ لِلَّذِي خَلَقَهُ، وَصَوَّرَهُ، وَشَقَّ سَمْعَهُ وَبَصَرَهُ، تَبَارَكَ اللَّهُ أَحْسنُ الْخَالِقينَ"},{"f":"سؤال المغفرة في السجود","n":1,"t":"اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ: دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلاَنِيَّتَهُ وَسِرَّهُ"},{"f":"بين التشهد والتسليم","n":1,"t":"اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ، وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ، وَمَا أَعْلَنْتُ، وَمَا أَسْرَفْتُ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي. أَنْتَ الْمُقَدِّمُ، وَأَنْتَ الْمُؤَخِّرُ لاَ إِلَهَ إِلاَّ أَنْتَ"},{"f":"الدعاء بالتوحيد","n":1,"t":"اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ لاَ إِلَهَ إِلاَّ أَنْتَ الْأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُواً أَحَدٌ"},{"f":"التهليل بعد السلام","n":1,"t":"لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ، وَلاَ نَعْبُدُ إِلاَّ إِيَّاهُ, لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلاَّ اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الكَافِرُونَ"},{"f":"في آخر الوتر","n":1,"t":"اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ، وَأَعُــــوذُ بِكَ مِنْكَ، لاَ أُحْصِي ثَنَاءً عَلَيْكَ، أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ"},{"f":"الحمد عند النوم","n":1,"t":"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لاَ كَافِيَ لَهُ وَلاَ مُؤْوِيَ"},{"f":"طلب الكفاية من الأذى","n":1,"t":"اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ"},{"f":"عند وقوع ما يكره المرء","n":1,"t":"قَدَرُ اللَّهُ وَمَا شَاءَ فَعَلَ"},{"f":"سؤال الرفيق الأعلى","n":1,"t":"اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَأَلْحِقْنِي بِالرَّفِيقِ الْأَعْلَى"},{"f":"عند وضع الميت في القبر","n":1,"t":"بِسْمِ اللَّهِ وَعَلَى سُنَّةِ رَسُولِ اللَّهِ"},{"f":"طلب الغيث النافع","n":1,"t":"اللَّهُمَّ اسْقِنَا غَيْثاً مُغِيثاً مَرِيئاً مَرِيعاً، نَافِعاً غَيْرَ ضَارٍّ، عَاجِلاً غَيْرَ آجِلٍ"},{"f":"الاستسقاء","n":1,"t":"اللَّهُمَّ أَغِثْنَا، اللَّهُمَّ أَغِثْنَا، اللَّهُمَّ أَغِثْنَا"},{"f":"الدعاء لأهل الطعام","n":1,"t":"اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُم، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ"},{"f":"قبل الجماع","n":1,"t":"بِسْمِ اللَّهِ، اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ، وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا"},{"f":"لمن قال إني أحبك في الله","n":1,"t":"أَحَبَّكَ الَّذِي أَحْبَبْتَنِي لَهُ"},{"f":"التلبية في النسك","n":1,"t":"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ"}]});
 /* Migration 1.7.2: previous versions counted app visits, not completed adhkar.
    Retain the old dates as private backup, then rebuild from explicit completion flags. */
 function migrateCompletionDays171(){

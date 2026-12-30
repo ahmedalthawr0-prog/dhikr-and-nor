@@ -46,7 +46,7 @@ Splash (logo only, always shown, no options) · Home (streak ring, week strip, t
 - Commit messages: short imperative sentence (English or Arabic).
 
 ## Version
-Current public release: 1.0.16 (count virtue taps and check source spellings). Asset/cache revision: 1.0.16-official.
+Current public release: 1.0.17 (count virtue taps and check source spellings). Asset/cache revision: 1.0.17-official.
 - Morning/evening list: at most 30 famous adhkar per tab (current rendered cards: 28 morning, 26 evening). Do not exceed 30.
 - Official site: see `docs/OFFICIAL-SITE-AR.md`. Never add trackers/ads; if any data collection is added, update `privacy.html` first. Add new pages to `sitemap.xml`.
 

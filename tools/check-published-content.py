@@ -100,6 +100,9 @@ with tempfile.TemporaryDirectory() as tmp:
    for field,col in [('text','hadith_text'),('grade','grade'),('ref','takhrij'),('link','link')]:check(r[field]==a[col],'Arabic evidence hadith '+r['id']+' '+field)
    source=r['text']
   elif kind=='hisn':
+   if r.get('proof'):
+    proof=ar[r['proof']]
+    check(proof['grade']=='صحيح' and norm(display) in norm(proof['hadith_text']) and proof['link']=='https://hadeethenc.com/ar/browse/hadith/'+r['proof'],'Hadith evidence '+r['proof'])
    check(r['text']==[texts[j] for j in r['paragraphs']],'Hisn source paragraph changed')
    for j,entry in zip(r['paragraphs'],r['entries']):check(re.match(r'^'+str(entry)+r'\s*[-–]',texts[j]),'Hisn entry number changed')
    for id,t in r['notes']:check(t==footnotes[id],'Hisn footnote changed')

@@ -82,8 +82,8 @@ async function main(){
     assert.ok(await evalJs("!S.showVirtues&&S.showSources&&document.documentElement.dataset.perf==='full'"),'Virtues opt-in, sources and full appearance on by default');
     const matches108=await evalJs(`(async()=>{const doc=new DOMParser().parseFromString(await (await fetch('read.html')).text(),'text/html');for(const [period,anchor] of [['m','morning'],['e','evening']]){tab=period;render();const live=[...document.querySelectorAll('#ls .c[data-k]')],stored=[...doc.querySelectorAll('#'+anchor+' article')];if(live.length!==stored.length)return false;for(let i=0;i<live.length;i++){const c=live[i],a=stored[i];if(c.querySelector('.t').textContent!==a.querySelector('.recitation').textContent||c.dataset.n!==a.dataset.count||(c.querySelector('.f').textContent||'')!==(a.querySelector('h3')?.textContent||'')||(c.querySelector('.dhikr-source-note')?.textContent||'')!==(a.querySelector('.note')?.textContent||'')||(c.querySelector('.virtue174')?.innerHTML||'')!==(a.querySelector('.info')?.innerHTML||'')||!c.querySelector('.publisher111 a')||c.querySelector('.publisher111 a').href!==a.querySelector('.publisher111 a')?.href||c.querySelector('.publisher111').dataset.relation!==a.querySelector('.publisher111').dataset.relation)return false;}}tab='h';render();return true})()`);
     assert.ok(matches108,'All fallback texts, counts, notes and sources match the existing app exactly');
-    const categories110=await evalJs(`(async()=>{const doc=new DOMParser().parseFromString(await (await fetch('read.html')).text(),'text/html');if(doc.querySelectorAll('article').length!==196)return false;tab='o';for(let i=0;i<G.length;i++){OC=i;render();const live=[...document.querySelectorAll('#ls .c[data-k]')],stored=[...doc.getElementById('adhkar/'+i).querySelectorAll('article')];if(live.length!==stored.length)return false;for(let j=0;j<live.length;j++){const c=live[j],a=stored[j];if(c.querySelector('.t').textContent!==a.querySelector('.recitation').textContent||c.dataset.n!==a.dataset.count||c.querySelector('.f').textContent!==a.querySelector('h3').textContent||(c.querySelector('.dhikr-source-note')?.textContent||'')!==(a.querySelector('.note')?.textContent||'')||(c.querySelector('.virtue174')?.innerHTML||'')!==(a.querySelector('.info')?.innerHTML||'')||!c.querySelector('.publisher111 a')||c.querySelector('.publisher111 a').href!==a.querySelector('.publisher111 a')?.href||c.querySelector('.publisher111').dataset.relation!==a.querySelector('.publisher111').dataset.relation)return false}}tab='h';OC=null;render();return true})()`);
-    assert.ok(categories110,'All 23 lightweight categories and 142 cards match current texts/counts/references exactly');
+    const categories110=await evalJs(`(async()=>{const doc=new DOMParser().parseFromString(await (await fetch('read.html')).text(),'text/html');if(doc.querySelectorAll('article').length!==214)return false;tab='o';for(let i=0;i<G.length;i++){OC=i;render();const live=[...document.querySelectorAll('#ls .c[data-k]')],stored=[...doc.getElementById('adhkar/'+i).querySelectorAll('article')];if(live.length!==stored.length)return false;for(let j=0;j<live.length;j++){const c=live[j],a=stored[j];if(c.querySelector('.t').textContent!==a.querySelector('.recitation').textContent||c.dataset.n!==a.dataset.count||c.querySelector('.f').textContent!==a.querySelector('h3').textContent||(c.querySelector('.dhikr-source-note')?.textContent||'')!==(a.querySelector('.note')?.textContent||'')||(c.querySelector('.virtue174')?.innerHTML||'')!==(a.querySelector('.info')?.innerHTML||'')||!c.querySelector('.publisher111 a')||c.querySelector('.publisher111 a').href!==a.querySelector('.publisher111 a')?.href||c.querySelector('.publisher111').dataset.relation!==a.querySelector('.publisher111').dataset.relation)return false}}tab='h';OC=null;render();return true})()`);
+    assert.ok(categories110,'All 24 lightweight categories and 160 cards match current texts/counts/references exactly');
     assert.ok(await evalJs(`(()=>{tab='m';render();const e=document.querySelector('.publisher111 a');if(!e||document.querySelector('.publisher111 details,.publisher111 small'))return false;const before=JSON.stringify(st.c);e.addEventListener('click',ev=>ev.preventDefault(),{once:true});e.click();const ok=JSON.stringify(st.c)===before;tab='h';render();return ok})()`),'Compact source links do not count as a dhikr tap');
 
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
@@ -205,15 +205,19 @@ async function main(){
     assert.ok(await evalJs("!document.querySelector('#virtueSources174') && !!document.querySelector('#virtueHelp176')"));
     assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.querySelector('.published-virtue112')?.textContent===DhikrMeanings.virtue('sayyid').text&&el.querySelector('.virtue-source112')?.href===DhikrMeanings.virtue('sayyid').link)})()"));
     assert.ok(await evalJs(`(()=>{
-      const card=[...document.querySelectorAll('.c[data-k]')].find(c=>+c.dataset.n>=3&&c.querySelector('.published-virtue112')&&!(st.c[c.dataset.k]||0));
-      if(!card)return false;
-      const k=card.dataset.k,link=card.querySelector('.virtue-source112');
+      const select=()=>[...document.querySelectorAll('.c[data-k]')].find(c=>+c.dataset.n===3&&c.querySelector('.published-virtue112'));
+      const k=select().dataset.k;
+      delete st.c[k];save();render();
+      const card=select(),link=card.querySelector('.virtue-source112');
       link.addEventListener('click',event=>event.preventDefault(),{once:true});link.click();
       if(st.c[k])return false;
       card.querySelector('.virtue174 strong').click();
       if(st.c[k]!==1)return false;
       card.querySelector('.published-virtue112').click();
-      return st.c[k]===2;
+      if(st.c[k]!==2)return false;
+      card.querySelector('.virtue174').click();
+      card.querySelector('.published-virtue112').click();
+      return st.c[k]===3&&card.classList.contains('done');
     })()`),'Virtue heading and text each count once while credit links do not count');
     assert.ok(await evalJs(`(()=>{
       const cards=[...document.querySelectorAll('.c[data-k]')];
@@ -329,20 +333,20 @@ async function main(){
         if(cards.length!==G[i].i.length||!cards.every(c=>c.querySelector('.publisher111 .publisher-link111')&&!c.textContent.includes('�')))return false;
         total+=cards.length;
       }
-      return total===59;
-    })()`),'Contrast, 59 sourced additions and count notes');
+      return total===77;
+    })()`),'Contrast, 77 sourced additions and count notes');
     const audit=await evalJs(`(()=>{
       const fixes=[['الاستعاذة من شرّ الأعمال','https://sunnah.com/muslim:2716a'],['التوكّل والاستعاذة من الضلال','https://sunnah.com/muslim:2717'],['دعاء أيوب','https://quran.com/21/83']];
       return {sections:G.length, cards:G.reduce((sum,g)=>sum+g.i.length,0), ok:fixes.every(([title,url])=>{
         const gi=G.findIndex(g=>g.i.some(x=>x.f===title));if(gi<0)return false;tab='o';OC=gi;render();
         const card=[...document.querySelectorAll('#ls .c')].find(c=>c.querySelector('.f').textContent===title);
-        const link=card?.querySelector('a.source175');const label=link?.textContent.trim();return link?.href===url&&(title!=='الاستعاذة من شرّ الأعمال'||label==='مسلم 2716 ↗')&&(title!=='التوكّل والاستعاذة من الضلال'||label==='مسلم 2717 ↗')&&(title!=='دعاء أيوب'||(!card.querySelector('.t').textContent.includes('وَأَيُّوبَ')&&card.querySelector('.t').textContent.startsWith('أَنِّى')));
+        const link=card?.querySelector('a.source175');const label=link?.textContent.trim();return link?.href===url&&(title!=='الاستعاذة من شرّ الأعمال'||label==='مسلم 2716 ↗')&&(title!=='التوكّل والاستعاذة من الضلال'||label==='مسلم 2717 ↗')&&(title!=='دعاء أيوب'||(!card.querySelector('.t').textContent.includes('وَأَيُّوبَ')&&card.querySelector('.t').textContent.startsWith('أَنِّي')));
       })};
     })()`);
     console.log('AUDITED COLLECTION',JSON.stringify(audit));
     assert.ok(audit.ok,'Two corrected hadith references and direct supplication of Ayyub');
-    assert.equal(audit.sections,23,'Category count preserved');
-    assert.equal(audit.cards,142,'Card count preserved');
+    assert.equal(audit.sections,24,'Category count preserved');
+    assert.equal(audit.cards,160,'Card count preserved');
     const fullSourceCheck=await evalJs(`(()=>{
       const missing=[],invalid=[];
       for(let g=0;g<G.length;g++){
@@ -364,7 +368,7 @@ async function main(){
       return {total:all.length, en:all.filter(t=>DhikrMeanings.record(t,'en')).length,nl:all.filter(t=>DhikrMeanings.record(t,'nl')).length,unique:DhikrMeanings.size};
     })()`);
     console.log('ENGLISH MEANINGS COVERAGE',JSON.stringify({total:coverage.total,unique:coverage.unique,en:coverage.en,nl:coverage.nl}));
-    assert.equal(coverage.total,210,'All 196 cards and 14 tasbih choices covered');
+    assert.equal(coverage.total,228,'All 214 cards and 14 tasbih choices covered');
     assert.ok(coverage.en>=195&&coverage.nl>=190,'Published source record coverage; unverified cards remain untranslated');
     assert.equal(await evalJs("(()=>{tab='m';render();return !!document.querySelector('.dhikr-meaning')})()"),false,'Automatic mode avoids crowding Arabic cards');
     const arText=await evalJs("(()=>{tab='m';render();return document.querySelector('#ls .c .t').textContent})()");
@@ -431,7 +435,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.16-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.17-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }
