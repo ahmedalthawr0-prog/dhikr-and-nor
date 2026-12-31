@@ -1,6 +1,6 @@
-/* ذكر ونور — PWA 1.0.21: fast cached startup, scoped offline fallback, no data deletion. */
-const VERSION='1.0.21-official';
-const CACHE='dhikr-wa-nur-v1.0.21-official';
+/* ذكر ونور — PWA 1.0.22: fast cached startup, scoped offline fallback, no data deletion. */
+const VERSION='1.0.22-official';
+const CACHE='dhikr-wa-nur-v1.0.22-official';
 const CORE=['./','index.html','style.css','app.js','language.js','meanings.js','profile-store.js','splash.js','pwa.js','manifest.webmanifest','privacy.html','terms.html','read.html','assets/logo.jpg','assets/home-banner.svg','assets/launch-dawn-hq.webp','assets/launch-ready-hq.webp','assets/favicon.jpg','assets/interface-valley.jpg','assets/evening-desert.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/maskable-512.png'];
 const REQUIRED=['index.html','style.css','app.js','language.js','meanings.js','profile-store.js','splash.js','pwa.js'];
 const SCOPE=new URL(self.registration.scope);
@@ -25,7 +25,9 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const keys=await caches.keys();
-    await Promise.all(keys.filter(k=>k.startsWith('dhikr-wa-nur-')&&k!==CACHE).map(k=>caches.delete(k)));
+    // Retain the previous release during a switch so an existing page can still load its exact asset version.
+    const previous=keys.filter(k=>k.startsWith('dhikr-wa-nur-v')&&k!==CACHE).slice(-1);
+    await Promise.all(keys.filter(k=>k.startsWith('dhikr-wa-nur-')&&k!==CACHE&&!previous.includes(k)).map(k=>caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -41,6 +43,11 @@ self.addEventListener('fetch',event=>{
     let cache;try{cache=await caches.open(CACHE)}catch(_){return fetch(request)}
     const cacheKey=request.mode==='navigate'&&isHome?asURL('index.html'):(known&&(versioned||!url.search||image)?clean.href:request);
     const cached=await cache.match(cacheKey).catch(()=>null);
+    const requestedVersion=url.searchParams.get('v');
+    if(known&&requestedVersion&&requestedVersion!==VERSION&&/^\d+\.\d+\.\d+-official$/.test(requestedVersion)){
+      const previous='dhikr-wa-nur-v'+requestedVersion;
+      if(await caches.has(previous)){const match=await (await caches.open(previous)).match(clean.href);if(match)return match;}
+    }
     // Versioned runtime files and images need no network round trip after install.
     if(cached&&request.mode!=='navigate'&&known&&(versioned||!url.search||image))return cached;
     // Keep an already-installed copy usable on slow connections or temporary 5xx errors.
@@ -48,7 +55,14 @@ self.addEventListener('fetch',event=>{
     const timeout=controller?setTimeout(()=>controller.abort(),3000):null;
     try{
       const response=await fetch(request,{cache:request.mode==='navigate'?'no-cache':'default',...(controller?{signal:controller.signal}:{})});
-      if(response.ok){const copy=response.clone();event.waitUntil(cache.put(cacheKey,copy).catch(()=>{}));return response}
+      if(response.ok){
+        const copy=response.clone();
+        // Never replace an installed release's offline HTML with another release's shell.
+        if(request.mode==='navigate'&&isHome){
+          event.waitUntil((async()=>{if((await copy.clone().text()).includes('app.js?v='+VERSION))await cache.put(cacheKey,copy)})().catch(()=>{}));
+        }else event.waitUntil(cache.put(cacheKey,copy).catch(()=>{}));
+        return response;
+      }
       if(cached&&response.status>=500)return cached;
       return response;
     }catch(_){if(cached)return cached;return Response.error()}
