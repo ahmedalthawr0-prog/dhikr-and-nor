@@ -90,7 +90,7 @@ async function main(){
     assert.equal(originalDays,1,'Day is counted only once');
     assert.ok(await evalJs("!document.getElementById('shareApp106').hidden"),'App sharing is accessible from Home');
     assert.ok(await evalJs(`(async()=>{
-      const official='https://ahmedalthawr0-prog.github.io/dhikr-and-nor/';
+      const official=${JSON.stringify(process.env.DHIKR_TEST_PUBLIC_URL || 'https://ahmedalthawr0-prog.github.io/dhikr-and-nor/')};
       const tap=()=>document.getElementById('shareApp106').click();
       const wait=()=>new Promise(r=>setTimeout(r,60));
       const mock=(name,value)=>Object.defineProperty(navigator,name,{configurable:true,value});

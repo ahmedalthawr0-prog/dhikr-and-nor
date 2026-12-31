@@ -51,9 +51,16 @@ async function main() {
     let source = await fs.readFile(path.join(root,file),'utf8');
     source = source.replaceAll(oldUrl.replace(/\/$/, ''), publicBase);
     if (file === 'privacy.html') {
-      source = source.replace('الاستضافة المستهدفة هي GitHub Pages', 'الاستضافة هي Cloudflare Pages')
-        .replace('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'https://www.cloudflare.com/privacypolicy/')
-        .replace('سياسة GitHub', 'سياسة Cloudflare');
+      const provider = process.env.HOSTING_PROVIDER || 'cloudflare';
+      const hosts = {
+        cloudflare: { name: 'Cloudflare Pages', privacy: 'https://www.cloudflare.com/privacypolicy/', label: 'Cloudflare' },
+        netlify: { name: 'Netlify', privacy: 'https://www.netlify.com/privacy/', label: 'Netlify' }
+      };
+      if (!Object.hasOwn(hosts, provider)) throw new Error('Unsupported hosting provider: ' + provider);
+      const host = hosts[provider];
+      source = source.replace('الاستضافة المستهدفة هي GitHub Pages', 'الاستضافة هي ' + host.name)
+        .replace('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', host.privacy)
+        .replace('سياسة GitHub', 'سياسة ' + host.label);
     }
     await fs.writeFile(path.join(out,file), source);
   }

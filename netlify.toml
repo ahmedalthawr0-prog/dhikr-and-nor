@@ -1,0 +1,6 @@
+[build]
+  command = 'PUBLIC_SITE_URL="${PUBLIC_SITE_URL:-$URL}" HOSTING_PROVIDER=netlify npm run build:pages'
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
