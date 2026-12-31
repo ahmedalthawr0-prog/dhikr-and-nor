@@ -441,7 +441,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.20-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.21-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

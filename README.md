@@ -4,7 +4,7 @@
 
 **المصدر الوحيد:** هذا المستودع (فرع `main`). كل دفعة (push) إلى `main` تُنشر تلقائيًا على رابط GitHub Pages نفسه.
 
-- دليل النقل الآمن إلى استضافة مجانية مع مستودع خاص: [دليل الاستضافة الخاصة](docs/PRIVATE-HOSTING-AR.md) (لا تغيّر خصوصية المستودع قبل إتاحة الموقع البديل).
+- دليل النقل الآمن إلى النشر الحالي على GitHub Pages مجانًا من المستودع العام. يستخدم البناء ملفات تشغيل مصغّرة دون خرائط المصدر؛ تبقى الشيفرة الأصلية متاحة في المستودع.
 - **الموقع الرسمي والنطاق الخاص:** [`docs/OFFICIAL-SITE-AR.md`](docs/OFFICIAL-SITE-AR.md)
 - دليل الربط والتشغيل خطوة بخطوة: [`docs/SETUP-AR.md`](docs/SETUP-AR.md)
 - قواعد المشروع لأي أداة ذكاء اصطناعي: [`AGENTS.md`](AGENTS.md)
@@ -17,7 +17,11 @@ python3 -m http.server 8000
 ثم افتح `http://localhost:8000` (لا تفتح index.html مباشرة من الملف، فبطاقة المشاركة تحتاج خادمًا).
 
 ## English
-Static Arabic (RTL) adhkar web app. No build step. `main` is the single source of truth and auto-deploys to GitHub Pages. See `AGENTS.md` for rules for AI tools.
+Static multilingual adhkar web app. The public deployment is built with `npm run build:pages`. `main` is the single source of truth and auto-deploys to GitHub Pages. See `AGENTS.md` for rules for AI tools.
+
+## حقوق الشيفرة الأصلية والتصميم
+
+حقوق الشيفرة والتصميم الأصليين التي يملكها صاحب التطبيق محفوظة له. تُراعى حقوق GitHub والاستثناءات القانونية وتراخيص مواد الجهات الأخرى؛ لا ندّعي ملكية النصوص الدينية. راجع [شروط الاستخدام](terms.html). لا يتضمن نشر ملفات التشغيل المصغّرة منح ترخيص إضافي لإعادة توزيع الشيفرة الأصلية.
 
 ## الصور
 الصور في `assets/` مقدَّمة من مالك المشروع؛ تأكد من حقوق استخدامها قبل النشر العام.

@@ -1,4 +1,6 @@
-# نقل ذكر ونور إلى استضافة عامة مجانية مع مستودع خاص
+# خطة سابقة لنقل ذكر ونور إلى استضافة بديلة
+
+**الحالة الحالية:** اختار المالك الإبقاء على GitHub Pages والرابط الحالي مجانًا. لا تُنفّذ هذه الخطة إلا بطلب جديد من المالك.
 
 ## حالة التجهيز
 - المستودع الحالي وفرع main هما المصدر الوحيد. لا نحتاج مستودعًا آخر.
@@ -16,13 +18,8 @@
    - Build command: `npm run build:pages`
    - Build output directory: `dist`
    - Root directory: جذر المستودع (فارغ).
+   - Environment variable: `HOSTING_PROVIDER=cloudflare`.
    - Environment variable: `PUBLIC_SITE_URL` = عنوان المشروع الإنتاجي الفعلي (HTTPS وبدون مسار)، مثل `https://اسم-المشروع.pages.dev` بعد تأكيد توفر الاسم. لا تستخدم عنوان معاينة مؤقتًا.
-
-## ربط Netlify (بديل بخطة مجانية)
-- اربط المستودع الحالي من لوحة Netlify واختر الفرع main، وحدد مشروعًا بخطة مجانية ضمن حدود استخدامها.
-- يقرأ Netlify ملف `netlify.toml` تلقائيًا. يستخدم أمر البناء عنوان الإنتاج الذي توفره المنصة في `URL` (أو `PUBLIC_SITE_URL` عند ضبط عنوان مخصص)، وينشر مجلد `dist` فقط. لا تعرّض أسرار الاستضافة في المستودع.
-- يُحدث البناء رابط المشاركة وبيانات الموقع وسياسة الخصوصية في الناتج المنشور دون تعديل الموقع الحالي على GitHub Pages.
-- تحقق من كل الخطوات التالية قبل تغيير خصوصية المستودع.
 
 ## التحقق قبل جعل المستودع خاصًا
 - تأكد أن النشر نجح وأن الموقع الجديد يفتح في نافذة خاصة دون حساب؛ وأن مشاركة التطبيق تعطي الرابط الجديد.
@@ -34,7 +31,7 @@
 ## اختبارات المطوّر
 ```sh
 npm ci --ignore-scripts
-PUBLIC_SITE_URL=https://example.invalid npm run build:pages
-CHROME_BIN=/usr/bin/chromium DHIKR_TEST_ROOT="$PWD/dist" node tests/browser-smoke.cjs
+HOSTING_PROVIDER=cloudflare PUBLIC_SITE_URL=https://example.invalid npm run build:pages
+CHROME_BIN=/usr/bin/chromium DHIKR_TEST_ROOT="$PWD/dist" DHIKR_TEST_PUBLIC_URL=https://example.invalid/ node tests/browser-smoke.cjs
 ```
 عنوان example.invalid للاختبار المحلي فقط، وليس عنوانًا للنشر الفعلي.

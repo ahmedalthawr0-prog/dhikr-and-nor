@@ -3,6 +3,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const vm = require('node:vm');
+const { createHash } = require('node:crypto');
 const { minify } = require('terser');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'dist');
@@ -36,14 +37,19 @@ const headers = `/*
 `;
 
 async function main() {
-  // Do not guess a production URL, or share a temporary deployment URL.
-  const value = process.env.PUBLIC_SITE_URL;
+  // The official GitHub Pages URL is maintained in site.json.
+  const { url: oldUrl } = JSON.parse(await fs.readFile(path.join(root, 'site.json'), 'utf8'));
+  const provider = process.env.HOSTING_PROVIDER || 'github';
+  const value = process.env.PUBLIC_SITE_URL || (provider === 'github' ? oldUrl : '');
   if (!value) throw new Error('Set PUBLIC_SITE_URL to the confirmed public HTTPS address.');
   const url = new URL(value);
-  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash ||
-      url.pathname !== '/') throw new Error('PUBLIC_SITE_URL must be a root HTTPS site URL.');
-  const publicBase = url.origin;
-  const { url: oldUrl } = JSON.parse(await fs.readFile(path.join(root, 'site.json'), 'utf8'));
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)
+    throw new Error('PUBLIC_SITE_URL must be an HTTPS site URL without credentials or query.');
+  const publicBase = url.href.replace(/\/$/, '');
+  if (provider === 'github' && publicBase !== oldUrl.replace(/\/$/, ''))
+    throw new Error('Keep the official GitHub Pages address in site.json.');
+  if (provider !== 'github' && url.pathname !== '/')
+    throw new Error('Alternative hosting requires a root HTTPS site URL.');
 
   await fs.rm(out, { recursive: true, force: true });
   await fs.mkdir(out, { recursive: true });
@@ -51,8 +57,8 @@ async function main() {
     let source = await fs.readFile(path.join(root,file),'utf8');
     source = source.replaceAll(oldUrl.replace(/\/$/, ''), publicBase);
     if (file === 'privacy.html') {
-      const provider = process.env.HOSTING_PROVIDER || 'cloudflare';
       const hosts = {
+        github: { name: 'GitHub Pages', privacy: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', label: 'GitHub' },
         cloudflare: { name: 'Cloudflare Pages', privacy: 'https://www.cloudflare.com/privacypolicy/', label: 'Cloudflare' },
         netlify: { name: 'Netlify', privacy: 'https://www.netlify.com/privacy/', label: 'Netlify' }
       };
@@ -83,7 +89,24 @@ async function main() {
     await fs.mkdir(path.dirname(destination), { recursive: true });
     await fs.copyFile(path.join(root,file),destination);
   }
-  await fs.writeFile(path.join(out,'_headers'), headers);
+  if (provider !== 'github') await fs.writeFile(path.join(out,'_headers'), headers);
+  // Pin each external runtime script and the stylesheet to the bytes actually
+  // published. Browsers reject mismatched files; the reader remains available.
+  let index = await fs.readFile(path.join(out, 'index.html'), 'utf8');
+  for (const file of [...scripts.filter(file => file !== 'sw.js'), 'style.css']) {
+    const bytes = await fs.readFile(path.join(out, file));
+    const hash = createHash('sha384').update(bytes).digest('base64');
+    const attr = file === 'style.css' ? 'href' : 'src';
+    const pattern = new RegExp(`(${attr}="${file.replace('.', '\\.')}\\?v=[^"]+")`, 'g');
+    let matches = 0;
+    index = index.replace(pattern, (_, original) => {
+      matches++;
+      return original + ' integrity="sha384-' + hash + '"';
+    });
+    if (matches !== 1) throw new Error('Expected one versioned runtime reference for ' + file);
+  }
+  await fs.writeFile(path.join(out, 'index.html'), index);
+
   // All files in the PWA's offline cache must be present in the deployable output.
   const sw = await fs.readFile(path.join(root,'sw.js'),'utf8');
   const match = sw.match(/const CORE=\[(.*?)\];/s);

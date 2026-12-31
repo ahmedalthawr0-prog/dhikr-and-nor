@@ -50,7 +50,22 @@ jobs:
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('assets/home-banner.svg')"
       - name: Verify installed icon and short 3-stage opening
         run: node tests/launch-icons.cjs
-      - name: Check real app behavior in Chromium
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install pinned build dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build runtime-only official site
+        env:
+          HOSTING_PROVIDER: github
+        run: |
+          npm run build:pages
+          node tests/public-build.cjs
+      - name: Check published build behavior in Chromium
+        env:
+          DHIKR_TEST_ROOT: ${{ github.workspace }}/dist
         run: |
           if command -v google-chrome >/dev/null 2>&1; then
             CHROME_BIN="$(command -v google-chrome)" node tests/browser-smoke.cjs
@@ -59,11 +74,6 @@ jobs:
           else
             echo "::warning::Chromium unavailable in this runner; manual device verification remains necessary"
           fi
-      - name: Prepare public site
-        run: |
-          mkdir -p _site
-          cp index.html read.html 404.html style.css app.js language.js meanings.js profile-store.js splash.js pwa.js sw.js manifest.webmanifest privacy.html terms.html robots.txt sitemap.xml _site/
-          cp -R assets icons _site/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -71,9 +81,10 @@ jobs:
       - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
       - name: Allow GitHub to index the Pages artifact
         run: sleep 12
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
