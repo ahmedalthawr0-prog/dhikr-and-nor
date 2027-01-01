@@ -362,14 +362,15 @@ body[data-active-tab="h"] .tiles > .tile:is([data-go="o"],[data-go="w"],[data-go
 }
 .goal-rule-status b,.goal-rule-status strong{color:var(--acc)}
 .hijri-nav{
-  display:flex;align-items:center;justify-content:space-between;gap:7px;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;
   padding:12px 0;
 }
-.hijri-nav strong{font-size:clamp(16px,4.4vw,21px);text-align:center}
+.hijri-nav strong{font-size:clamp(16px,4.4vw,21px);text-align:center;min-width:0;white-space:normal;overflow:visible}
+.hijri-year123{white-space:nowrap}
 .hijri-nav .ch{padding:9px 10px;min-height:43px;white-space:nowrap}
 .hijri-grid{
   display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:4px;text-align:center;direction:rtl;
+  gap:4px;text-align:center;direction:inherit;
 }
 .hijri-weekday{
   color:var(--mut);font-weight:bold;font-size:clamp(10px,2.4vw,13px);

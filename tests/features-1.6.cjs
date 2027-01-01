@@ -46,3 +46,36 @@ assert.ok(css.includes('.dhikr-source-note'),'Sources and editorial notes visibl
 assert.ok(js.includes("document.querySelector('.calendar-setup')?.remove()"),'Misleading background reminders removed');
 assert.ok(js.includes('document.hidden'),'Reminders are not falsely claimed while app is closed');
 console.log('PASS: benefits separated from proofs, keyboard-card count, daily-open goals, backups and Hijri calendar.');
+
+
+// 1.0.23: one data-backed Hijri engine for the header, selected dates and month grid.
+// It works even when a browser's Intl calendar is missing, Gregorian-only or uses erroneous era labels.
+const start123=js.indexOf('// Local Umm al-Qura calendar data');
+const end123=js.indexOf('\nupdateHijriHeader123();',start123);
+assert.ok(start123>=0&&end123>start123);
+const dateCtx={DhikrLocale:{lang:'en',locale:(ar,en,nl)=>dateCtx.DhikrLocale.lang==='ar'?ar:dateCtx.DhikrLocale.lang==='nl'?nl:en},Intl:{DateTimeFormat(){throw Error('Intl not supported')}},Date,document:{getElementById:()=>null}};
+vm.createContext(dateCtx);
+vm.runInContext(js.slice(start123,end123),dateCtx);
+const known=vm.runInContext("hijriDateLabel123(new Date(2027,0,1,12))",dateCtx);
+assert.equal(known,'23 Rajab 1448 AH');
+dateCtx.DhikrLocale.lang='ar';assert.equal(vm.runInContext("hijriDateLabel123(new Date(2027,0,1,12))",dateCtx),'٢٣ رجب ١٤٤٨ هـ');
+dateCtx.DhikrLocale.lang='nl';assert.equal(vm.runInContext("hijriDateLabel123(new Date(2027,0,1,12))",dateCtx),known);
+// Do not make deployment depend on unpublished future calendar revisions in a different ICU release.
+const snapshot123=vm.runInContext('hijriLengths123',dateCtx);
+assert.equal(require('node:crypto').createHash('sha256').update(snapshot123).digest('hex'),'67a4a1984f495def06499b1829cf2911fe36013ecbb17dc4f939c1c20c3263dc');
+const utcFormatter=process.versions.icu==='78.3'?new Intl.DateTimeFormat('en',{calendar:'islamic-umalqura',numberingSystem:'latn',timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'}):null;
+if(utcFormatter)assert.equal(utcFormatter.resolvedOptions().calendar,'islamic-umalqura');
+const parts123=vm.runInContext('hijriPartsFor',dateCtx);
+const dateFromOrdinal123=vm.runInContext('hijriDateFromOrdinal123',dateCtx);
+const monthStart123=vm.runInContext('hijriMonthStart123',dateCtx);
+const first123=vm.runInContext('hijriStart123',dateCtx),last123=vm.runInContext('hijriEnd123',dateCtx);
+assert.equal(first123,3611);assert.equal(last123,39402);
+for(let day=first123;day<last123;day++){
+  const p=parts123(dateFromOrdinal123(day));
+  assert.ok(p.day>=1&&p.day<=30);assert.equal(monthStart123(p.year,p.month)+p.day-1,day);
+  if(utcFormatter){const q=Object.fromEntries(utcFormatter.formatToParts(new Date(day*86400000)).map(x=>[x.type,Number(x.value)]));assert.deepEqual([p.year,p.month,p.day],[q.year,q.month,q.day],'Offline date agrees with Umm al-Qura: '+day)}
+}
+for(const day of [first123-1,first123,last123-1,last123,last123+1]){
+  const p=parts123(dateFromOrdinal123(day));assert.ok(p.day>=1&&p.day<=30);assert.equal(monthStart123(p.year,p.month)+p.day-1,day);
+}
+console.log('PASS: 35,791 offline Umm al-Qura days'+(utcFormatter?' checked against ICU 78.3':' checked against the pinned snapshot')+', Arabic/English/Dutch labels and continuous fallback.');

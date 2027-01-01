@@ -35,7 +35,7 @@ const G=[
 const TABS=[["m","☀️ الصباح"],["e","🌙 المساء"],["o","✨ أخرى"]];
 const ar=n=>Number(n).toLocaleString('ar-EG');TABS.length=0;TABS.push(['m','الصباح'],['e','المساء'],['o','أذكار'],['t','المسبحة'],['s','الإعدادات']);const TH={z:{n:'زمردي',l:['#0f6b57','#d9efe8','#f6f3ec','#fffdf8'],d:['#4fc3a3','#1f3a32','#0f1714','#17221e']},b:{n:'أزرق',l:['#1f5fa8','#dce9f7','#f2f5f9','#ffffff'],d:['#6fb1ee','#1d3248','#0e141b','#16202b']},p:{n:'بنفسجي',l:['#6d3fa0','#ece1f6','#f6f2f9','#ffffff'],d:['#b995e3','#2e2340','#130f1a','#1c1626']},g:{n:'عنبري',l:['#a8680f','#f5e6c8','#faf5ea','#fffcf4'],d:['#e5b04d','#3b2f17','#16120a','#211b0f']},r:{n:'وردي',l:['#b83a64','#f8dde6','#fbf3f6','#ffffff'],d:['#ee86a8','#402030','#180f13','#22161b']},s:{n:'فحمي',l:['#3d4a52','#e3e8eb','#f1f3f4','#ffffff'],d:['#9db2bd','#26323a','#0e1113','#171c20']}};const FN={a:['أميري','Amiri'],n:['نسخ','Noto Naskh Arabic'],y:['النظام','system-ui,-apple-system,sans-serif']};const SD={th:'z',md:'auto',fs:1,fn:'a',vib:true,src:true,cardStyle:'original',stepMode:true,showVirtues:false,showSources:true,meanings:'auto',meaningLanguage109:'auto'};let S={...SD};try{Object.assign(S,JSON.parse(DhikrStore.getItem('adhkar-set')||'{}'))}catch(e){}if(S.cardStyle==='classic'||S.cardStyle==='glass')S.cardStyle='original';try{const flag='dhikr-original-card-default-1.3.9';if(DhikrStore.getItem(flag)!=='1'){S.cardStyle='original';DhikrStore.setItem('adhkar-set',JSON.stringify(S));DhikrStore.setItem(flag,'1')}}catch(_){S.cardStyle='original'}const sv=()=>{try{DhikrStore.setItem('adhkar-set',JSON.stringify(S))}catch(e){}};if(!S.separateSources112){S.showSources=S.virtueDefault101?S.showVirtues!==false:true;S.showVirtues=false;S.separateSources112=true;sv()}SD.separateSources112=true;if(!S.stepVisibilityDefault17||!S.stableReading175){S.stableReading175=true;S.stepVisibilityDefault17=true;sv()}if(!S.stepHideAll103){S.stepHideAll103=true;S.stepMode=true;sv()}const autoNightAtTime=()=>{const h=new Date().getHours();return h>=17||h<6};function ap(){document.documentElement.dataset.cardStyle=['original','royal'].includes(S.cardStyle)?S.cardStyle:'original';const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)').matches,dk=S.md==='dark'||S.md==='oled'||(S.md==='auto'&&autoNightAtTime())||(S.md==='system'&&mq),t=TH[S.th]||TH.z,c=dk?t.d:t.l,o=S.md==='oled',v={'--acc':c[0],'--acc2':c[1],'--bg':o?'#000':c[2],'--card':o?'#0b0b0b':c[3],'--ink':dk?'#eae6da':'#1d2b26','--mut':dk?'#c5d4cb':'#53645b','--ok':dk?'#e0b552':'#b8892b','--bd':typeof CSS!=='undefined'&&CSS.supports&&CSS.supports('color','color-mix(in srgb, red, blue)')?'color-mix(in srgb,'+c[0]+' 22%,transparent)':dk?'#40534a':'#d9dfd9','--fs':S.fs};for(const k in v)R.style.setProperty(k,v[k]);R.dataset.theme=dk?'dark':'light';R.dataset.appliedMode=S.md;R.style.colorScheme=dk?'dark':'light';R.style.setProperty('--dhikr-font',FN[S.fn][1]+',serif');document.body.style.fontFamily=FN[S.fn][1]+',serif'}ap();try{const colorMQ=matchMedia('(prefers-color-scheme: dark)');if(colorMQ.addEventListener)colorMQ.addEventListener('change',ap);else if(colorMQ.addListener)colorMQ.addListener(ap)}catch(e){}{const h=new Date().getHours();document.getElementById('gr').textContent=h<12?'صباح الخير':h<17?'نهارك سعيد':'مساء الخير'}
 C.splice(7,0,{n:1,s:'أبو داود والترمذي · صحيح',t:'اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ'},{only:'m',n:3,s:'صحيح مسلم · وردت ثلاث مرات صباحًا',t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ'},{only:'m',n:1,s:'ابن ماجه · حسّنه الألباني',t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا'});G.find(g=>g.g==='بعد السلام من الصلاة').i.push({...C[0],f:'آية الكرسي دبر كل صلاة',s:'النسائي · صحّحه الألباني'},...[1,2,3].map(i=>({...C[i],n:1,s:'أبو داود والترمذي والنسائي · صحيح'})));G.splice(G.length-1,0,{g:'أذكار النوم كاملة',i:[{...C[0],s:'البخاري · لا يزال عليه حافظ من الله'},...[1,2,3].map(i=>({...C[i],s:'البخاري · يُقرأ بعد النفث في الكفين ويمسح جسده'})),{f:'خواتيم سورة البقرة',n:1,s:'متفق عليه · كفتاه',t:'آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ'},{f:'تسبيح النوم',n:33,s:'متفق عليه',t:'سُبْحَانَ اللَّهِ'},{n:33,s:'متفق عليه',t:'الْحَمْدُ لِلَّهِ'},{n:34,s:'متفق عليه',t:'اللَّهُ أَكْبَرُ'}]},{g:'دعاء الاستخارة',i:[{n:1,s:'صحيح البخاري · وتُسمّي حاجتك عند قوله: هذا الأمر',t:'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ'}]},{g:'مناسبات يومية',i:[{f:'عيادة المريض',n:1,s:'صحيح البخاري',t:'لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ'},{f:'عند العطاس',n:1,s:'صحيح البخاري',t:'الْحَمْدُ لِلَّهِ'},{f:'الرد على العاطس',n:1,s:'صحيح البخاري',t:'يَرْحَمُكَ اللَّهُ ← يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ'},{f:'للمتزوّج',n:1,s:'أبو داود والترمذي · صحيح',t:'بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ'},{f:'عند نزول المطر',n:1,s:'صحيح البخاري',t:'اللَّهُمَّ صَيِّبًا نَافِعًا'},{f:'كفارة المجلس',n:1,s:'أبو داود والترمذي · صحيح',t:'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ'}]});
-const clr=()=>{document.getElementById('pt').textContent='';document.getElementById('pb').style.width='0'};function viewS(){clr();const ch=(g,k,l)=>`<button class='ch ${S[g]===k?'on':''}' data-s='${g}:${k}'>${l}</button>`,tg=(k,l)=>`<div class='tg' data-s='${k}:t'><span>${l}</span><i class='${S[k]?'on':''}'></i></div>`,sw=Object.keys(TH).map(k=>`<button class='sw ${S.th===k?'on':''}' data-s='th:${k}' style='background:${TH[k].l[0]}' aria-label='${TH[k].n}'></button>`).join('');document.getElementById('ls').innerHTML=`<h2>المظهر</h2><div class='g'><div class='row'>الوضع</div><div class='chs'>${ch('md','light','فاتح')+ch('md','dark','ليلي')+ch('md','oled','أسود')+ch('md','auto','تلقائي حسب الوقت')+ch('md','system','حسب الهاتف')}</div><p class='nt2' id='autoModeHint'>${S.md==='auto'?'تلقائي: نهارًا فاتح، وليلًا داكن.':S.md==='system'?'يستخدم الوضع المختار في الهاتف.':'يبقى المظهر الذي تختاره.'}</p><div class='row'>مظهر بطاقات الأذكار</div><div class='chs card-style-options'>${ch('cardStyle','original','أساسي')+ch('cardStyle','royal','زمردي ملكي')}</div><p class='nt'>ينطبق على جميع بطاقات الأذكار.</p><div class='c card-style-preview' aria-label='معاينة مظهر البطاقة'><div class='f'>معاينة التصميم</div><p class='t'>سُبْحَانَ اللَّهِ</p><div class='r'><span class='b'>٠/٣٣</span></div><div class='bar'><i style='width:0%'></i></div></div><div class='row'>اللون</div><div class='sws'>${sw}</div><div class='row'>الخط</div><div class='chs'>${Object.keys(FN).map(k=>ch('fn',k,FN[k][0])).join('')}</div><div class='row'>حجم النص</div><input type='range' id='fs' min='.8' max='1.5' step='.05' value='${S.fs}'><p class='t'>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div><h2>عام</h2><div class='g'>${tg('vib','الاهتزاز عند العدّ')+tg('src','إظهار المصدر ودرجة الحديث')}</div><h2>البيانات</h2><div class='g'><div class='chs' style='margin-top:12px'><button class='ch' data-s='x:day'>إعادة عدّادات أذكار اليوم إلى الصفر</button><button class='ch' data-s='x:all'>استعادة الإعدادات</button></div></div><h2>المصادر والتدقيق</h2><div class='g nt2'><br>الإصدار ١.٠.٢٢</div>`}
+const clr=()=>{document.getElementById('pt').textContent='';document.getElementById('pb').style.width='0'};function viewS(){clr();const ch=(g,k,l)=>`<button class='ch ${S[g]===k?'on':''}' data-s='${g}:${k}'>${l}</button>`,tg=(k,l)=>`<div class='tg' data-s='${k}:t'><span>${l}</span><i class='${S[k]?'on':''}'></i></div>`,sw=Object.keys(TH).map(k=>`<button class='sw ${S.th===k?'on':''}' data-s='th:${k}' style='background:${TH[k].l[0]}' aria-label='${TH[k].n}'></button>`).join('');document.getElementById('ls').innerHTML=`<h2>المظهر</h2><div class='g'><div class='row'>الوضع</div><div class='chs'>${ch('md','light','فاتح')+ch('md','dark','ليلي')+ch('md','oled','أسود')+ch('md','auto','تلقائي حسب الوقت')+ch('md','system','حسب الهاتف')}</div><p class='nt2' id='autoModeHint'>${S.md==='auto'?'تلقائي: نهارًا فاتح، وليلًا داكن.':S.md==='system'?'يستخدم الوضع المختار في الهاتف.':'يبقى المظهر الذي تختاره.'}</p><div class='row'>مظهر بطاقات الأذكار</div><div class='chs card-style-options'>${ch('cardStyle','original','أساسي')+ch('cardStyle','royal','زمردي ملكي')}</div><p class='nt'>ينطبق على جميع بطاقات الأذكار.</p><div class='c card-style-preview' aria-label='معاينة مظهر البطاقة'><div class='f'>معاينة التصميم</div><p class='t'>سُبْحَانَ اللَّهِ</p><div class='r'><span class='b'>٠/٣٣</span></div><div class='bar'><i style='width:0%'></i></div></div><div class='row'>اللون</div><div class='sws'>${sw}</div><div class='row'>الخط</div><div class='chs'>${Object.keys(FN).map(k=>ch('fn',k,FN[k][0])).join('')}</div><div class='row'>حجم النص</div><input type='range' id='fs' min='.8' max='1.5' step='.05' value='${S.fs}'><p class='t'>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div><h2>عام</h2><div class='g'>${tg('vib','الاهتزاز عند العدّ')+tg('src','إظهار المصدر ودرجة الحديث')}</div><h2>البيانات</h2><div class='g'><div class='chs' style='margin-top:12px'><button class='ch' data-s='x:day'>إعادة عدّادات أذكار اليوم إلى الصفر</button><button class='ch' data-s='x:all'>استعادة الإعدادات</button></div></div><h2>المصادر والتدقيق</h2><div class='g nt2'><br>الإصدار ١.٠.٢٣</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const[k,v]=b.dataset.s.split(':');if(k==='x'){if(v==='day'){if(!confirm(DhikrLocale.t('إعادة عدّادات الأذكار الحالية إلى الصفر؟ سيبقى سجل الإنجاز والمسبحة محفوظًا.')))return;st.c={};save()}else {if(!confirm(DhikrLocale.t('استعادة الإعدادات الافتراضية؟')))return;S={...SD}}}else if(v==='t')S[k]=!S[k];else {S[k]=v;if(k==='meaningLanguage109')S.meanings='on'}sv();ap();const y=scrollY;render();scrollTo(0,y)});document.addEventListener('input',e=>{if(e.target.id==='fs'){S.fs=+e.target.value;sv();ap()}});
 // Ordered by the same stable keys as the counters (including hidden legacy slots).
 const periodRefs=[
@@ -348,7 +348,67 @@ document.addEventListener("click",e=>{
  if(v<n){st.c[k]=v+1;save();bump('c');try{S.vib&&navigator.vibrate&&navigator.vibrate(v+1>=n?40:12)}catch(_){}
   const value=v+1,done=value>=n;c.classList.toggle('done',done);const count=c.querySelector('.b');if(count)count.textContent=(done?'✓ ':'')+ar(value)+'/'+ar(n);const bar=c.querySelector('.bar i');if(bar)bar.style.width=(value/n*100)+'%';const cards=[...document.querySelectorAll('#ls .c')],progressCards=cards;const finished=progressCards.filter(card=>card.classList.contains('done')).length;const pb=document.getElementById('pb'),pt=document.getElementById('pt');if(pb)pb.style.width=(progressCards.length?finished/progressCards.length*100:0)+'%';if(pt)pt.textContent=ar(finished)+' من '+ar(progressCards.length);if(done){c.classList.add('dhikr-celebrate');setTimeout(()=>c.classList.remove('dhikr-celebrate'),600)}if((tab==='m'||tab==='e')&&goalRequiredEntries(tab).length>0&&goalRequiredEntries(tab).every(r=>(st.c[r.k]||0)>=r.x.n)){mark(tab);if(!document.querySelector('#ls .fin'))document.getElementById('ls').insertAdjacentHTML('beforeend',"<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>")}}
 });
-try{document.getElementById("dt").textContent=new Date().toLocaleDateString(DhikrLocale.locale("ar-SA-u-ca-islamic","en-u-ca-islamic"),{weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){}
+// Local Umm al-Qura calendar data (ICU, years 1400–1500 AH inclusive).
+// One digit per month: 0 = 29 days, 1 = 30 days. The table is independent of browser Intl/era labels.
+// Gregorian day 3611 = 1979-11-21 (1 Muharram 1400); day 39402 = 2077-11-17 (1 Muharram 1501).
+const hijriLengths123=
+  '101001010101110100100101111010010010111011001001011011010100101011101001100101101011010010101011101010010011110101001001'+
+  '110110100100110110110010101010111001010010111010101001011011010100101011101010010101101100101010101101010101010101011100'+
+  '010010111101001000111101100100011101101010010101101101001010101101011010010101101101001010110110100100111011010010011011'+
+  '011001010101011010101001011101010100101101101010010101101100101010101101010101010101101100101001101110010010101110101001'+
+  '010111010100101011011010010101011010101010101011010110010101011101001001011101100100101110101010010110110101001010110110'+
+  '101001010110111001001101101100100101101101010010101101101010010110101101001010101110100100101111010010010111011001001011'+
+  '011010100101011010101100101011010110010101011101010010011101101001001101110100010110110110010101010110101010010110110101'+
+  '001011011010100101011011010010101101010110010101011011001010011011100100101011101010010011110101001010110110100101010110'+
+  '101010101010101101010100101111010010010111011001001011101010100101101101010010101101101010010101101101001010101110100101'+
+  '010110110010100110110101010011010110101010010111010101000111011010010011011101001001101101010101010101101010101001101011'+
+  '010100101011';
+const hijriStart123=3611,hijriFirstYear123=1400,hijriMs123=86400000;
+const hijriStarts123=[hijriStart123];for(const len of hijriLengths123)hijriStarts123.push(hijriStarts123[hijriStarts123.length-1]+29+Number(len));
+const hijriEnd123=hijriStarts123[hijriStarts123.length-1];
+const hijriCivilEpoch123=Date.UTC(622,6,19)/hijriMs123;
+function hijriCivilMonth123(year,month){return hijriCivilEpoch123+354*(year-1)+Math.floor((3+11*year)/30)+Math.ceil(29.5*(month-1))}
+const hijriBeforeShift123=hijriStart123-hijriCivilMonth123(1400,1),hijriAfterShift123=hijriEnd123-hijriCivilMonth123(1501,1);
+function hijriMonthStart123(year,month){
+  const i=(year-hijriFirstYear123)*12+month-1;
+  if(i>=0&&i<hijriStarts123.length)return hijriStarts123[i];
+  return hijriCivilMonth123(year,month)+(i<0?hijriBeforeShift123:hijriAfterShift123);
+}
+function hijriOrdinal123(date){return Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/hijriMs123)}
+function hijriDateFromOrdinal123(day){const utc=new Date(day*hijriMs123);return new Date(utc.getUTCFullYear(),utc.getUTCMonth(),utc.getUTCDate(),12)}
+function hijriPartsFor(d){
+  const day=hijriOrdinal123(d);
+  if(!Number.isFinite(day))throw Error('Invalid calendar date');
+  if(day>=hijriStart123&&day<hijriEnd123){
+    let lo=0,hi=hijriLengths123.length;
+    while(lo+1<hi){const mid=Math.floor((lo+hi)/2);if(hijriStarts123[mid]<=day)lo=mid;else hi=mid}
+    return {year:hijriFirstYear123+Math.floor(lo/12),month:lo%12+1,day:day-hijriStarts123[lo]+1,calendar:'islamic-umalqura'};
+  }
+  // Continuous calculated calendar outside the local table's supported dates.
+  const shift=day<hijriStart123?hijriBeforeShift123:hijriAfterShift123;
+  const elapsed=day-shift-hijriCivilEpoch123;
+  const year=Math.floor((30*elapsed+10646)/10631);
+  let month=1;while(month<12&&hijriCivilMonth123(year,month+1)+shift<=day)month++;
+  return {year,month,day:day-hijriCivilMonth123(year,month)-shift+1,calendar:'islamic-civil'};
+}
+const hijriNames122={ar:['محرّم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوّال','ذو القعدة','ذو الحجة'],en:['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qidah','Dhu al-Hijjah']};
+const gregorianNames123={ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],en:['January','February','March','April','May','June','July','August','September','October','November','December'],nl:['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december']};
+const calendarWeekdays123={ar:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],nl:['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag']};
+function hijriNumber122(n){return DhikrLocale.lang==='ar'?String(n).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[Number(x)]):String(n)}
+function hijriName122(p){return hijriNames122[DhikrLocale.lang==='ar'?'ar':'en'][p.month-1]}
+function hijriTitle122(p){return hijriName122(p)+' '+hijriNumber122(p.year)+DhikrLocale.locale(' هـ',' AH',' AH')}
+function hijriDateLabel123(date){const p=hijriPartsFor(date);return hijriNumber122(p.day)+' '+hijriTitle122(p)}
+function gregorianDateLabel123(date){
+  const lang=DhikrLocale.lang,weekday=calendarWeekdays123[lang][date.getDay()],month=gregorianNames123[lang][date.getMonth()],day=hijriNumber122(date.getDate()),year=hijriNumber122(date.getFullYear());
+  return lang==='en'?weekday+', '+month+' '+day+', '+year:weekday+(lang==='ar'?'، ':' ')+day+' '+month+' '+year;
+}
+function updateHijriHeader123(){
+  const header=document.getElementById('dt');if(!header)return;
+  const date=new Date();header.setAttribute('data-no-translate','');
+  header.textContent=calendarWeekdays123[DhikrLocale.lang][date.getDay()]+DhikrLocale.locale('، ',', ',', ')+hijriDateLabel123(date);
+}
+updateHijriHeader123();
+
 const RU=[[8,0,1],[10,1,1],[10,2,1],[11,0,10],[11,1,10],[11,2,3],[9,0,1],[15,0,10],[6,4,1]];C.push(...RU.map(([a,b,n])=>({...G[a].i[b],n})));C.push({f:'العفو والعافية والحفظ',n:1,t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي'},{f:'شكر النعمة',n:1,m:'اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ',e:'اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ'},{f:'التهليل',n:10,t:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ'},{f:'الصلاة على النبي ﷺ',n:10,t:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ'});
 function validReminderTime122(value,fallback){return typeof value==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)?value:fallback}
 const reminderDefaults122={t1:'06:00',t2:'17:00',t3:'20:00'};
@@ -357,7 +417,7 @@ for(const key of Object.keys(reminderDefaults122))S[key]=validReminderTime122(S[
 const DK='adhkar-days';let DY=[];try{DY=JSON.parse(DhikrStore.getItem(DK)||'[]')}catch(e){}function goalDays(){return DY}function goalRequiredEntries(period){return C.map((x,i)=>({x,k:period+i})).filter(r=>(!r.x.only||r.x.only===period))}const fd=x=>[x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');function recordDailyOpen(){const day=fd(new Date());if(!DY.includes(day)){DY=[...new Set([...DY,day])].sort().slice(-400);try{DhikrStore.setItem(DK,JSON.stringify(DY))}catch(_){}}}function streak(){const s=new Set(goalDays());let n=0,d=new Date();if(!s.has(fd(d)))d.setDate(d.getDate()-1);while(s.has(fd(d))){n++;d.setDate(d.getDate()-1)}return n}
 const skE=document.createElement('div');skE.className='d';skE.id='sk';document.getElementById('gr').after(skE);
 const _r=render;render=function(){_r();if(tab==='m'||tab==='e'){const es=goalRequiredEntries(tab);const complete=es.length>0&&es.every(r=>(st.c[r.k]||0)>=r.x.n);if(complete){mark(tab);document.getElementById('ls').insertAdjacentHTML('afterbegin',`<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>`)}}const n=streak();skE.textContent=n?'أيام الحماس: '+ar(n):'ابدأ أيام الحماس بفتح التطبيق اليوم'};
-const _vS=viewS;viewS=function(){_vS();const L=document.getElementById('ls'),q=document.querySelector(`[data-s='src:t']`);if(q)q.remove();const hs=L.querySelectorAll('h2');hs[hs.length-1].textContent='عن التطبيق';document.querySelector('.nt2').innerHTML='ذكر ونور: أذكار الصباح والمساء والنوم والصلاة وغيرها، مع مسبحة وتنبيه يومي.<br>الإصدار ١.٠.٢٢';L.insertAdjacentHTML('afterbegin',`<h2>التنبيه اليومي</h2><div class='g'><div class='tg' data-s='rm:t'><span>تفعيل التنبيه</span><i class='${S.rm?'on':''}'></i></div><div class='row'>وقت أذكار الصباح</div><input type='time' id='t1' value='${escapeUserText(validReminderTime122(S.t1,'06:00'))}'><div class='row'>وقت أذكار المساء</div><input type='time' id='t2' value='${escapeUserText(validReminderTime122(S.t2,'17:00'))}'><p class='nt2'>${RMS||'تظهر التنبيهات عند فتح الموقع وقت التذكير فقط. لا توجد تنبيهات مجدولة في الخلفية بعد إغلاقه؛ ذلك يحتاج إلى خدمة إشعارات مستقلة غير مفعّلة هنا.'}</p></div>`)};
+const _vS=viewS;viewS=function(){_vS();const L=document.getElementById('ls'),q=document.querySelector(`[data-s='src:t']`);if(q)q.remove();const hs=L.querySelectorAll('h2');hs[hs.length-1].textContent='عن التطبيق';document.querySelector('.nt2').innerHTML='ذكر ونور: أذكار الصباح والمساء والنوم والصلاة وغيرها، مع مسبحة وتنبيه يومي.<br>الإصدار ١.٠.٢٣';L.insertAdjacentHTML('afterbegin',`<h2>التنبيه اليومي</h2><div class='g'><div class='tg' data-s='rm:t'><span>تفعيل التنبيه</span><i class='${S.rm?'on':''}'></i></div><div class='row'>وقت أذكار الصباح</div><input type='time' id='t1' value='${escapeUserText(validReminderTime122(S.t1,'06:00'))}'><div class='row'>وقت أذكار المساء</div><input type='time' id='t2' value='${escapeUserText(validReminderTime122(S.t2,'17:00'))}'><p class='nt2'>${RMS||'تظهر التنبيهات عند فتح الموقع وقت التذكير فقط. لا توجد تنبيهات مجدولة في الخلفية بعد إغلاقه؛ ذلك يحتاج إلى خدمة إشعارات مستقلة غير مفعّلة هنا.'}</p></div>`)};
 document.addEventListener('click',e=>{const b=e.target.closest(`[data-s='rm:t']`);if(!b)return;e.stopImmediatePropagation();if(S.rm){S.rm=false;RMS='';sv();render();return}if(typeof Notification==='undefined'){RMS='متصفحك لا يدعم الإشعارات.';render();return}Notification.requestPermission().then(p=>{S.rm=p==='granted';RMS=S.rm?'تم منح إذن الإشعارات. ستصل في وقتها عندما يكون الموقع مفتوحًا؛ لا توجد إشعارات خلفية وهو مغلق.':'لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات الموقع في المتصفح ثم المحاولة مجددًا.';sv();render()}).catch(()=>{RMS='تعذّر طلب الإذن.';render()})},true);document.addEventListener('change',e=>{if(e.target.id==='t1'||e.target.id==='t2'){S[e.target.id]=validReminderTime122(e.target.value,reminderDefaults122[e.target.id]);sv()}});
 function toast(t,tb){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');d.textContent=t;d.onclick=()=>{if(tb){tab=tb;render()}d.remove()};document.body.appendChild(d);setTimeout(()=>{if(d.isConnected)d.remove()},3500)}
 async function checkDhikrReminders(){if(!S.rm||document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;const d=new Date(),hm=d.getHours()*60+d.getMinutes();for(const [id,time,body] of [['m',S.t1,'حان وقت أذكار الصباح'],['e',S.t2,'حان وقت أذكار المساء'],['w',W.length?(validReminderTime122(S.t3,'20:00')):'','حان وقت وردك الخاص']]){if(!validReminderTime122(time,''))continue;const [h,m]=time.split(':').map(Number),delta=hm-h*60-m;if(delta<0||delta>2)continue;const key=fd(d)+'-'+id;let sent={};try{sent=JSON.parse(DhikrStore.getItem('adhkar-reminders')||'{}')}catch(_){}if(sent[id]===key)continue;if(await showDhikrNotification(body,'dhikr-'+key)){sent[id]=key;try{DhikrStore.setItem('adhkar-reminders',JSON.stringify(sent))}catch(_){}}}}
@@ -616,7 +676,7 @@ const additionalGroups177=[["الصلاة وقيام الليل",[["دعاء ا�
   ["صلاح الذرية","رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَٰلِحًۭا تَرْضَىٰهُ وَأَصْلِحْ لِى فِى ذُرِّيَّتِىٓ ۖ إِنِّى تُبْتُ إِلَيْكَ وَإِنِّى مِنَ ٱلْمُسْلِمِينَ","q46:15"]]],
   ["الفرج والنجاة",[["النجاة من الظلم","رَبَّنَا لَا تَجْعَلْنَا مَعَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ","q7:47"],
   ["الفصل بالحق","رَبَّنَا ٱفْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِٱلْحَقِّ وَأَنتَ خَيْرُ ٱلْفَٰتِحِينَ","q7:89"],
-  ["النجاة برحمة الله","عَلَى ٱللَّهِ تَوَكَّلْنَا رَبَّنَا لَا تَجْعَلْنَا فِتْنَةًۭ لِّلْقَوْمِ ٱلظَّٰلِمِينَ ۝ وَنَجِّنَا بِرَحْمَتِكَ مِنَ ٱلْقَوْمِ ٱلْكَٰفِرِينَ","q10:85"],
+  ["النجاة برحمة الله","عَلَى ٱللَّهِ تَوَكَّلۡنَا رَبَّنَا لَا تَجۡعَلۡنَا فِتۡنَةٗ لِّلۡقَوۡمِ ٱلظَّٰلِمِينَ ﴿٨٥﴾ وَنَجِّنَا بِرَحۡمَتِكَ مِنَ ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ ﴿٨٦﴾","q10:85-86"],
   ["دعاء أيوب","أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ","q21:83"],
   ["المنزل المبارك","رَّبِّ أَنزِلْنِى مُنزَلًۭا مُّبَارَكًۭا وَأَنتَ خَيْرُ ٱلْمُنزِلِينَ","q23:29"],
   ["الاستعاذة من الشياطين","رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَٰتِ ٱلشَّيَٰطِينِ ۝ وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ","q23:97"],
@@ -641,7 +701,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.22';
+const LOCAL_LOGIN_VERSION='1.0.23';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -687,7 +747,7 @@ viewS=function(){
     '<details class="profile-backup"><summary>الحفظ والاستعادة</summary><p class="nt2">لنقل التقدم إلى جهاز آخر: نزّل النسخة هنا واستعدها هناك. اسم المستخدم وكلمة المرور وحدهما لا ينقلان البيانات.</p><div class="chs"><button class="ch" id="backup13" type="button">تنزيل نسخة</button><button class="ch" id="restore13" type="button">استعادة ملف</button></div></details>'+
     '<div class="chs profile-refresh"><button class="ch" type="button" data-local-action="refresh">فحص تحديث التطبيق</button></div>'+
     '<input hidden type="file" id="file13" accept="application/json,.json">'+
-    '<p class="mut">الإصدار ١.٠.٢٢</p><p id="status13" role="status"></p>';
+    '<p class="mut">الإصدار ١.٠.٢٣</p><p id="status13" role="status"></p>';
 };
 document.addEventListener('click',async e=>{
   const button=e.target.closest('[data-local-action]');
@@ -702,7 +762,7 @@ document.addEventListener('click',async e=>{
       const registration=await navigator.serviceWorker?.getRegistration();
       if(!registration){say('تعمل نسخة الويب حاليًا؛ يمكنك فتح الرابط لتحديثها.');return}
       await registration.update();
-      say(registration.waiting?'تحديث جديد جاهز. أغلق التطبيق وافتحه ليظهر.':'تم فحص التحديثات؛ أنت تستخدم الإصدار ١.٠.٢٢.');
+      say(registration.waiting?'تحديث جديد جاهز. أغلق التطبيق وافتحه ليظهر.':'تم فحص التحديثات؛ أنت تستخدم الإصدار ١.٠.٢٣.');
     }catch(_){say('تعذّر فحص التحديث بسبب الاتصال. جرّب لاحقًا.')}
     return;
   }
@@ -1024,70 +1084,86 @@ viewH=function(){
 };
 render();
 
-/* Optional daily goal, step-through and Hijri calendar settings 1.6.0 */
+/* Optional daily goal, step-through and Hijri calendar settings. */
 let hijriCalendarOffset=0;
-function hijriPartsFor(d){
-  const formats=['islamic-umalqura','islamic-civil','islamic'];
-  for(const cal of formats){
-    try{
-      const formatter=new Intl.DateTimeFormat('en',{calendar:cal,numberingSystem:'latn',year:'numeric',month:'numeric',day:'numeric',era:'short'});
-      if(formatter.resolvedOptions().calendar!==cal)continue;
-      const parts=formatter.formatToParts(d);
-      const n=k=>Number(parts.find(p=>p.type===k)?.value);
-      const year=n('year'),month=n('month'),day=n('day');
-      if(parts.find(p=>p.type==='era')?.value==='AH'&&Number.isInteger(year)&&year>0&&year<d.getFullYear()&&month>=1&&month<=12&&day>=1&&day<=30)return{year,month,day,calendar:cal};
-    }catch(_){}
-  }
-  throw Error('Hijri calendar unavailable');
+/* 1.7.2 — Navigable, keyboard-accessible Hijri calendar (Umm al-Qura when supported). */
+let hijriSelectedDate171='';
+const hijriOccasion171=(m,d)=>{
+  const o=[];
+  if(m===9){if(d===1)o.push('بداية رمضان');else o.push('شهر رمضان')}
+  if(m===10&&d===1)o.push('عيد الفطر');
+  if(m===12&&d===9)o.push('يوم عرفة');
+  if(m===12&&d===10)o.push('عيد الأضحى');
+  if(m===1&&d===10)o.push('عاشوراء');
+  if(m===12&&d===13)o.push('من أيام التشريق');
+  else if([13,14,15].includes(d))o.push('الأيام البيض');
+  return o;
+};
+function whiteDaysNote103(month){
+  return '<aside class="white-days-note103"><strong>الأيام البيض — كل شهر هجري</strong><p>يُستحب صيام أيام ١٣ و١٤ و١٥ من كل شهر هجري، وليس شهرًا معينًا.</p>'+
+    '<a href="https://sunnah.com/tirmidhi:761" target="_blank" rel="noopener noreferrer">الترمذي ٧٦١ · حسن ↗</a>'+
+    (month===9?'<p>في رمضان يكون صيام هذه الأيام ضمن صيام رمضان الواجب.</p>':'')+(month===12?'<p>تنبيه: ١٣ ذو الحجة من أيام التشريق، فلا يُصام إلا لمن لم يجد الهدي من الحجاج.</p><a href="https://sunnah.com/bukhari:1997,1998" target="_blank" rel="noopener noreferrer">البخاري ١٩٩٧–١٩٩٨ ↗</a>':'')+'</aside>';
 }
-function addCalendarDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)}
+function calendarDay171(ymd){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(ymd))throw Error('invalid-date');
+  const [y,m,d]=ymd.split('-').map(Number);
+  const date=new Date(y,m-1,d,12);
+  if(date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)throw Error('invalid-date');
+  return date;
+}
+function hijriDayDetails171(date){
+  const part=hijriPartsFor(date),occasion=hijriOccasion171(part.month,part.day);
+  const hijri=hijriDateLabel123(date);
+  const gregorian=gregorianDateLabel123(date);
+  return '<strong data-no-translate>'+escapeUserText(hijri)+'</strong><p data-no-translate>'+DhikrLocale.locale('الموافق ميلاديًا: ','Gregorian date: ','Gregoriaanse datum: ')+escapeUserText(gregorian)+'</p>'+
+    (occasion.length?'<div class="hijri-occasion-detail">✦ '+occasion.join(' · ')+'</div>':'<p class="nt2">لا توجد مناسبة محددة مسجلة لهذا اليوم.</p>');
+}
 function hijriCalendarMarkup(offset=0){
   try{
     const todayDate=new Date(),date=new Date(todayDate.getFullYear(),todayDate.getMonth(),todayDate.getDate(),12);
-    const current=hijriPartsFor(date);
-    let first=date;
-    for(let i=0;i<35&&hijriPartsFor(first).day!==1;i++)first=addCalendarDays(first,-1);
-    if(hijriPartsFor(first).day!==1)throw Error('Month start');
-    const advance=(start,step)=>{
-      if(step>0){
-        const m=hijriPartsFor(start),y=m.year;
-        let next=addCalendarDays(start,28);
-        for(let i=0;i<8;i++){
-          const p=hijriPartsFor(next);
-          if(p.month!==m.month||p.year!==y){
-            while(hijriPartsFor(next).day!==1)next=addCalendarDays(next,-1);
-            return next;
-          }
-          next=addCalendarDays(next,1);
-        }
-      }else{
-        let prior=addCalendarDays(start,-1);
-        for(let i=0;i<35&&hijriPartsFor(prior).day!==1;i++)prior=addCalendarDays(prior,-1);
-        if(hijriPartsFor(prior).day===1)return prior;
-      }
-      throw Error('Unable to navigate month');
-    };
-    for(let i=0;i<Math.min(24,Math.abs(offset));i++)first=advance(first,offset>0?1:-1);
-    const p=hijriPartsFor(first);
+    const original=hijriPartsFor(date),target=original.year*12+original.month-1+Math.max(-120,Math.min(120,Number(offset)||0));
+    const year=Math.floor(target/12),month=target-year*12+1;
+    const start=hijriMonthStart123(year,month),end=hijriMonthStart123(month===12?year+1:year,month===12?1:month+1);
+    const first=hijriDateFromOrdinal123(start),p=hijriPartsFor(first);
+    const monthLength=end-start;
     const title=hijriTitle122(p);
-    const todayHijri=new Intl.DateTimeFormat(DhikrLocale.locale('ar-SA-u-ca-','en-u-ca-')+current.calendar,{day:'numeric',month:'long',year:'numeric'}).format(date);
-    const headers=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-    let cells=headers.map(x=>'<span class="hijri-weekday">'+x+'</span>').join('');
+    const name=hijriName122(p);
+    const headers=DhikrLocale.locale(calendarWeekdays123.ar,['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],['zo','ma','di','wo','do','vr','za']);
+    let cells=headers.map(x=>'<span class="hijri-weekday" role="columnheader" data-no-translate>'+x+'</span>').join('');
     for(let i=0;i<first.getDay();i++)cells+='<span class="hijri-empty" aria-hidden="true"></span>';
-    let d=first;
-    for(let i=0;i<31;i++){
+    let d=first,firstKey=fd(first);
+    const currentInMonth=p.year===original.year&&p.month===original.month;
+    const currentlySelected=hijriSelectedDate171;
+    let effectiveSelection=currentInMonth?fd(date):firstKey;
+    if(currentlySelected){
+      try{const h=hijriPartsFor(calendarDay171(currentlySelected));if(h.year===p.year&&h.month===p.month)effectiveSelection=currentlySelected}catch(_){}
+    }
+    for(let i=0;i<monthLength;i++){
       const part=hijriPartsFor(d);
       if(part.year!==p.year||part.month!==p.month)break;
-      const isToday=d.getFullYear()===date.getFullYear()&&d.getMonth()===date.getMonth()&&d.getDate()===date.getDate();
-      cells+='<div class="hijri-day'+(isToday?' is-today':'')+'"'+(isToday?' aria-current="date"':'')+'><b data-no-translate>'+hijriNumber122(part.day)+'</b><small data-no-translate>'+hijriNumber122(d.getDate())+DhikrLocale.locale('م',' G',' G')+'</small></div>';
-      d=addCalendarDays(d,1);
+      const isToday=fd(d)===fd(date);
+      const active=fd(d)===effectiveSelection;
+      const events=hijriOccasion171(part.month,part.day);
+      const white=events.includes('الأيام البيض');
+      const label=hijriDateLabel123(d)+(events.length?DhikrLocale.locale('، ',', ',', ')+events.map(DhikrLocale.t).join(DhikrLocale.locale('، ',', ',', ')):'');
+      cells+='<button type="button" class="hijri-day'+(white?' white-day103':'')+(isToday?' is-today':'')+(active?' is-selected':'')+'" data-hijri-date="'+fd(d)+'" aria-label="'+escapeUserText(label)+'" aria-pressed="'+(active?'true':'false')+'"'+(isToday?' aria-current="date"':'')+'><b data-no-translate>'+hijriNumber122(part.day)+'</b><small data-no-translate>'+hijriNumber122(d.getDate())+DhikrLocale.locale('م',' G',' G')+'</small>'+(events.length?'<i aria-hidden="true">✦</i>':'')+'</button>';
+      d=hijriDateFromOrdinal123(start+i+1);
     }
-    return '<div class="hijri-nav"><button type="button" class="ch" data-hijri-step="-1" aria-label="الشهر الهجري السابق">السابق</button><strong>'+title+'</strong><button type="button" class="ch" data-hijri-step="1" aria-label="الشهر الهجري التالي">التالي</button></div>'+
-      '<div class="hijri-grid">'+cells+'</div><p class="nt2">التاريخ الهجري اليوم: '+todayHijri+'. الأرقام الصغيرة هي تواريخ ميلادية.</p>'+
-      '<p class="nt2">التقويم الهجري الحسابي (أم القرى إن كان متاحًا على الجهاز). قد يختلف عن رؤية الهلال المعتمدة في بلدك بيوم.</p>';
-  }catch(_){
-    return '<p class="nt">التقويم الهجري غير مدعوم على هذا الجهاز. جرّب تحديث متصفح Chrome.</p>';
-  }
+    const selected=effectiveSelection;
+    const selectedDate=calendarDay171(selected);
+    const years=[];
+    for(let year=original.year-10;year<=original.year+10;year++)years.push('<option value="'+year+'"'+(year===p.year?' selected':'')+'>'+hijriNumber122(year)+'</option>');
+    return '<div class="hijri-nav">'+
+      '<button type="button" class="ch" data-hijri-step="-1" aria-label="الشهر الهجري السابق">السابق</button>'+
+      '<strong data-no-translate aria-live="polite">'+hijriName122(p)+' <span class="hijri-year123">'+hijriNumber122(p.year)+DhikrLocale.locale(' هـ',' AH',' AH')+'</span></strong>'+
+      '<button type="button" class="ch" data-hijri-step="1" aria-label="الشهر الهجري التالي">التالي</button></div>'+
+      '<div class="hijri-jump171"><label for="hijriYear171">السنة الهجرية</label><select id="hijriYear171" aria-label="اختيار السنة الهجرية">'+years.join('')+'</select>'+
+      '<button class="ch" type="button" data-hijri-today="1">اليوم</button></div>'+
+      '<div class="hijri-grid" role="group" aria-label="'+DhikrLocale.locale('أيام ','Days of ','Dagen van ')+title+'">'+cells+'</div>'+
+      '<div class="hijri-selected171" id="hijriSelected171" role="status" aria-live="polite">'+hijriDayDetails171(selectedDate)+'</div>'+whiteDaysNote103(p.month)+
+      '<p class="nt2">'+(currentInMonth?'التاريخ الهجري اليوم موضح بإطار ذهبي.':'أنت تستعرض '+title+'، وليس الشهر الحالي. اضغط «اليوم» للعودة.')+' التواريخ الصغيرة ميلادية.</p>'+
+      '<p class="nt2" data-no-translate>'+ (p.calendar==='islamic-umalqura'?DhikrLocale.locale('تقويم أم القرى — بيانات محلية تعمل دون إنترنت.','Umm al-Qura calendar — works offline.','Umm al-Qura-kalender — werkt offline.'):DhikrLocale.locale('تقويم هجري حسابي خارج نطاق بيانات أم القرى المحلية.','Calculated Hijri calendar outside the local Umm al-Qura range.','Berekende hijri-kalender buiten het lokale Umm al-Qura-bereik.'))+' '+DhikrLocale.locale('قد تختلف رؤية الهلال الرسمية في بلدك.','Official moon sightings in your country may differ.','De officiële maanwaarneming in je land kan verschillen.')+'</p>';
+  }catch(_){return '<p class="nt" data-no-translate>'+DhikrLocale.locale('تعذّر قراءة تاريخ الجهاز. تحقّق من إعدادات التاريخ.','Unable to read the device date. Check your date settings.','De datum van het apparaat kon niet worden gelezen. Controleer de datuminstellingen.')+'</p>'}
 }
 /* 1.6.1 — keep the required adhkar visible and optionally remove completed cards. */
 function addExtraSettings(){
@@ -1596,95 +1672,6 @@ document.addEventListener('click',e=>{
   }catch(_){mclose();toast('تعذّرت الاستعادة ولم يُحذف تقدمك الحالي.')}
 },true);
 
-/* 1.7.2 — Navigable, keyboard-accessible Hijri calendar (Umm al-Qura when supported). */
-let hijriSelectedDate171='';
-const hijriOccasion171=(m,d)=>{
-  const o=[];
-  if(m===9){if(d===1)o.push('بداية رمضان');else o.push('شهر رمضان')}
-  if(m===10&&d===1)o.push('عيد الفطر');
-  if(m===12&&d===9)o.push('يوم عرفة');
-  if(m===12&&d===10)o.push('عيد الأضحى');
-  if(m===1&&d===10)o.push('عاشوراء');
-  if(m===12&&d===13)o.push('من أيام التشريق');
-  else if([13,14,15].includes(d))o.push('الأيام البيض');
-  return o;
-};
-function whiteDaysNote103(month){
-  return '<aside class="white-days-note103"><strong>الأيام البيض — كل شهر هجري</strong><p>يُستحب صيام أيام ١٣ و١٤ و١٥ من كل شهر هجري، وليس شهرًا معينًا.</p>'+
-    '<a href="https://sunnah.com/tirmidhi:761" target="_blank" rel="noopener noreferrer">الترمذي ٧٦١ · حسن ↗</a>'+
-    (month===9?'<p>في رمضان يكون صيام هذه الأيام ضمن صيام رمضان الواجب.</p>':'')+(month===12?'<p>تنبيه: ١٣ ذو الحجة من أيام التشريق، فلا يُصام إلا لمن لم يجد الهدي من الحجاج.</p><a href="https://sunnah.com/bukhari:1997,1998" target="_blank" rel="noopener noreferrer">البخاري ١٩٩٧–١٩٩٨ ↗</a>':'')+'</aside>';
-}
-function calendarDay171(ymd){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(ymd))throw Error('invalid-date');
-  const [y,m,d]=ymd.split('-').map(Number);
-  const date=new Date(y,m-1,d,12);
-  if(date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)throw Error('invalid-date');
-  return date;
-}
-const hijriNames122={ar:['محرّم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوّال','ذو القعدة','ذو الحجة'],en:['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qidah','Dhu al-Hijjah']};
-function hijriNumber122(n){return DhikrLocale.lang==='ar'?String(n).replace(/[0-9]/g,x=>'٠١٢٣٤٥٦٧٨٩'[Number(x)]):String(n)}
-function hijriName122(p){return hijriNames122[DhikrLocale.lang==='ar'?'ar':'en'][p.month-1]}
-function hijriTitle122(p){return hijriName122(p)+' '+hijriNumber122(p.year)+DhikrLocale.locale(' هـ',' AH',' AH')}
-function hijriDayDetails171(date){
-  const part=hijriPartsFor(date),calendar=part.calendar,occasion=hijriOccasion171(part.month,part.day);
-  const hijri=hijriNumber122(part.day)+' '+hijriTitle122(part);
-  const gregorian=new Intl.DateTimeFormat(DhikrLocale.locale('ar','en','nl'),{calendar:'gregory',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(date);
-  return '<strong data-no-translate>'+escapeUserText(hijri)+'</strong><p data-no-translate>'+DhikrLocale.locale('الموافق ميلاديًا: ','Gregorian date: ','Gregoriaanse datum: ')+escapeUserText(gregorian)+'</p>'+
-    (occasion.length?'<div class="hijri-occasion-detail">✦ '+occasion.join(' · ')+'</div>':'<p class="nt2">لا توجد مناسبة محددة مسجلة لهذا اليوم.</p>');
-}
-hijriCalendarMarkup=function(offset=0){
-  try{
-    const todayDate=new Date(),date=new Date(todayDate.getFullYear(),todayDate.getMonth(),todayDate.getDate(),12);
-    const original=hijriPartsFor(date),target=original.year*12+original.month+offset;
-    let pivot=addCalendarDays(date,Math.round(offset*29.53));
-    for(let i=0;i<12;i++){
-      const now=hijriPartsFor(pivot);
-      const difference=target-(now.year*12+now.month);
-      if(!difference)break;
-      pivot=addCalendarDays(pivot,Math.round(difference*29.53));
-    }
-    const p0=hijriPartsFor(pivot);
-    if(p0.year*12+p0.month!==target)throw Error('unavailable-month');
-    const first=addCalendarDays(pivot,1-p0.day),p=hijriPartsFor(first);
-    const title=hijriTitle122(p);
-    const name=hijriName122(p);
-    const headers=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-    let cells=headers.map(x=>'<span class="hijri-weekday" role="columnheader">'+x+'</span>').join('');
-    for(let i=0;i<first.getDay();i++)cells+='<span class="hijri-empty" aria-hidden="true"></span>';
-    let d=first,firstKey=fd(first);
-    const currentInMonth=p.year===original.year&&p.month===original.month;
-    const currentlySelected=hijriSelectedDate171;
-    let effectiveSelection=currentInMonth?fd(date):firstKey;
-    if(currentlySelected){
-      try{const h=hijriPartsFor(calendarDay171(currentlySelected));if(h.year===p.year&&h.month===p.month)effectiveSelection=currentlySelected}catch(_){}
-    }
-    for(let i=0;i<30;i++){
-      const part=hijriPartsFor(d);
-      if(part.year!==p.year||part.month!==p.month)break;
-      const isToday=fd(d)===fd(date);
-      const active=fd(d)===effectiveSelection;
-      const events=hijriOccasion171(part.month,part.day);
-      const white=events.includes('الأيام البيض');
-      const label=hijriNumber122(part.day)+' '+name+' '+hijriNumber122(p.year)+(events.length?'، '+events.join('، '):'');
-      cells+='<button type="button" class="hijri-day'+(white?' white-day103':'')+(isToday?' is-today':'')+(active?' is-selected':'')+'" data-hijri-date="'+fd(d)+'" aria-label="'+label+'" aria-pressed="'+(active?'true':'false')+'"'+(isToday?' aria-current="date"':'')+'><b data-no-translate>'+hijriNumber122(part.day)+'</b><small data-no-translate>'+hijriNumber122(d.getDate())+DhikrLocale.locale('م',' G',' G')+'</small>'+(events.length?'<i aria-hidden="true">✦</i>':'')+'</button>';
-      d=addCalendarDays(d,1);
-    }
-    const selected=effectiveSelection;
-    const selectedDate=calendarDay171(selected);
-    const years=[];
-    for(let year=original.year-10;year<=original.year+10;year++)years.push('<option value="'+year+'"'+(year===p.year?' selected':'')+'>'+hijriNumber122(year)+'</option>');
-    return '<div class="hijri-nav">'+
-      '<button type="button" class="ch" data-hijri-step="-1" aria-label="الشهر الهجري السابق">السابق</button>'+
-      '<strong data-no-translate aria-live="polite">'+title+'</strong>'+
-      '<button type="button" class="ch" data-hijri-step="1" aria-label="الشهر الهجري التالي">التالي</button></div>'+
-      '<div class="hijri-jump171"><label for="hijriYear171">السنة الهجرية</label><select id="hijriYear171" aria-label="اختيار السنة الهجرية">'+years.join('')+'</select>'+
-      '<button class="ch" type="button" data-hijri-today="1">اليوم</button></div>'+
-      '<div class="hijri-grid" role="group" aria-label="أيام '+title+'">'+cells+'</div>'+
-      '<div class="hijri-selected171" id="hijriSelected171" role="status" aria-live="polite">'+hijriDayDetails171(selectedDate)+'</div>'+whiteDaysNote103(p.month)+
-      '<p class="nt2">'+(currentInMonth?'التاريخ الهجري اليوم موضح بإطار ذهبي.':'أنت تستعرض '+title+'، وليس الشهر الحالي. اضغط «اليوم» للعودة.')+' التواريخ الصغيرة ميلادية.</p>'+
-      '<p class="nt2">بحسب تقويم أم القرى إن كان متاحًا على الجهاز، وإلا يُستخدم التقويم الهجري الحسابي؛ قد تختلف رؤية الهلال الرسمية في بلدك.</p>';
-  }catch(_){return '<p class="nt">التقويم الهجري غير مدعوم أو السنة خارج النطاق في هذا المتصفح.</p>'}
-};
 document.addEventListener('change',e=>{
   if(e.target?.id!=='hijriYear171')return;
   const selected=Number(e.target.value);
@@ -1772,6 +1759,7 @@ render=function(){
       '<p class="nt2">'+DhikrLocale.locale('تبقى نصوص القرآن والأذكار بالعربية في اللغات الثلاث.','Quran and dhikr texts remain in Arabic in all three languages.')+'</p></div>');
   }
   if(tab==='s')orderSettings114();
+  updateHijriHeader123();
   DhikrLocale.localize();
 };
 // Arrange existing settings as complete heading/panel groups; no setting or value is recreated.
@@ -1795,6 +1783,7 @@ document.addEventListener('click',event=>{
   if(DhikrLocale.setLanguage(button.dataset.uiLanguage))location.reload();
 });
 
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateHijriHeader123();const panel=document.getElementById('hijriCalendar16');if(panel)panel.innerHTML=hijriCalendarMarkup(hijriCalendarOffset)}});
 const firstVisit177=!DY.includes(fd(new Date()));
 render();
 if(!firstVisit177)showVisit175(false);

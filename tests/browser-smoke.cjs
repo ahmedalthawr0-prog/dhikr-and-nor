@@ -86,12 +86,23 @@ async function main(){
     assert.ok(categories110,'All 24 lightweight categories and 160 cards match current texts/counts/references exactly');
     assert.ok(await evalJs(`(()=>{tab='m';render();const e=document.querySelector('.publisher111 a');if(!e||document.querySelector('.publisher111 details,.publisher111 small'))return false;const before=JSON.stringify(st.c);e.addEventListener('click',ev=>ev.preventDefault(),{once:true});e.click();const ok=JSON.stringify(st.c)===before;tab='h';render();return ok})()`),'Compact source links do not count as a dhikr tap');
 
-    assert.ok(await evalJs(`(()=>{tab='o';OC=22;render();const card=document.querySelector('[data-k="o22-2"]');return card.querySelector('.t').textContent.endsWith('ٱلۡكَٰفِرِينَ ﴿٨٦﴾')&&!!card.querySelector('a[href$="/10/85-86"]')})()`),'Rescue supplication has both entire verse excerpts and a complete range');
+    const rescue123='عَلَى ٱللَّهِ تَوَكَّلۡنَا رَبَّنَا لَا تَجۡعَلۡنَا فِتۡنَةٗ لِّلۡقَوۡمِ ٱلظَّٰلِمِينَ ﴿٨٥﴾ وَنَجِّنَا بِرَحۡمَتِكَ مِنَ ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ ﴿٨٦﴾';
+    const reference123=JSON.stringify(rescue123);
+    const rescueCheck123=`(()=>{tab='o';OC=22;render();const card=document.querySelector('[data-k="o22-2"]'),t=card.querySelector('.t');return G[22].i[2].t===${reference123}&&t.textContent===${reference123}&&!!card.querySelector('a[href$="/10/85-86"]')&&DhikrMeanings.arabicEvidence(t.textContent)?.verses[1][1]==='وَنَجِّنَا بِرَحۡمَتِكَ مِنَ ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ'})()`;
+    assert.ok(await evalJs(rescueCheck123),'Rescue supplication uses the complete QuranEnc text directly in data and display');
+    await send('Emulation.setDeviceMetricsOverride',{width:320,height:700,deviceScaleFactor:1,mobile:true});
+    await sleep(100);
+    assert.ok(await evalJs(`(()=>{const t=document.querySelector('[data-k="o22-2"] .t');t.scrollIntoView({block:'center'});const box=t.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(t);return t.textContent===${reference123}&&t.scrollHeight<=t.clientHeight+2&&[...r.getClientRects()].every(x=>x.left>=box.left-3&&x.right<=box.right+3)&&getComputedStyle(t).webkitLineClamp==='none'})()`),'Complete verse remains visible on a 320px mobile screen');
+    await send('Emulation.clearDeviceMetricsOverride');
+    assert.ok(await evalJs(`(async()=>{const old=Object.getOwnPropertyDescriptor(navigator,'clipboard');let copied;Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{copied=t}}});try{cpy('o22-2');await new Promise(r=>setTimeout(r,30));return copied===${JSON.stringify(rescue123+'\n— ذكر ونور')}}finally{if(old)Object.defineProperty(navigator,'clipboard',old);else delete navigator.clipboard}})()`),'Copy action includes the whole rescue supplication');
     assert.ok(await evalJs(`(()=>{tab='o';OC=11;render();const card=document.querySelector('[data-k="o11-5"]');return card.textContent.includes('6324')&&!!card.querySelector('a[href$="/hadith/65913"]')&&!!card.querySelector('a[href*="#page="]')})()`),'Sleep supplication restores Bukhari 6324 with exact publisher source');
     assert.ok(await evalJs(`(()=>{tab='o';OC=13;render();return document.querySelector('[data-k="o13-13"]').textContent.includes('اختلف أهل الحديث')})()`),'Disputed thank-you narration is clearly labelled');
     assert.ok(await evalJs(`(()=>{tab='o';OC=18;render();const full=document.querySelector('[data-k="o18-0"] .t').textContent,short=document.querySelector('[data-k="o18-7"]');return full.startsWith(short.querySelector('.t').textContent)&&full!==short.querySelector('.t').textContent&&short.textContent.includes('مقتطف')})()`),'Short supplication is a labelled excerpt, not a second full text');
     assert.ok(await evalJs(`(()=>{const old=S.t1;try{S.t1="bad-time' data-test-unsafe='1";tab='s';render();const field=document.getElementById('t1');return field.value==='06:00'&&!field.hasAttribute('data-test-unsafe')&&validReminderTime122('24:00','17:00')==='17:00'}finally{S.t1=old;tab='h';render()}})()`),'Invalid reminder times cannot create HTML attributes');
-    assert.ok(await evalJs(`(()=>{const Native=Intl.DateTimeFormat;Intl.DateTimeFormat=function(){return new Native('en',{calendar:'gregory',year:'numeric',month:'numeric',day:'numeric',era:'short'})};try{return hijriCalendarMarkup().includes('غير مدعوم')}finally{Intl.DateTimeFormat=Native}})()`),'Hijri calendar rejects silent Gregorian fallback');
+    const calendarCheck123=`(()=>{const Native=Intl.DateTimeFormat;Intl.DateTimeFormat=function(){throw Error('Hijri Intl unavailable')};try{tab='s';hijriCalendarOffset=0;hijriSelectedDate171='';render();const panel=document.getElementById('hijriCalendar16'),part=hijriPartsFor(new Date()),title=panel.querySelector('.hijri-nav strong')?.textContent,today=panel.querySelector('[aria-current="date"]'),details=panel.querySelector('#hijriSelected171 strong');return (panel.querySelectorAll('button[data-hijri-date]').length>=29)&&title===hijriTitle122(part)&&!!today&&details?.textContent===hijriDateLabel123(new Date())&&document.getElementById('dt').textContent.endsWith(hijriDateLabel123(new Date()))&&!/\b(?:BC|CE)\b/.test(title)&&hijriPartsFor(new Date(2027,0,1,12)).day===23}finally{Intl.DateTimeFormat=Native}})()`;
+    assert.ok(await evalJs(calendarCheck123),'Arabic header and settings use the same local calendar even when Intl is entirely unavailable');
+    await evalJs("tab='h';render()");
+
     const originalDays=await evalJs("DY.filter(d=>d===fd(new Date())).length");
     assert.equal(originalDays,1,'Day is counted only once');
     assert.ok(await evalJs("!document.getElementById('shareApp106').hidden"),'App sharing is accessible from Home');
@@ -388,6 +399,10 @@ async function main(){
     await evalJs("(()=>{S.showVirtues=true;sv();tab='s';pushAppRoute17();render();document.querySelector('[data-ui-language=en]').click()})()");
     await sleep(2350);
     assert.ok(await evalJs("!document.getElementById('bootStatus107')&&document.documentElement.lang==='en'&&document.documentElement.dir==='ltr'&&document.querySelector('#nv [data-t=s]').textContent.trim()==='Settings'"),'English interface is saved and LTR after reload');
+    assert.ok(await evalJs(calendarCheck123),'Calendar and header work in en with no browser calendar support');
+    assert.equal(await evalJs("hijriDateLabel123(new Date(2027,0,1,12))"),'23 Rajab 1448 AH');
+    assert.ok(await evalJs(rescueCheck123),'Complete Arabic rescue supplication remains unchanged in en');
+    await evalJs("tab='s';render()");
     assert.ok(await evalJs("document.querySelector('#languageSettings101 h2')===null&&document.querySelector('[data-ui-language=en]').getAttribute('aria-pressed')==='true'&&document.querySelector('[data-s=\\\"showVirtues:t\\\"]').textContent.includes('Show dhikr virtues')"),'English settings and default benefits toggle');
     assert.equal(await evalJs("DhikrStore.getItem('adhkar-v1')"),oldData,'Language switch preserves progress');
     await evalJs("document.querySelector('#nv [data-t=m]').click()");
@@ -407,6 +422,10 @@ async function main(){
     await evalJs("document.querySelector('#nv [data-t=s]').click();document.querySelector('[data-ui-language=nl]').click()");
     await sleep(2350);
     assert.ok(await evalJs("!document.getElementById('bootStatus107')&&document.documentElement.lang==='nl'&&document.documentElement.dir==='ltr'&&document.querySelector('#nv [data-t=s]').textContent.trim()==='Instellingen'"),'Dutch interface is saved and LTR after reload');
+    assert.ok(await evalJs(calendarCheck123),'Calendar and header work in nl with no browser calendar support');
+    assert.equal(await evalJs("hijriDateLabel123(new Date(2027,0,1,12))"),'23 Rajab 1448 AH');
+    assert.ok(await evalJs(rescueCheck123),'Complete Arabic rescue supplication remains unchanged in nl');
+    await evalJs("tab='s';render()");
     await evalJs("document.querySelector('#nv [data-t=m]').click()");
     assert.equal(await evalJs("document.querySelector('#ls .c .t').textContent"),arText,'Arabic recitation unchanged in Dutch');
     assert.ok(await evalJs("document.querySelector('#ls .c .t').lang==='ar'&&document.querySelector('#ls .c .t').dir==='rtl'&&document.querySelector('#ls .c [data-cp]').textContent==='Kopiëren'"),'Dutch controls with protected Arabic text');
@@ -447,7 +466,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.22-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.23-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }
