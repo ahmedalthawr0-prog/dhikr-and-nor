@@ -350,7 +350,14 @@ async function main(){
       S.cardStyle='royal';S.showVirtues=true;ap();tab='o';OC=1;render();
       if(document.querySelector('#ls').textContent.includes('ثلاث وثلاثون مرة لهذا الذكر'))return false;
       const note=document.querySelector('.dhikr-source-note');
-      if(!note || getComputedStyle(note).backgroundColor!=='rgb(6, 60, 53)')return false;
+      if(!note||!note.closest('.evidence124')||note.getClientRects().length)return false;
+      const disclosure=note.closest('details'),before=JSON.stringify(st.c);
+      disclosure.querySelector('summary').click();
+      if(!disclosure.open||!note.getClientRects().length||JSON.stringify(st.c)!==before)return false;
+      note.click();
+      if(JSON.stringify(st.c)!==before)return false;
+      disclosure.querySelector('summary').click();
+      if(disclosure.open||note.getClientRects().length)return false;
       let total=0;
       for(let i=15;i<G.length;i++){
         OC=i;render();
@@ -390,10 +397,29 @@ async function main(){
       S.meanings=previous;
       for(const view of ['m','e',...G.map((_,i)=>i)]){
         tab=typeof view==='number'?'o':view;OC=tab==='o'?view:null;render();
-        if(document.querySelector('.evidence124 p,.evidence124 a[href*="/data/en/"],.evidence124 a[href*="/data/nl/"],.evidence124 a[href*="english_rwwad"]'))return false;
+        if(document.querySelector('.c .dhikr-source-note:not(.evidence124 .dhikr-source-note)'))return false;
+        if([...document.querySelectorAll('.dhikr-source-note')].some(n=>n.getClientRects().length))return false;
+        if(document.querySelector('.evidence124 p:not(.dhikr-source-note),.evidence124 a[href*="/data/en/"],.evidence124 a[href*="/data/nl/"],.evidence124 a[href*="english_rwwad"]'))return false;
       }
       return true;
     })()`),'Evidence shows only original references and keeps translation links separate');
+    assert.ok(await evalJs(`(()=>{
+      for(const period of ['m','e']){
+        tab=period;render();
+        for(const text of ['ورد التكرار ثلاثًا في حصن المسلم ٨٧','يجمع حصن المسلم ٨٢ الدعاءين']){
+          const note=[...document.querySelectorAll('.dhikr-source-note')].find(n=>n.textContent.includes(text));
+          const box=note?.closest('details'), before=JSON.stringify(st.c);
+          if(!box||box.open||note.getClientRects().length)return false;
+          box.querySelector('summary').click();
+          if(!box.open||!note.getClientRects().length||!box.querySelector('a')||JSON.stringify(st.c)!==before)return false;
+          note.click();
+          if(JSON.stringify(st.c)!==before)return false;
+          box.querySelector('summary').click();
+          if(box.open||note.getClientRects().length)return false;
+        }
+      }
+      return true;
+    })()`),'Both reported notices are confined to the source disclosure');
     const audit=await evalJs(`(()=>{
       const fixes=[['الاستعاذة من شرّ الأعمال','https://sunnah.com/muslim:2716a'],['التوكّل والاستعاذة من الضلال','https://sunnah.com/muslim:2717'],['دعاء أيوب','https://quran.com/21/83']];
       return {sections:G.length, cards:G.reduce((sum,g)=>sum+g.i.length,0), ok:fixes.every(([title,url])=>{
@@ -502,7 +528,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.25-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.26-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

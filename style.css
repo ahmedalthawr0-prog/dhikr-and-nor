@@ -652,7 +652,6 @@ body .mut,body .nt2,body .nt,body .s{color:var(--mut)}
 /* 1.7.1 — Quranic text, accurate count numerals, confirmation sheets and Hijri controls. */
 #ls .t{line-height:2.45!important;letter-spacing:normal!important;text-wrap:pretty;overflow-wrap:normal;word-break:normal;padding-block:4px}
 #ls .t :is(sup,small){vertical-align:baseline}
-#ls .dhikr-source-note{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.9;margin:11px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border-inline-start:3px solid var(--ok);color:var(--ink);font-weight:550;overflow-wrap:break-word}
 #ls :is(.b,.stn,.big b,.bx b,.goal-stage strong,.wkr i){
   font-family:system-ui,'Segoe UI','Noto Sans Arabic',sans-serif!important;font-feature-settings:"tnum" 1;
   font-weight:800;line-height:1.6!important;font-size:max(19px,1.1em);font-variant-numeric:tabular-nums
@@ -715,8 +714,6 @@ body[data-active-tab=f] #nv button{padding-inline:1px;font-size:clamp(10px,2.9vw
 @media(prefers-reduced-motion:reduce){.visit175{animation:none}}
 
 /* Notes inherit the card palette even when the page theme is light. */
-#ls .c .dhikr-source-note{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-size:1rem;line-height:2}
-:root[data-card-style="royal"] #ls .c .dhikr-source-note{color:#fff7df;background:#063c35;border-inline-start-color:#f7d891}
 :root[data-card-style="royal"] #ls .c .fav-action{color:#ffe59f;background:#073f38;border-color:#e4c47f}
 :root[data-card-style="royal"] #ls .c .fav-action[aria-pressed=true],:root[data-card-style="royal"] #ls .c.done .b{color:#073931;background:#ffe4a3}
 :root[data-card-style="royal"] #qs{background:#0b453e;color:#fff8e4;border:1px solid #d5b571}
@@ -886,3 +883,5 @@ html[data-card-style="royal"] #ls .c .publisher111{color:#fff4d8}
 .evidence124 summary .virtue-heading118{display:inline;font-size:1rem}
 .evidence124 .publisher111,.virtue174 .evidence124 .virtue-source112{font-size:.8rem;min-height:26px;line-height:1.6;border:0;border-radius:0;background:none;width:auto;height:auto;max-width:100%;overflow-wrap:anywhere}
 .evidence124:not([open])>:not(summary){display:none!important}
+
+#ls .evidence124 .dhikr-source-note{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.8rem;line-height:1.75;color:inherit;margin:5px 0 7px;padding:0;overflow-wrap:anywhere;text-align:start}

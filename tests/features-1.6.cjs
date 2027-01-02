@@ -42,7 +42,7 @@ assert.ok(!js.includes('يُحتسب اليوم عند إتمام أذكار ا�
 assert.ok(js.includes("مختارات من أذكار النوم"),'Corrected selected-sleep heading');
 assert.ok(js.includes('هذه مختارات من الأذكار'),'Lists are selections');
 assert.ok(!js.includes('أيام الحماس لا تشترط إكمال أذكار المئة'),'Misleading goal explanation removed');
-assert.ok(css.includes('.dhikr-source-note'),'Sources and editorial notes visible');
+assert.ok(css.includes('.dhikr-source-note'),'Editorial notes styled inside the source disclosure');
 assert.ok(js.includes("document.querySelector('.calendar-setup')?.remove()"),'Misleading background reminders removed');
 assert.ok(js.includes('document.hidden'),'Reminders are not falsely claimed while app is closed');
 console.log('PASS: benefits separated from proofs, keyboard-card count, daily-open goals, backups and Hijri calendar.');
