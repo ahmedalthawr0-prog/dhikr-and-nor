@@ -35,7 +35,7 @@ assert.ok(js.includes('data-hijri-today'), 'Today button');
 assert.ok(js.includes('data-hijri-date'), 'Keyboard and screen reader accessible calendar days');
 assert.ok(js.includes('hijriOccasion171'), 'Eids, Arafah, Ramadan, Ashura, white days');
 assert.ok(js.includes("العدد '+ar(x.n)+' هنا هدف تحفيزي"),'Pre-existing voluntary count notes remain unchanged');
-assert.ok(js.includes('إظهار فضل الذكر')&&js.includes('إظهار مصدر الذكر'),'Benefits section exists in settings');
+assert.ok(js.includes('الفوائد')&&!js.includes('data-s="showSources:t"'),'Benefits section exists in settings');
 assert.ok(js.includes('sourceLink175')&&!js.includes('virtueSources174'));
 assert.ok(js.includes('m2710a')&&js.includes('b6313'));
 assert.ok(!js.includes('يُحتسب اليوم عند إتمام أذكار الصباح أو المساء'),'Old completion-based description removed');

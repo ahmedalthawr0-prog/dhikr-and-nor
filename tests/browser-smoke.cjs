@@ -217,7 +217,7 @@ async function main(){
     await evalJs("(()=>{tab='s';render()})()");
     assert.equal(await evalJs("document.querySelector('#ls h2').textContent.trim()"),'قراءة الأذكار','Reading settings appear first');
     assert.ok(await evalJs("document.querySelector('#ls h2').nextElementSibling.id==='readingSettings161'&&document.getElementById('languageSettings101')&&!document.getElementById('performanceSettings107')&&!document.querySelector('[data-performance107]')"),'Important settings prioritized with performance options removed');
-    assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !!document.querySelector('[data-s^=showSources]') && !!document.querySelector('#sourceLegend112') && !document.querySelector('.dhikr-benefits172')"));
+    assert.ok(await evalJs("!!document.querySelector('[data-s^=showVirtues]') && !document.querySelector('[data-s^=showSources]') && !document.querySelector('#sourceLegend112') && !document.querySelector('.dhikr-benefits172')"));
     assert.ok(await evalJs("!document.querySelector('#virtueSources174') && !!document.querySelector('#virtueHelp176')"));
     assert.ok(await evalJs("(()=>{document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return Array.from(document.querySelectorAll('.virtue174')).some(el=>el.querySelector('.published-virtue112')?.textContent===DhikrMeanings.virtue('sayyid').text&&el.querySelector('.virtue-source112')?.href===DhikrMeanings.virtue('sayyid').link)})()"));
     assert.ok(await evalJs(`(()=>{
@@ -225,17 +225,20 @@ async function main(){
       const k=select().dataset.k;
       delete st.c[k];save();render();
       const card=select(),link=card.querySelector('.virtue-source112');
-      if(!link.closest('.virtue-heading118')||!link.getAttribute('aria-label')?.includes('Source:')||card.querySelector('.virtue174 > a'))return false;
+      if(!link.closest('.evidence124')||!link.getAttribute('aria-label')?.includes('Source:')||card.querySelector('.virtue174 > a'))return false;
       link.addEventListener('click',event=>event.preventDefault(),{once:true});link.click();
       if(st.c[k])return false;
+      const disclosure=link.closest('details');if(disclosure.open||link.getClientRects().length)return false;
       card.querySelector('.virtue174 strong').click();
+      if(!disclosure.open||!link.getClientRects().length||st.c[k])return false;
+      card.querySelector('.published-virtue112').click();
       if(st.c[k]!==1)return false;
       card.querySelector('.published-virtue112').click();
       if(st.c[k]!==2)return false;
       card.querySelector('.virtue174').click();
       card.querySelector('.published-virtue112').click();
       return st.c[k]===3&&card.classList.contains('done');
-    })()`),'Virtue heading and text each count once while credit links do not count');
+    })()`),'Opening evidence does not count and the virtue text counts once');
     assert.ok(await evalJs(`(()=>{
       const cards=[...document.querySelectorAll('.c[data-k]')];
       const ten=()=>[...document.querySelectorAll('.c[data-n="10"]')].some(c=>!c.querySelector('.virtue174')&&c.querySelector('a[href$="#L463-L468"]'));
@@ -267,9 +270,8 @@ async function main(){
     assert.ok(await evalJs("(()=>{tab='t';render();return document.querySelectorAll('.zgroup .ch').length===14&&!document.querySelector('[data-z^=g]')})()"));
     await evalJs("(()=>{tab='s';render();document.querySelector('[data-s^=showVirtues]').click()})()");
     assert.ok(await evalJs("!S.showVirtues&&S.showSources"));
-    assert.ok(await evalJs("(()=>{tab='m';render();return !!document.querySelector('.publisher111')&&!document.querySelector('.virtue174')})()"),'Sources stay visible with virtues disabled');
-    assert.ok(await evalJs("(()=>{tab='s';render();document.querySelector('[data-s^=showSources]').click();document.querySelector('[data-s^=showVirtues]').click();tab='m';render();return !document.querySelector('.publisher111')&&!!document.querySelector('.virtue174 .virtue-source112')})()"),'Virtue quotation and mandatory credit stay visible independently of dhikr sources');
-    await evalJs("(()=>{tab='s';render();document.querySelector('[data-s^=showSources]').click();document.querySelector('[data-s^=showVirtues]').click()})()");
+    assert.ok(await evalJs("(()=>{tab='m';render();return !document.querySelector('.evidence124:not([hidden]),.virtue174')})()"),'One switch hides all evidence and virtues');
+    await evalJs("(()=>{tab='s';render()})()");
     assert.ok(await evalJs("!!document.getElementById('hijriYear171')"),'Hijri year selector exists');
     assert.ok(await evalJs("document.querySelectorAll('button[data-hijri-date]').length>=29"),'Hijri day buttons are present');
     assert.ok(await evalJs(`(()=>{for(let i=0;i<12;i++){
@@ -358,6 +360,21 @@ async function main(){
       }
       return total===77;
     })()`),'Contrast, 77 sourced additions and count notes');
+    assert.ok(await evalJs(`(()=>{
+      tab='o';OC=1;render();
+      for(const i of [7,8,9]){
+        const card=document.querySelector('[data-k="o1-'+i+'"]');
+        if(card.dataset.n!=='1'||!card.querySelector('.dhikr-source-note').textContent.includes('الفجر والمغرب'))return false;
+        for(const id of [65103,6082])if(!card.querySelector('.evidence124 a[href$="/'+id+'"]'))return false;
+      }
+      for(const [section,key,quote] of [[6,'o6-1','meal'],[23,'o23-15','family'],[10,'o10-0','sunrise']]){
+        OC=section;render();
+        const card=document.querySelector('[data-k="'+key+'"]'), record=DhikrMeanings.virtue(quote);
+        if(!card.querySelector('.virtue174')?.textContent.includes(record.text)||!card.querySelector('.evidence124 a[href="'+record.link+'"]'))return false;
+      }
+      tab='e';render();
+      return [...document.querySelectorAll('.c[data-n="3"] .published-virtue112')].some(p=>p.textContent===DhikrMeanings.virtue('eveningThree').text);
+    })()`),'Verified benefits and distinct evidence for daily versus post-prayer readings');
     const audit=await evalJs(`(()=>{
       const fixes=[['الاستعاذة من شرّ الأعمال','https://sunnah.com/muslim:2716a'],['التوكّل والاستعاذة من الضلال','https://sunnah.com/muslim:2717'],['دعاء أيوب','https://quran.com/21/83']];
       return {sections:G.length, cards:G.reduce((sum,g)=>sum+g.i.length,0), ok:fixes.every(([title,url])=>{
@@ -403,7 +420,7 @@ async function main(){
     assert.equal(await evalJs("hijriDateLabel123(new Date(2027,0,1,12))"),'23 Rajab 1448 AH');
     assert.ok(await evalJs(rescueCheck123),'Complete Arabic rescue supplication remains unchanged in en');
     await evalJs("tab='s';render()");
-    assert.ok(await evalJs("document.querySelector('#languageSettings101 h2')===null&&document.querySelector('[data-ui-language=en]').getAttribute('aria-pressed')==='true'&&document.querySelector('[data-s=\\\"showVirtues:t\\\"]').textContent.includes('Show dhikr virtues')"),'English settings and default benefits toggle');
+    assert.ok(await evalJs("document.querySelector('#languageSettings101 h2')===null&&document.querySelector('[data-ui-language=en]').getAttribute('aria-pressed')==='true'&&document.querySelector('[data-s=\\\"showVirtues:t\\\"]').textContent.includes('Benefits')"),'English settings and default benefits toggle');
     assert.equal(await evalJs("DhikrStore.getItem('adhkar-v1')"),oldData,'Language switch preserves progress');
     await evalJs("document.querySelector('#nv [data-t=m]').click()");
     assert.equal(await evalJs("document.querySelector('#ls .c .t').textContent"),arText,'Arabic recitation unchanged in English');
@@ -466,7 +483,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.23-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.24-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }
@@ -478,7 +495,7 @@ async function main(){
     assert.ok(await evalJs("tab==='m'&&!!document.querySelector('#ls .c[data-k]')&&!document.querySelector('#bootStatus107')"),'Previously loaded shared deep link opens offline');
     await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
     ws.close();
-    console.log('PASS: daily visits, tap/keyboard-only card counting, separated benefits and references, backups, app navigation and low-resource webview sharing.');
+    console.log('PASS: daily visits, tap/keyboard-only card counting, integrated benefits and references, backups, app navigation and low-resource webview sharing.');
 
   }finally{child.kill('SIGTERM');server.close()}
 }

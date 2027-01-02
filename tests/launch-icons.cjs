@@ -13,9 +13,9 @@ for(const [file,size] of [['icons/icon-192.png',192],['icons/icon-512.png',512],
   assert.equal(bytes.readUInt32BE(20),size,'Height '+file);
 }
 assert.equal(manifest.icons[0].src,'icons/icon-192.png');
-assert.ok(index.includes('splash.js?v=1.0.23-official'));
-assert.ok(index.includes('style.css?v=1.0.23-official'));
-assert.ok(sw.includes('dhikr-wa-nur-v1.0.23-official'));
+assert.ok(index.includes('splash.js?v=1.0.24-official'));
+assert.ok(index.includes('style.css?v=1.0.24-official'));
+assert.ok(sw.includes('dhikr-wa-nur-v1.0.24-official'));
 assert.ok(sw.includes('assets/launch-dawn-hq.webp'),'Full-res artwork cached offline');
 assert.ok(css.includes('#zn-intro .zn-intro-ready'),'Native ready screen');
 assert.ok(css.includes('.zn-ready-track span'),'Animated loading indicator');

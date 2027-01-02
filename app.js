@@ -35,7 +35,7 @@ const G=[
 const TABS=[["m","☀️ الصباح"],["e","🌙 المساء"],["o","✨ أخرى"]];
 const ar=n=>Number(n).toLocaleString('ar-EG');TABS.length=0;TABS.push(['m','الصباح'],['e','المساء'],['o','أذكار'],['t','المسبحة'],['s','الإعدادات']);const TH={z:{n:'زمردي',l:['#0f6b57','#d9efe8','#f6f3ec','#fffdf8'],d:['#4fc3a3','#1f3a32','#0f1714','#17221e']},b:{n:'أزرق',l:['#1f5fa8','#dce9f7','#f2f5f9','#ffffff'],d:['#6fb1ee','#1d3248','#0e141b','#16202b']},p:{n:'بنفسجي',l:['#6d3fa0','#ece1f6','#f6f2f9','#ffffff'],d:['#b995e3','#2e2340','#130f1a','#1c1626']},g:{n:'عنبري',l:['#a8680f','#f5e6c8','#faf5ea','#fffcf4'],d:['#e5b04d','#3b2f17','#16120a','#211b0f']},r:{n:'وردي',l:['#b83a64','#f8dde6','#fbf3f6','#ffffff'],d:['#ee86a8','#402030','#180f13','#22161b']},s:{n:'فحمي',l:['#3d4a52','#e3e8eb','#f1f3f4','#ffffff'],d:['#9db2bd','#26323a','#0e1113','#171c20']}};const FN={a:['أميري','Amiri'],n:['نسخ','Noto Naskh Arabic'],y:['النظام','system-ui,-apple-system,sans-serif']};const SD={th:'z',md:'auto',fs:1,fn:'a',vib:true,src:true,cardStyle:'original',stepMode:true,showVirtues:false,showSources:true,meanings:'auto',meaningLanguage109:'auto'};let S={...SD};try{Object.assign(S,JSON.parse(DhikrStore.getItem('adhkar-set')||'{}'))}catch(e){}if(S.cardStyle==='classic'||S.cardStyle==='glass')S.cardStyle='original';try{const flag='dhikr-original-card-default-1.3.9';if(DhikrStore.getItem(flag)!=='1'){S.cardStyle='original';DhikrStore.setItem('adhkar-set',JSON.stringify(S));DhikrStore.setItem(flag,'1')}}catch(_){S.cardStyle='original'}const sv=()=>{try{DhikrStore.setItem('adhkar-set',JSON.stringify(S))}catch(e){}};if(!S.separateSources112){S.showSources=S.virtueDefault101?S.showVirtues!==false:true;S.showVirtues=false;S.separateSources112=true;sv()}SD.separateSources112=true;if(!S.stepVisibilityDefault17||!S.stableReading175){S.stableReading175=true;S.stepVisibilityDefault17=true;sv()}if(!S.stepHideAll103){S.stepHideAll103=true;S.stepMode=true;sv()}const autoNightAtTime=()=>{const h=new Date().getHours();return h>=17||h<6};function ap(){document.documentElement.dataset.cardStyle=['original','royal'].includes(S.cardStyle)?S.cardStyle:'original';const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)').matches,dk=S.md==='dark'||S.md==='oled'||(S.md==='auto'&&autoNightAtTime())||(S.md==='system'&&mq),t=TH[S.th]||TH.z,c=dk?t.d:t.l,o=S.md==='oled',v={'--acc':c[0],'--acc2':c[1],'--bg':o?'#000':c[2],'--card':o?'#0b0b0b':c[3],'--ink':dk?'#eae6da':'#1d2b26','--mut':dk?'#c5d4cb':'#53645b','--ok':dk?'#e0b552':'#b8892b','--bd':typeof CSS!=='undefined'&&CSS.supports&&CSS.supports('color','color-mix(in srgb, red, blue)')?'color-mix(in srgb,'+c[0]+' 22%,transparent)':dk?'#40534a':'#d9dfd9','--fs':S.fs};for(const k in v)R.style.setProperty(k,v[k]);R.dataset.theme=dk?'dark':'light';R.dataset.appliedMode=S.md;R.style.colorScheme=dk?'dark':'light';R.style.setProperty('--dhikr-font',FN[S.fn][1]+',serif');document.body.style.fontFamily=FN[S.fn][1]+',serif'}ap();try{const colorMQ=matchMedia('(prefers-color-scheme: dark)');if(colorMQ.addEventListener)colorMQ.addEventListener('change',ap);else if(colorMQ.addListener)colorMQ.addListener(ap)}catch(e){}{const h=new Date().getHours();document.getElementById('gr').textContent=h<12?'صباح الخير':h<17?'نهارك سعيد':'مساء الخير'}
 C.splice(7,0,{n:1,s:'أبو داود والترمذي · صحيح',t:'اللَّهُمَّ عَالِمَ الغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطانِ وَشَرَكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءاً، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ'},{only:'m',n:3,s:'صحيح مسلم · وردت ثلاث مرات صباحًا',t:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ'},{only:'m',n:1,s:'ابن ماجه · حسّنه الألباني',t:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا'});G.find(g=>g.g==='بعد السلام من الصلاة').i.push({...C[0],f:'آية الكرسي دبر كل صلاة',s:'النسائي · صحّحه الألباني'},...[1,2,3].map(i=>({...C[i],n:1,s:'أبو داود والترمذي والنسائي · صحيح'})));G.splice(G.length-1,0,{g:'أذكار النوم كاملة',i:[{...C[0],s:'البخاري · لا يزال عليه حافظ من الله'},...[1,2,3].map(i=>({...C[i],s:'البخاري · يُقرأ بعد النفث في الكفين ويمسح جسده'})),{f:'خواتيم سورة البقرة',n:1,s:'متفق عليه · كفتاه',t:'آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ'},{f:'تسبيح النوم',n:33,s:'متفق عليه',t:'سُبْحَانَ اللَّهِ'},{n:33,s:'متفق عليه',t:'الْحَمْدُ لِلَّهِ'},{n:34,s:'متفق عليه',t:'اللَّهُ أَكْبَرُ'}]},{g:'دعاء الاستخارة',i:[{n:1,s:'صحيح البخاري · وتُسمّي حاجتك عند قوله: هذا الأمر',t:'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ'}]},{g:'مناسبات يومية',i:[{f:'عيادة المريض',n:1,s:'صحيح البخاري',t:'لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ'},{f:'عند العطاس',n:1,s:'صحيح البخاري',t:'الْحَمْدُ لِلَّهِ'},{f:'الرد على العاطس',n:1,s:'صحيح البخاري',t:'يَرْحَمُكَ اللَّهُ ← يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ'},{f:'للمتزوّج',n:1,s:'أبو داود والترمذي · صحيح',t:'بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ'},{f:'عند نزول المطر',n:1,s:'صحيح البخاري',t:'اللَّهُمَّ صَيِّبًا نَافِعًا'},{f:'كفارة المجلس',n:1,s:'أبو داود والترمذي · صحيح',t:'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ'}]});
-const clr=()=>{document.getElementById('pt').textContent='';document.getElementById('pb').style.width='0'};function viewS(){clr();const ch=(g,k,l)=>`<button class='ch ${S[g]===k?'on':''}' data-s='${g}:${k}'>${l}</button>`,tg=(k,l)=>`<div class='tg' data-s='${k}:t'><span>${l}</span><i class='${S[k]?'on':''}'></i></div>`,sw=Object.keys(TH).map(k=>`<button class='sw ${S.th===k?'on':''}' data-s='th:${k}' style='background:${TH[k].l[0]}' aria-label='${TH[k].n}'></button>`).join('');document.getElementById('ls').innerHTML=`<h2>المظهر</h2><div class='g'><div class='row'>الوضع</div><div class='chs'>${ch('md','light','فاتح')+ch('md','dark','ليلي')+ch('md','oled','أسود')+ch('md','auto','تلقائي حسب الوقت')+ch('md','system','حسب الهاتف')}</div><p class='nt2' id='autoModeHint'>${S.md==='auto'?'تلقائي: نهارًا فاتح، وليلًا داكن.':S.md==='system'?'يستخدم الوضع المختار في الهاتف.':'يبقى المظهر الذي تختاره.'}</p><div class='row'>مظهر بطاقات الأذكار</div><div class='chs card-style-options'>${ch('cardStyle','original','أساسي')+ch('cardStyle','royal','زمردي ملكي')}</div><p class='nt'>ينطبق على جميع بطاقات الأذكار.</p><div class='c card-style-preview' aria-label='معاينة مظهر البطاقة'><div class='f'>معاينة التصميم</div><p class='t'>سُبْحَانَ اللَّهِ</p><div class='r'><span class='b'>٠/٣٣</span></div><div class='bar'><i style='width:0%'></i></div></div><div class='row'>اللون</div><div class='sws'>${sw}</div><div class='row'>الخط</div><div class='chs'>${Object.keys(FN).map(k=>ch('fn',k,FN[k][0])).join('')}</div><div class='row'>حجم النص</div><input type='range' id='fs' min='.8' max='1.5' step='.05' value='${S.fs}'><p class='t'>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div><h2>عام</h2><div class='g'>${tg('vib','الاهتزاز عند العدّ')+tg('src','إظهار المصدر ودرجة الحديث')}</div><h2>البيانات</h2><div class='g'><div class='chs' style='margin-top:12px'><button class='ch' data-s='x:day'>إعادة عدّادات أذكار اليوم إلى الصفر</button><button class='ch' data-s='x:all'>استعادة الإعدادات</button></div></div><h2>المصادر والتدقيق</h2><div class='g nt2'><br>الإصدار ١.٠.٢٣</div>`}
+const clr=()=>{document.getElementById('pt').textContent='';document.getElementById('pb').style.width='0'};function viewS(){clr();const ch=(g,k,l)=>`<button class='ch ${S[g]===k?'on':''}' data-s='${g}:${k}'>${l}</button>`,tg=(k,l)=>`<div class='tg' data-s='${k}:t'><span>${l}</span><i class='${S[k]?'on':''}'></i></div>`,sw=Object.keys(TH).map(k=>`<button class='sw ${S.th===k?'on':''}' data-s='th:${k}' style='background:${TH[k].l[0]}' aria-label='${TH[k].n}'></button>`).join('');document.getElementById('ls').innerHTML=`<h2>المظهر</h2><div class='g'><div class='row'>الوضع</div><div class='chs'>${ch('md','light','فاتح')+ch('md','dark','ليلي')+ch('md','oled','أسود')+ch('md','auto','تلقائي حسب الوقت')+ch('md','system','حسب الهاتف')}</div><p class='nt2' id='autoModeHint'>${S.md==='auto'?'تلقائي: نهارًا فاتح، وليلًا داكن.':S.md==='system'?'يستخدم الوضع المختار في الهاتف.':'يبقى المظهر الذي تختاره.'}</p><div class='row'>مظهر بطاقات الأذكار</div><div class='chs card-style-options'>${ch('cardStyle','original','أساسي')+ch('cardStyle','royal','زمردي ملكي')}</div><p class='nt'>ينطبق على جميع بطاقات الأذكار.</p><div class='c card-style-preview' aria-label='معاينة مظهر البطاقة'><div class='f'>معاينة التصميم</div><p class='t'>سُبْحَانَ اللَّهِ</p><div class='r'><span class='b'>٠/٣٣</span></div><div class='bar'><i style='width:0%'></i></div></div><div class='row'>اللون</div><div class='sws'>${sw}</div><div class='row'>الخط</div><div class='chs'>${Object.keys(FN).map(k=>ch('fn',k,FN[k][0])).join('')}</div><div class='row'>حجم النص</div><input type='range' id='fs' min='.8' max='1.5' step='.05' value='${S.fs}'><p class='t'>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div><h2>عام</h2><div class='g'>${tg('vib','الاهتزاز عند العدّ')+tg('src','إظهار المصدر ودرجة الحديث')}</div><h2>البيانات</h2><div class='g'><div class='chs' style='margin-top:12px'><button class='ch' data-s='x:day'>إعادة عدّادات أذكار اليوم إلى الصفر</button><button class='ch' data-s='x:all'>استعادة الإعدادات</button></div></div><h2>المصادر والتدقيق</h2><div class='g nt2'><br>الإصدار ١.٠.٢٤</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const[k,v]=b.dataset.s.split(':');if(k==='x'){if(v==='day'){if(!confirm(DhikrLocale.t('إعادة عدّادات الأذكار الحالية إلى الصفر؟ سيبقى سجل الإنجاز والمسبحة محفوظًا.')))return;st.c={};save()}else {if(!confirm(DhikrLocale.t('استعادة الإعدادات الافتراضية؟')))return;S={...SD}}}else if(v==='t')S[k]=!S[k];else {S[k]=v;if(k==='meaningLanguage109')S.meanings='on'}sv();ap();const y=scrollY;render();scrollTo(0,y)});document.addEventListener('input',e=>{if(e.target.id==='fs'){S.fs=+e.target.value;sv();ap()}});
 // Ordered by the same stable keys as the counters (including hidden legacy slots).
 const periodRefs=[
@@ -82,7 +82,7 @@ function sourceLink175(code){
 // Arabic publisher provenance stays available even when translated meanings are disabled.
 // A related wording is not an authentication of the app's particular count, time or virtue.
 function publisherMarkup111(text,ref=''){
-  if(!S.showSources)return '';
+
   const r=DhikrMeanings.arabicEvidence(text),e=escapeUserText,md=DhikrMeanings.metadata;
   const link=(url,label)=>'<a class="publisher-link111" href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>';
   let links='';
@@ -105,8 +105,12 @@ function publisherMarkup111(text,ref=''){
   }
   const direct=r?.sourceAligned?'':[...new Set(ref.split(' ').filter(Boolean))].map(sourceLink175).join(' ');
   if(!links&&!direct)return '';
-  return '<aside class="publisher111" data-relation="'+e(r?.relation||'')+'" data-no-translate>'+
-  (r?.relation==='related'?'<span class="source-related-dot112" role="img" aria-label="'+e(DhikrLocale.locale('مرجع بلفظ مختلف','Different source wording'))+'"></span>':'')+links+(scoped?' <small class="source-scope114">'+e(scoped)+'</small>':'')+direct+'</aside>';
+  const L=DhikrLocale.locale;
+  const title=r?.relation==='related'?L('مرجع بلفظ مختلف','Related wording','Andere formulering'):L('الدليل','Evidence','Onderbouwing');
+  const quote=r?.kind==='hadith'||r?.kind==='bookdoc'?r.text:r?.kind==='hisn'?r.text.join(' '):'';
+  const context=quote&&quote.length<1500&&nz(quote)!==nz(text)?'<p class="proof124" dir="rtl" lang="ar">'+e(quote)+'</p>':'';
+  return '<details class="evidence124" data-no-translate'+(S.showVirtues?'':' hidden')+'><summary>'+e(title)+'</summary>'+context+'<aside class="publisher111" data-relation="'+e(r?.relation||'')+'" data-no-translate>'+
+  (r?.relation==='related'?'<span class="source-related-dot112" role="img" aria-label="'+e(DhikrLocale.locale('مرجع بلفظ مختلف','Different source wording'))+'"></span>':'')+links+(scoped?' <small class="source-scope114">'+e(scoped)+'</small>':'')+direct+'</aside></details>';
 }
 
 // Meanings are independent of the benefits/source setting and never replace the Arabic.
@@ -153,11 +157,11 @@ function virtueLine(id){
   const captions={
     fourSingle:['من الكلمات الأربع','One of the four phrases','Een van de vier uitspraken'],
     safety:['ثلاثًا صباحًا وثلاثًا مساءً','Three times each morning and evening','Driemaal in de ochtend en driemaal in de avond'],
-    morning:['مائة صباحًا ومائة مساءً · حصن المسلم ٩١','100 each morning and evening · Hisn al-Muslim 91','100 in de ochtend en 100 in de avond · Hisn al-Muslim 91'],
+    morning:['مائة صباحًا ومائة مساءً','100 each morning and evening','100 in de ochtend en 100 in de avond'],
     witness:['من حديث التشهّد في الصلاة','From the hadith on tashahhud in prayer','Uit de hadith over de tashahhud in het gebed'],
-    kursiSleep:['عند النوم · حصن المسلم ١٠٠','At bedtime · Hisn al-Muslim 100','Voor het slapen · Hisn al-Muslim 100'],
+    kursiSleep:['عند النوم','At bedtime','Voor het slapen'],
     evening:['عند المساء · رياض الصالحين ١٤٥٢','In the evening · Riyad as-Salihin 1452','In de avond · Riyad as-Salihin 1452'],
-    treasure:['حصن المسلم ٢٦٠','Hisn al-Muslim 260','Hisn al-Muslim 260']
+    treasure:['فضل الحوقلة','Virtue of the hawqala','Verdienste van de hawqala']
   };
   const title=captions[id]?L(...captions[id]):id==='kursi'?L('فضل عام للآية','General virtue of the verse','Algemene verdienste van het vers'):r.general?L('فضل عام','General virtue','Algemene verdienste'):L('فضل الذكر','Virtue of this dhikr','Verdienste van deze dhikr');
   const credit=r.kind==='hadith'?'Source: HadeethEnc.com · '+r.id:(r.kind==='hisn'?'حصن المسلم':DhikrMeanings.metadata.virtueBooks[r.book].name)+' · Source: IslamHouse.com · '+r.entry;
@@ -165,7 +169,45 @@ function virtueLine(id){
   return '<div class="virtue174" data-no-translate><div class="virtue-heading118"><strong>'+e(title)+'</strong>'+
     '<a class="virtue-source112" href="'+e(r.kind==='hisn'?(hisnPage122(r.entry)?.url||r.link):r.book==='riyad'&&riyadPages122[r.entry]?riyadPdf122+'#page='+riyadPages122[r.entry]:r.link)+'" title="'+e(label)+'" aria-label="'+e(label)+'" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span></a></div>'+
     '<p class="published-virtue112" lang="ar" dir="rtl">'+e(r.text)+'</p>'+
+    (id==='four'?'<p class="published-virtue112" lang="ar" dir="rtl">'+e(DhikrMeanings.virtue('sunrise').text)+'</p>':'')+
     (r.context?'<p class="published-virtue112" lang="ar" dir="rtl">'+e(r.context)+'</p>':'')+'</div>';
+}
+function groupEvidence124(){
+  if(!S.showVirtues)return;
+  const L=DhikrLocale.locale;
+  for(const box of document.querySelectorAll('.evidence124:not([data-ready])')){
+    box.dataset.ready='1';
+    const card=box.parentElement, virtue=card.querySelector(':scope > .virtue174');
+    const links=box.querySelector('.publisher111');
+    if(/^o1-[789]$/.test(card.dataset.k||'')){
+      const quote=document.createElement('p');
+      quote.className='proof124';quote.dir='rtl';quote.lang='ar';quote.textContent="عن عقبة بن عامر قال: أمرني رسول الله صلى الله عليه وسلم أن أقرأ بالمعوِّذات دبر كل صلاة.";
+      links.before(quote);
+      for(const id of ['65103','6082']){
+        const a=document.createElement('a');
+        a.href='https://hadeethenc.com/ar/browse/hadith/'+id;a.target='_blank';a.rel='noopener noreferrer';
+        a.textContent=(id==='65103'?L('بعد الصلاة','After prayer','Na het gebed'):L('الصباح والمساء','Morning and evening','Ochtend en avond'))+' · HadeethEnc '+id;
+        links.append(a);
+      }
+    }
+    if(!virtue)continue;
+    const heading=virtue.querySelector('.virtue-heading118'), a=heading.querySelector('a');
+    a.textContent=a.getAttribute('aria-label').split(' — ').pop();
+    for(const existing of links.querySelectorAll('a')){
+      if(existing.href===a.href){
+        if(existing.classList.contains('publisher-link111')){
+          existing.classList.add('virtue-source112');
+          existing.setAttribute('aria-label',a.getAttribute('aria-label'));
+          existing.title=a.title;
+          a.remove();
+        }
+      }
+    }
+    if(a.parentElement)links.prepend(a);
+    box.querySelector('summary').replaceChildren(heading);
+    if(box.querySelector('.proof124')?.textContent.includes(virtue.querySelector('p').textContent))box.querySelector('.proof124').remove();
+    virtue.prepend(box);
+  }
 }
 function cardRef112(r){
  const [group,i]=r.k.slice(1).split('-');
@@ -197,13 +239,15 @@ function cardVirtue({x,k}){
     if(n===1&&f==='سيد الاستغفار')return 'sayyid';
     if(n===3&&starts('بسم الله الذي لا يضر'))return 'safety';
     if(period==='m'&&n===3&&starts('سبحان الله وبحمده عدد خلقه'))return 'weight';
-    if(period==='e'&&n===3&&starts('أعوذ بكلمات الله التامات'))return 'evening';
+    if(period==='e'&&n===3&&starts('أعوذ بكلمات الله التامات'))return 'eveningThree';
     if(n===100&&t==='سبحاناللهوبحمده')return 'morning';
     if(f==='الصلاة على النبي ﷺ'||f==='الصلاة الإبراهيمية')return 'salat';
     if(f==='دعاء ذي النون')return 'yunus';
     return '';
   }
   if(period!=='o')return '';
+  if(f==='بعد الطعام'&&DhikrMeanings.arabicEvidence(x.t)?.id==='5431')return 'meal';
+  if(f==='قبل الجماع'&&starts('بسم الله اللهم جنبنا الشيطان'))return 'family';
   
   const section=G[Number(k.slice(1).split('-')[0])]?.g;
   if(section==='بعد السلام من الصلاة'){
@@ -343,7 +387,7 @@ function render(){
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-t]");if(b){clearQuery175();tab=b.dataset.t;if(tab==='o')OC=null;pushAppRoute17();render();scrollTo(0,0);return}
  if(e.target.id==="rs"){if(!confirm(DhikrLocale.t("هل تريد إعادة عدادات هذا القسم إلى الصفر؟")))return;entries().forEach(r=>{if(r.k)delete st.c[r.k]});save();render();return}
- const c=e.target.closest(".c");if(!c||e.target.closest("a,.dhikr-meaning,.publisher111,[data-sh],[data-cp],button:not(.dhikr-count-action),[data-act],[data-go]"))return;
+ const c=e.target.closest(".c");if(!c||e.target.closest("a,.dhikr-meaning,.evidence124,.publisher111,[data-sh],[data-cp],button:not(.dhikr-count-action),[data-act],[data-go]"))return;
  const k=c.dataset.k,n=+c.dataset.n,v=st.c[k]||0;
  if(v<n){st.c[k]=v+1;save();bump('c');try{S.vib&&navigator.vibrate&&navigator.vibrate(v+1>=n?40:12)}catch(_){}
   const value=v+1,done=value>=n;c.classList.toggle('done',done);const count=c.querySelector('.b');if(count)count.textContent=(done?'✓ ':'')+ar(value)+'/'+ar(n);const bar=c.querySelector('.bar i');if(bar)bar.style.width=(value/n*100)+'%';const cards=[...document.querySelectorAll('#ls .c')],progressCards=cards;const finished=progressCards.filter(card=>card.classList.contains('done')).length;const pb=document.getElementById('pb'),pt=document.getElementById('pt');if(pb)pb.style.width=(progressCards.length?finished/progressCards.length*100:0)+'%';if(pt)pt.textContent=ar(finished)+' من '+ar(progressCards.length);if(done){c.classList.add('dhikr-celebrate');setTimeout(()=>c.classList.remove('dhikr-celebrate'),600)}if((tab==='m'||tab==='e')&&goalRequiredEntries(tab).length>0&&goalRequiredEntries(tab).every(r=>(st.c[r.k]||0)>=r.x.n)){mark(tab);if(!document.querySelector('#ls .fin'))document.getElementById('ls').insertAdjacentHTML('beforeend',"<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>")}}
@@ -417,7 +461,7 @@ for(const key of Object.keys(reminderDefaults122))S[key]=validReminderTime122(S[
 const DK='adhkar-days';let DY=[];try{DY=JSON.parse(DhikrStore.getItem(DK)||'[]')}catch(e){}function goalDays(){return DY}function goalRequiredEntries(period){return C.map((x,i)=>({x,k:period+i})).filter(r=>(!r.x.only||r.x.only===period))}const fd=x=>[x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-');function recordDailyOpen(){const day=fd(new Date());if(!DY.includes(day)){DY=[...new Set([...DY,day])].sort().slice(-400);try{DhikrStore.setItem(DK,JSON.stringify(DY))}catch(_){}}}function streak(){const s=new Set(goalDays());let n=0,d=new Date();if(!s.has(fd(d)))d.setDate(d.getDate()-1);while(s.has(fd(d))){n++;d.setDate(d.getDate()-1)}return n}
 const skE=document.createElement('div');skE.className='d';skE.id='sk';document.getElementById('gr').after(skE);
 const _r=render;render=function(){_r();if(tab==='m'||tab==='e'){const es=goalRequiredEntries(tab);const complete=es.length>0&&es.every(r=>(st.c[r.k]||0)>=r.x.n);if(complete){mark(tab);document.getElementById('ls').insertAdjacentHTML('afterbegin',`<div class='fin'>أحسنت، أتممت أذكارك<br>تقبّل الله منك</div>`)}}const n=streak();skE.textContent=n?'أيام الحماس: '+ar(n):'ابدأ أيام الحماس بفتح التطبيق اليوم'};
-const _vS=viewS;viewS=function(){_vS();const L=document.getElementById('ls'),q=document.querySelector(`[data-s='src:t']`);if(q)q.remove();const hs=L.querySelectorAll('h2');hs[hs.length-1].textContent='عن التطبيق';document.querySelector('.nt2').innerHTML='ذكر ونور: أذكار الصباح والمساء والنوم والصلاة وغيرها، مع مسبحة وتنبيه يومي.<br>الإصدار ١.٠.٢٣';L.insertAdjacentHTML('afterbegin',`<h2>التنبيه اليومي</h2><div class='g'><div class='tg' data-s='rm:t'><span>تفعيل التنبيه</span><i class='${S.rm?'on':''}'></i></div><div class='row'>وقت أذكار الصباح</div><input type='time' id='t1' value='${escapeUserText(validReminderTime122(S.t1,'06:00'))}'><div class='row'>وقت أذكار المساء</div><input type='time' id='t2' value='${escapeUserText(validReminderTime122(S.t2,'17:00'))}'><p class='nt2'>${RMS||'تظهر التنبيهات عند فتح الموقع وقت التذكير فقط. لا توجد تنبيهات مجدولة في الخلفية بعد إغلاقه؛ ذلك يحتاج إلى خدمة إشعارات مستقلة غير مفعّلة هنا.'}</p></div>`)};
+const _vS=viewS;viewS=function(){_vS();const L=document.getElementById('ls'),q=document.querySelector(`[data-s='src:t']`);if(q)q.remove();const hs=L.querySelectorAll('h2');hs[hs.length-1].textContent='عن التطبيق';document.querySelector('.nt2').innerHTML='ذكر ونور: أذكار الصباح والمساء والنوم والصلاة وغيرها، مع مسبحة وتنبيه يومي.<br>الإصدار ١.٠.٢٤';L.insertAdjacentHTML('afterbegin',`<h2>التنبيه اليومي</h2><div class='g'><div class='tg' data-s='rm:t'><span>تفعيل التنبيه</span><i class='${S.rm?'on':''}'></i></div><div class='row'>وقت أذكار الصباح</div><input type='time' id='t1' value='${escapeUserText(validReminderTime122(S.t1,'06:00'))}'><div class='row'>وقت أذكار المساء</div><input type='time' id='t2' value='${escapeUserText(validReminderTime122(S.t2,'17:00'))}'><p class='nt2'>${RMS||'تظهر التنبيهات عند فتح الموقع وقت التذكير فقط. لا توجد تنبيهات مجدولة في الخلفية بعد إغلاقه؛ ذلك يحتاج إلى خدمة إشعارات مستقلة غير مفعّلة هنا.'}</p></div>`)};
 document.addEventListener('click',e=>{const b=e.target.closest(`[data-s='rm:t']`);if(!b)return;e.stopImmediatePropagation();if(S.rm){S.rm=false;RMS='';sv();render();return}if(typeof Notification==='undefined'){RMS='متصفحك لا يدعم الإشعارات.';render();return}Notification.requestPermission().then(p=>{S.rm=p==='granted';RMS=S.rm?'تم منح إذن الإشعارات. ستصل في وقتها عندما يكون الموقع مفتوحًا؛ لا توجد إشعارات خلفية وهو مغلق.':'لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات الموقع في المتصفح ثم المحاولة مجددًا.';sv();render()}).catch(()=>{RMS='تعذّر طلب الإذن.';render()})},true);document.addEventListener('change',e=>{if(e.target.id==='t1'||e.target.id==='t2'){S[e.target.id]=validReminderTime122(e.target.value,reminderDefaults122[e.target.id]);sv()}});
 function toast(t,tb){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.setAttribute('aria-live','polite');d.textContent=t;d.onclick=()=>{if(tb){tab=tb;render()}d.remove()};document.body.appendChild(d);setTimeout(()=>{if(d.isConnected)d.remove()},3500)}
 async function checkDhikrReminders(){if(!S.rm||document.hidden||!('Notification' in window)||Notification.permission!=='granted')return;const d=new Date(),hm=d.getHours()*60+d.getMinutes();for(const [id,time,body] of [['m',S.t1,'حان وقت أذكار الصباح'],['e',S.t2,'حان وقت أذكار المساء'],['w',W.length?(validReminderTime122(S.t3,'20:00')):'','حان وقت وردك الخاص']]){if(!validReminderTime122(time,''))continue;const [h,m]=time.split(':').map(Number),delta=hm-h*60-m;if(delta<0||delta>2)continue;const key=fd(d)+'-'+id;let sent={};try{sent=JSON.parse(DhikrStore.getItem('adhkar-reminders')||'{}')}catch(_){}if(sent[id]===key)continue;if(await showDhikrNotification(body,'dhikr-'+key)){sent[id]=key;try{DhikrStore.setItem('adhkar-reminders',JSON.stringify(sent))}catch(_){}}}}
@@ -701,7 +745,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;if(id==='saveNa
 document.addEventListener('change',async e=>{if(e.target.id!=='file13')return;try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const b=JSON.parse(await f.text());if(b.version!==1||!b.data||typeof b.data!=='object'||/[<>]/.test(JSON.stringify(b.data)))throw Error();if(!confirm(DhikrLocale.t('استبدال بياناتك الحالية بالنسخة الاحتياطية؟')))return;for(const k of backupKeys){if(Object.prototype.hasOwnProperty.call(b.data,k))DhikrStore.setItem(k,JSON.stringify(b.data[k]))}location.reload()}catch(_){toast('تعذر استعادة النسخة؛ تحقق من الملف')}});
 
 /* دخول محلي اختياري — لا حساب سحابي ولا نقل بيانات بين الأجهزة. */
-const LOCAL_LOGIN_VERSION='1.0.23';
+const LOCAL_LOGIN_VERSION='1.0.24';
 /* Each local account has independent data. There is no cross-device synchronization. */
 function localSalt(){
   const data=new Uint8Array(16);crypto.getRandomValues(data);
@@ -747,7 +791,7 @@ viewS=function(){
     '<details class="profile-backup"><summary>الحفظ والاستعادة</summary><p class="nt2">لنقل التقدم إلى جهاز آخر: نزّل النسخة هنا واستعدها هناك. اسم المستخدم وكلمة المرور وحدهما لا ينقلان البيانات.</p><div class="chs"><button class="ch" id="backup13" type="button">تنزيل نسخة</button><button class="ch" id="restore13" type="button">استعادة ملف</button></div></details>'+
     '<div class="chs profile-refresh"><button class="ch" type="button" data-local-action="refresh">فحص تحديث التطبيق</button></div>'+
     '<input hidden type="file" id="file13" accept="application/json,.json">'+
-    '<p class="mut">الإصدار ١.٠.٢٣</p><p id="status13" role="status"></p>';
+    '<p class="mut">الإصدار ١.٠.٢٤</p><p id="status13" role="status"></p>';
 };
 document.addEventListener('click',async e=>{
   const button=e.target.closest('[data-local-action]');
@@ -762,7 +806,7 @@ document.addEventListener('click',async e=>{
       const registration=await navigator.serviceWorker?.getRegistration();
       if(!registration){say('تعمل نسخة الويب حاليًا؛ يمكنك فتح الرابط لتحديثها.');return}
       await registration.update();
-      say(registration.waiting?'تحديث جديد جاهز. أغلق التطبيق وافتحه ليظهر.':'تم فحص التحديثات؛ أنت تستخدم الإصدار ١.٠.٢٣.');
+      say(registration.waiting?'تحديث جديد جاهز. أغلق التطبيق وافتحه ليظهر.':'تم فحص التحديثات؛ أنت تستخدم الإصدار ١.٠.٢٤.');
     }catch(_){say('تعذّر فحص التحديث بسبب الاتصال. جرّب لاحقًا.')}
     return;
   }
@@ -1172,21 +1216,19 @@ function addExtraSettings(){
   document.querySelector('.calendar-setup')?.remove();
   list.insertAdjacentHTML('afterbegin',
     '<h2>قراءة الأذكار</h2><div class="g" id="readingSettings161">'+
-    '<div class="tg" data-s="showVirtues:t"><span>إظهار فضل الذكر</span><i class="'+(S.showVirtues?'on':'')+'"></i></div>'+
-    '<div class="tg" data-s="showSources:t"><span>إظهار مصدر الذكر</span><i class="'+(S.showSources?'on':'')+'"></i></div>'+
-    '<p class="nt2" id="sourceLegend112">'+DhikrLocale.locale('توثيق اللفظ لا يثبت العدد أو الوقت أو الفضل بذاته.','Wording evidence does not by itself establish the count, time or virtue.','Een bron voor de bewoording bewijst op zichzelf niet het aantal, tijdstip of de verdienste.')+'</p>'+
+    '<div class="tg" data-s="showVirtues:t"><span>الفوائد</span><i class="'+(S.showVirtues?'on':'')+'"></i></div>'+
     '<div class="row">معاني الأذكار المنشورة</div><div class="chs" id="meaningOptions102">'+
     [['auto','حسب لغة الواجهة'],['on','إظهار دائمًا'],['off','إخفاء']].map(([value,label])=>'<button type="button" class="ch '+((S.meanings||'auto')===value?'on':'')+'" data-s="meanings:'+value+'" aria-pressed="'+((S.meanings||'auto')===value)+'">'+label+'</button>').join('')+
     '</div><div class="row">لغة الترجمة</div><div class="chs" id="meaningLanguage109">'+
     [['en','English'],['nl','Nederlands']].map(([value,label])=>'<button type="button" data-no-translate class="ch '+((meaningLanguage109())===value?'on':'')+'" data-s="meaningLanguage109:'+value+'" aria-pressed="'+((meaningLanguage109())===value)+'">'+label+'</button>').join('')+
-    '</div><p class="nt2">الترجمة لتقريب المعنى فقط؛ يُقرأ الذكر بنصه العربي. تُعرض الترجمة المنشورة المطابقة عند توفرها.</p>'+
-    '<details id="translationProvenance106"><summary>مصادر الترجمات المنشورة</summary><p class="nt2">تُعرض النصوص المنشورة من QuranEnc.com وHadeethEnc.com وIslamHouse.com مع مصدرها. بعض البطاقات لها نص الآية أو الحديث الكامل أو صيغة أخرى منشورة، مع بيان الاختلاف. لم تُستكمل مطابقة جميع البطاقات، ولا نستخدم ترجمة آلية لسد النقص. لا تعني هذه المصادر مراجعة التطبيق كاملًا من الجهات الناشرة.</p><div class="chs"><a class="ch" href="https://islamhouse.com/ar/books/2522/" target="_blank" rel="noopener noreferrer">IslamHouse.com</a><a class="ch" href="https://quranenc.com/en/home" target="_blank" rel="noopener noreferrer">QuranEnc.com</a><a class="ch" href="https://hadeethenc.com/en/home" target="_blank" rel="noopener noreferrer">HadeethEnc.com</a></div></details>'+
-    '<details id="virtueHelp176"><summary>لماذا لا يظهر فضل لبعض الأذكار؟</summary><p class="nt2">نعرض الفضل الموافق للمصدر المنشور فقط. عدم عرضه لا يعني أن الذكر بلا أجر.</p></details>'+
+    '</div><p class="nt2">تُقرأ الأذكار بالعربية.</p>'+
+    '<details id="translationProvenance106"><summary>مصادر الترجمات المنشورة</summary><p class="nt2">نعرض الترجمة المتاحة مع مرجعها، ونبيّن اختلاف الصيغة.</p><div class="chs"><a class="ch" href="https://islamhouse.com/ar/books/2522/" target="_blank" rel="noopener noreferrer">IslamHouse.com</a><a class="ch" href="https://quranenc.com/en/home" target="_blank" rel="noopener noreferrer">QuranEnc.com</a><a class="ch" href="https://hadeethenc.com/en/home" target="_blank" rel="noopener noreferrer">HadeethEnc.com</a></div></details>'+
+    '<details id="virtueHelp176"><summary>لماذا لا يظهر فضل لبعض الأذكار؟</summary><p class="nt2">عند غياب فضل موثّق، يمكنك فتح الدليل.</p></details>'+
     '<div class="row">عند إتمام الذكر في جميع الأقسام</div>'+
     '<div class="chs">'+
     '<button type="button" class="ch '+(!S.stepMode?'on':'')+'" data-step-mode="all">إبقاء المكتمل ظاهرًا</button>'+
     '<button type="button" class="ch '+(S.stepMode?'on':'')+'" data-step-mode="hide">إخفاء المكتمل</button></div>'+
-    '<p class="nt2">يُخفى الذكر بعد اكتماله في جميع الأقسام. يمكنك إظهار المكتمل مؤقتًا أو إبقاء البطاقات ظاهرة من هنا.</p>'+
+    '<p class="nt2">يبقى خيار إظهار المكتمل متاحًا.</p>'+
     
     '</div>'+
     '<h2>التقويم الهجري</h2><div class="g"><details id="hijriCalendarSettings16"><summary>عرض التقويم الهجري</summary><div id="hijriCalendar16">'+hijriCalendarMarkup(hijriCalendarOffset)+'</div></details></div>'
@@ -1252,7 +1294,7 @@ document.addEventListener('click',e=>{
   }
   const reveal=e.target.closest('[data-completed103]');
   if(reveal){const list=document.getElementById('ls');list.dataset.showCompleted103=list.dataset.showCompleted103==='1'?'0':'1';applyStepCards();return}
-  if(S.stepMode&&['m','e','o','w'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('a,.dhikr-meaning,.publisher111,button:not(.dhikr-count-action),[data-fav-toggle]')){
+  if(S.stepMode&&['m','e','o','w'].includes(tab)&&e.target.closest('.c[data-k]')&&!e.target.closest('a,.dhikr-meaning,.evidence124,.publisher111,button:not(.dhikr-count-action),[data-fav-toggle]')){
     Promise.resolve().then(()=>applyStepCards(true));
   }
 });
@@ -1464,7 +1506,7 @@ function decoratePortableData17(){
       }
       if(['سورة الإخلاص','سورة الفلق','سورة الناس'].includes(x.f)){
         x.n=1;
-        x.note='بعد كل صلاة كما في حصن المسلم ٧٠. والتكرار ثلاثًا في أذكار الصباح والمساء ورد مستقل.';
+        x.note='كل سورة مرة بعد كل صلاة، بما فيها الفجر والمغرب. وثلاثًا في أذكار الصباح والمساء.';
       }
     }
   }
@@ -1521,9 +1563,9 @@ G.push({"g":"أدعية وأذكار لمناسبات مختلفة","i":[{"f":"�
   item('p18').note="الثلاث في المساء كما في حصن المسلم ٩٧. نص الفضل وحده لا يحدّد عددًا.";
   item('p12').note="ورد التكرار ثلاثًا في حصن المسلم ٨٧، وفي ثبوت الرواية خلاف.";
   item('1-6').note="ذكرها حصن المسلم ٧١ عقب الصلاة. فضل الآية العام لا يثبت ثوابًا خاصًا بهذا الوقت.";
-  item('1-7').note="بعد كل صلاة كما في حصن المسلم ٧٠. والتكرار ثلاثًا في أذكار الصباح والمساء ورد مستقل.";
-  item('1-8').note="بعد كل صلاة كما في حصن المسلم ٧٠. والتكرار ثلاثًا في أذكار الصباح والمساء ورد مستقل.";
-  item('1-9').note="بعد كل صلاة كما في حصن المسلم ٧٠. والتكرار ثلاثًا في أذكار الصباح والمساء ورد مستقل.";
+  item('1-7').note="كل سورة مرة بعد كل صلاة، بما فيها الفجر والمغرب. وثلاثًا في أذكار الصباح والمساء.";
+  item('1-8').note="كل سورة مرة بعد كل صلاة، بما فيها الفجر والمغرب. وثلاثًا في أذكار الصباح والمساء.";
+  item('1-9').note="كل سورة مرة بعد كل صلاة، بما فيها الفجر والمغرب. وثلاثًا في أذكار الصباح والمساء.";
   item('4-0').note="البسملة بين معقوفين في حصن المسلم ١٠، وهي زيادة على لفظ الاستعاذة.";
   item('5-1').note="الثلاث هنا للمتابعة فقط. رواية مسلم ٧٧٢ تذكر التسبيح دون تحديد ثلاث.";
   item('5-5').note="الثلاث هنا للمتابعة فقط. رواية مسلم ٧٧٢ تذكر التسبيح دون تحديد ثلاث.";
@@ -1756,10 +1798,11 @@ render=function(){
       '<button class="ch '+(DhikrLocale.lang==='ar'?'on':'')+'" type="button" lang="ar" data-ui-language="ar" aria-pressed="'+(DhikrLocale.lang==='ar')+'">العربية</button>'+
       '<button class="ch '+(DhikrLocale.lang==='en'?'on':'')+'" type="button" lang="en" data-ui-language="en" aria-pressed="'+(DhikrLocale.lang==='en')+'">English</button>'+
       '<button class="ch '+(DhikrLocale.lang==='nl'?'on':'')+'" type="button" lang="nl" data-ui-language="nl" aria-pressed="'+(DhikrLocale.lang==='nl')+'">Nederlands</button></div>'+
-      '<p class="nt2">'+DhikrLocale.locale('تبقى نصوص القرآن والأذكار بالعربية في اللغات الثلاث.','Quran and dhikr texts remain in Arabic in all three languages.')+'</p></div>');
+      '</div>');
   }
   if(tab==='s')orderSettings114();
   updateHijriHeader123();
+  groupEvidence124();
   DhikrLocale.localize();
 };
 // Arrange existing settings as complete heading/panel groups; no setting or value is recreated.

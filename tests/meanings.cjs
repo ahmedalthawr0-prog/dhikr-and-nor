@@ -19,7 +19,7 @@ assert.equal(dict.record('اللَّهُمَّ أَكْثِرْ مَالَهُ �
 assert.ok(app.includes("code==='m2716a'?'2716':number"),'First audited reference displays 2716 while preserving exact link');
 assert.ok(app.includes('"m2716a"]')&&app.includes('"m2717"]'),'Corrected direct links are preserved');
 assert.ok(app.includes("meanings:'auto'")&&app.includes('meaningOptions102'));
-assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.23-official'));
+assert.ok(fs.readFileSync('index.html','utf8').includes('meanings.js?v=1.0.24-official'));
 assert.ok(fs.readFileSync('sw.js','utf8').includes("'meanings.js'"));
 console.log('PASS: published translation records, separate visibility, corrected references and offline assets.');
 
@@ -40,7 +40,7 @@ assert.equal(dict.virtue('weight').id,'5508');
 assert.equal(dict.virtue('trust').id,'65911');
 assert.ok(dict.virtue('sayyid').link.includes('hadeethenc.com'));
 assert.ok(!reader.includes('class="info"')&&!reader.includes('عرض النص المنشور وسياقه'));
-console.log('PASS: compact independent source links and publisher-matched virtues.');
+console.log('PASS: compact evidence links and publisher-matched virtues.');
 
 
 const relations=[...recitations,...tasbih].map(t=>dict.arabicEvidence(t));
