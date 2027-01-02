@@ -375,6 +375,25 @@ async function main(){
       tab='e';render();
       return [...document.querySelectorAll('.c[data-n="3"] .published-virtue112')].some(p=>p.textContent===DhikrMeanings.virtue('eveningThree').text);
     })()`),'Verified benefits and distinct evidence for daily versus post-prayer readings');
+    assert.ok(await evalJs(`(()=>{
+      const previous=S.meanings;
+      for(const mode of ['off','on']){
+        S.meanings=mode;tab='e';render();
+        const c=document.querySelector('[data-k="e5"]'),box=c.querySelector('.evidence124');
+        const before=JSON.stringify(st.c);
+        box.querySelector('summary').click();
+        if(!box.open||box.querySelector('p')||box.querySelectorAll('a').length!==1||
+          !box.querySelector('a[href$="ar_Hisn_Almuslim1436.pdf#page=58"]')||
+          !box.textContent.includes('3391')||JSON.stringify(st.c)!==before||
+          !!c.querySelector('.dhikr-meaning')!==(mode==='on'))return false;
+      }
+      S.meanings=previous;
+      for(const view of ['m','e',...G.map((_,i)=>i)]){
+        tab=typeof view==='number'?'o':view;OC=tab==='o'?view:null;render();
+        if(document.querySelector('.evidence124 p,.evidence124 a[href*="/data/en/"],.evidence124 a[href*="/data/nl/"],.evidence124 a[href*="english_rwwad"]'))return false;
+      }
+      return true;
+    })()`),'Evidence shows only original references and keeps translation links separate');
     const audit=await evalJs(`(()=>{
       const fixes=[['الاستعاذة من شرّ الأعمال','https://sunnah.com/muslim:2716a'],['التوكّل والاستعاذة من الضلال','https://sunnah.com/muslim:2717'],['دعاء أيوب','https://quran.com/21/83']];
       return {sections:G.length, cards:G.reduce((sum,g)=>sum+g.i.length,0), ok:fixes.every(([title,url])=>{
@@ -483,7 +502,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.24-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.25-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }

@@ -1,6 +1,6 @@
-/* ذكر ونور — PWA 1.0.24: fast cached startup, scoped offline fallback, no data deletion. */
-const VERSION='1.0.24-official';
-const CACHE='dhikr-wa-nur-v1.0.24-official';
+/* ذكر ونور — PWA 1.0.25: fast cached startup, scoped offline fallback, no data deletion. */
+const VERSION='1.0.25-official';
+const CACHE='dhikr-wa-nur-v1.0.25-official';
 const CORE=['./','index.html','style.css','app.js','language.js','meanings.js','profile-store.js','splash.js','pwa.js','manifest.webmanifest','privacy.html','terms.html','read.html','assets/logo.jpg','assets/home-banner.svg','assets/launch-dawn-hq.webp','assets/launch-ready-hq.webp','assets/favicon.jpg','assets/interface-valley.jpg','assets/evening-desert.jpg','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/maskable-512.png'];
 const REQUIRED=['index.html','style.css','app.js','language.js','meanings.js','profile-store.js','splash.js','pwa.js'];
 const SCOPE=new URL(self.registration.scope);
