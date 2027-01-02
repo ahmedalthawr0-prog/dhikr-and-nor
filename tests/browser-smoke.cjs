@@ -96,7 +96,7 @@ async function main(){
     await send('Emulation.clearDeviceMetricsOverride');
     assert.ok(await evalJs(`(async()=>{const old=Object.getOwnPropertyDescriptor(navigator,'clipboard');let copied;Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{copied=t}}});try{cpy('o22-2');await new Promise(r=>setTimeout(r,30));return copied===${JSON.stringify(rescue123+'\n— ذكر ونور')}}finally{if(old)Object.defineProperty(navigator,'clipboard',old);else delete navigator.clipboard}})()`),'Copy action includes the whole rescue supplication');
     assert.ok(await evalJs(`(()=>{tab='o';OC=11;render();const card=document.querySelector('[data-k="o11-5"]');return card.textContent.includes('6324')&&!!card.querySelector('a[href$="/hadith/65913"]')&&!!card.querySelector('a[href*="#page="]')})()`),'Sleep supplication restores Bukhari 6324 with exact publisher source');
-    assert.ok(await evalJs(`(()=>{tab='o';OC=13;render();return document.querySelector('[data-k="o13-13"]').textContent.includes('اختلف أهل الحديث')})()`),'Disputed thank-you narration is clearly labelled');
+    assert.ok(await evalJs(`(()=>{tab='o';OC=13;render();const card=document.querySelector('[data-k="o13-13"]');return !card.querySelector('.virtue174')&&!card.textContent.includes('اختلف أهل الحديث')})()`),'Disputed thank-you narration has no attributed special virtue or extra notice');
     assert.ok(await evalJs(`(()=>{tab='o';OC=18;render();const full=document.querySelector('[data-k="o18-0"] .t').textContent,short=document.querySelector('[data-k="o18-7"]');return full.startsWith(short.querySelector('.t').textContent)&&full!==short.querySelector('.t').textContent&&short.textContent.includes('مقتطف')})()`),'Short supplication is a labelled excerpt, not a second full text');
     assert.ok(await evalJs(`(()=>{const old=S.t1;try{S.t1="bad-time' data-test-unsafe='1";tab='s';render();const field=document.getElementById('t1');return field.value==='06:00'&&!field.hasAttribute('data-test-unsafe')&&validReminderTime122('24:00','17:00')==='17:00'}finally{S.t1=old;tab='h';render()}})()`),'Invalid reminder times cannot create HTML attributes');
     const calendarCheck123=`(()=>{const Native=Intl.DateTimeFormat;Intl.DateTimeFormat=function(){throw Error('Hijri Intl unavailable')};try{tab='s';hijriCalendarOffset=0;hijriSelectedDate171='';render();const panel=document.getElementById('hijriCalendar16'),part=hijriPartsFor(new Date()),title=panel.querySelector('.hijri-nav strong')?.textContent,today=panel.querySelector('[aria-current="date"]'),details=panel.querySelector('#hijriSelected171 strong');return (panel.querySelectorAll('button[data-hijri-date]').length>=29)&&title===hijriTitle122(part)&&!!today&&details?.textContent===hijriDateLabel123(new Date())&&document.getElementById('dt').textContent.endsWith(hijriDateLabel123(new Date()))&&!/\b(?:BC|CE)\b/.test(title)&&hijriPartsFor(new Date(2027,0,1,12)).day===23}finally{Intl.DateTimeFormat=Native}})()`;
@@ -241,7 +241,7 @@ async function main(){
     })()`),'Opening evidence does not count and the virtue text counts once');
     assert.ok(await evalJs(`(()=>{
       const cards=[...document.querySelectorAll('.c[data-k]')];
-      const ten=()=>[...document.querySelectorAll('.c[data-n="10"]')].some(c=>!c.querySelector('.virtue174')&&c.querySelector('a[href$="#L463-L468"]'));
+      const ten=()=>[...document.querySelectorAll('.c[data-n="10"]')].some(c=>!c.querySelector('.virtue174')&&c.querySelector('a[href$="ar_Hisn_Almuslim1436.pdf#page=66"]'));
       if(!ten())return false;
       const salat=cards.find(c=>c.textContent.includes('الصلاة على النبي'));
       if(!salat||salat.dataset.n!=='1'||cards.length!==cntT('m')[1]||cards.length!==goalRequiredEntries('m').length)return false;
@@ -349,15 +349,7 @@ async function main(){
     assert.ok(await evalJs(`(()=>{
       S.cardStyle='royal';S.showVirtues=true;ap();tab='o';OC=1;render();
       if(document.querySelector('#ls').textContent.includes('ثلاث وثلاثون مرة لهذا الذكر'))return false;
-      const note=document.querySelector('.dhikr-source-note');
-      if(!note||!note.closest('.evidence124')||note.getClientRects().length)return false;
-      const disclosure=note.closest('details'),before=JSON.stringify(st.c);
-      disclosure.querySelector('summary').click();
-      if(!disclosure.open||!note.getClientRects().length||JSON.stringify(st.c)!==before)return false;
-      note.click();
-      if(JSON.stringify(st.c)!==before)return false;
-      disclosure.querySelector('summary').click();
-      if(disclosure.open||note.getClientRects().length)return false;
+      if(document.querySelector('.dhikr-source-note,.source-scope114,.curated-note171'))return false;
       let total=0;
       for(let i=15;i<G.length;i++){
         OC=i;render();
@@ -371,7 +363,7 @@ async function main(){
       tab='o';OC=1;render();
       for(const i of [7,8,9]){
         const card=document.querySelector('[data-k="o1-'+i+'"]');
-        if(card.dataset.n!=='1'||!card.querySelector('.dhikr-source-note').textContent.includes('الفجر والمغرب'))return false;
+        if(card.dataset.n!=='1'||card.querySelector('.dhikr-source-note'))return false;
         for(const id of [65103,6082])if(!card.querySelector('.evidence124 a[href$="/'+id+'"]'))return false;
       }
       for(const [section,key,quote] of [[6,'o6-1','meal'],[23,'o23-15','family'],[10,'o10-0','sunrise']]){
@@ -397,29 +389,34 @@ async function main(){
       S.meanings=previous;
       for(const view of ['m','e',...G.map((_,i)=>i)]){
         tab=typeof view==='number'?'o':view;OC=tab==='o'?view:null;render();
-        if(document.querySelector('.c .dhikr-source-note:not(.evidence124 .dhikr-source-note)'))return false;
-        if([...document.querySelectorAll('.dhikr-source-note')].some(n=>n.getClientRects().length))return false;
-        if(document.querySelector('.evidence124 p:not(.dhikr-source-note),.evidence124 a[href*="/data/en/"],.evidence124 a[href*="/data/nl/"],.evidence124 a[href*="english_rwwad"]'))return false;
+        if(document.querySelector('.dhikr-source-note,.source-scope114,.curated-note171'))return false;
+        if(document.querySelector('.evidence124 p,.evidence124 a[href*="/data/en/"],.evidence124 a[href*="/data/nl/"],.evidence124 a[href*="english_rwwad"]'))return false;
       }
       return true;
     })()`),'Evidence shows only original references and keeps translation links separate');
-    assert.ok(await evalJs(`(()=>{
+    assert.ok(await evalJs(`(async()=>{
+      const allowed=new Set(['islamhouse.com','d1.islamhouse.com','hadeethenc.com','quranenc.com','quran.com','sunnah.com']);
+      const valid=a=>a.protocol==='https:'&&allowed.has(a.hostname)&&!a.username&&!a.password;
       for(const period of ['m','e']){
         tab=period;render();
-        for(const text of ['ورد التكرار ثلاثًا في حصن المسلم ٨٧','يجمع حصن المسلم ٨٢ الدعاءين']){
-          const note=[...document.querySelectorAll('.dhikr-source-note')].find(n=>n.textContent.includes(text));
-          const box=note?.closest('details'), before=JSON.stringify(st.c);
-          if(!box||box.open||note.getClientRects().length)return false;
-          box.querySelector('summary').click();
-          if(!box.open||!note.getClientRects().length||!box.querySelector('a')||JSON.stringify(st.c)!==before)return false;
-          note.click();
-          if(JSON.stringify(st.c)!==before)return false;
-          box.querySelector('summary').click();
-          if(box.open||note.getClientRects().length)return false;
-        }
+        const card=[...document.querySelectorAll('.c')].find(c=>c.querySelector('.f').textContent==='التهليل'&&c.dataset.n==='10');
+        const box=card?.querySelector('.evidence124'),before=JSON.stringify(st.c);
+        if(!box||box.querySelectorAll('a').length!==1||!box.querySelector('a[href$="ar_Hisn_Almuslim1436.pdf#page=66"]')||!box.textContent.includes('8719')||box.querySelector('p'))return false;
+        box.querySelector('summary').click();
+        if(!box.open||JSON.stringify(st.c)!==before)return false;
+        if(![...document.querySelectorAll('.c[data-n="3"] .b[data-target-label]')].some(b=>b.dataset.targetLabel==='اختياري'))return false;
       }
-      return true;
-    })()`),'Both reported notices are confined to the source disclosure');
+      for(const view of ['m','e',...G.map((_,i)=>i)]){
+        tab=typeof view==='number'?'o':view;OC=tab==='o'?view:null;render();
+        if([...document.querySelectorAll('.publisher111 a,.virtue-source112,.dhikr-meaning a')].some(a=>!valid(a)))return false;
+        if(document.querySelector('.dhikr-source-note,.source-scope114,.curated-note171'))return false;
+      }
+      tab='t';
+      for(let i=0;i<ZL.length;i++){setTasbih(i);render();if([...document.querySelectorAll('.publisher111 a,.virtue-source112,.dhikr-meaning a')].some(a=>!valid(a)))return false;}
+      const doc=new DOMParser().parseFromString(await (await fetch('read.html')).text(),'text/html');
+      const links=[...doc.querySelectorAll('article a')];
+      return links.length>214&&links.every(valid)&&!doc.querySelector('article .note')&&doc.querySelectorAll('article a[href$="ar_Hisn_Almuslim1436.pdf#page=66"]').length>=2;
+    })()`),'No editorial warning or repository links anywhere in the reading collection, including the corrected 8719 reference');
     const audit=await evalJs(`(()=>{
       const fixes=[['الاستعاذة من شرّ الأعمال','https://sunnah.com/muslim:2716a'],['التوكّل والاستعاذة من الضلال','https://sunnah.com/muslim:2717'],['دعاء أيوب','https://quran.com/21/83']];
       return {sections:G.length, cards:G.reduce((sum,g)=>sum+g.i.length,0), ok:fixes.every(([title,url])=>{
@@ -528,7 +525,7 @@ async function main(){
     // Verify the deployed shell works without a connection after initial caching.
     let cached107=false;
     for(let i=0;i<36;i++){
-      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.26-official')).match(new URL('index.html',location.href))))()");
+      cached107=await evalJs("(async()=>!!navigator.serviceWorker?.controller && !!(await (await caches.open('dhikr-wa-nur-v1.0.27-official')).match(new URL('index.html',location.href))))()");
       if(cached107)break;
       await sleep(350);
     }
